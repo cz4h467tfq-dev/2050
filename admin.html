@@ -3,19 +3,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>School 2050 Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, precise staff console — the school office's control room
    IDEA: the attendance register reimagined as a live board fed by the NFC gate
    PICTURE: the big "on campus now" readout with arrivals filling in minute by minute
-   COLOUR+TYPE: pine green rail, limestone panels, terracotta for alerts; Sora + Inter
+   COLOUR+TYPE: pine green rail, limestone panels, terracotta for alerts; Archivo + Manrope, JetBrains Mono for numbers
    LAYOUT: side rail (tabs) → overview / students / check-ins / systems; drawer for one student */
-:root{color-scheme:light dark;--bg:light-dark(#f3eee4,#0c1510);--panel:light-dark(#fffdf8,#15221a);--ink:light-dark(#1b2a21,#ece6da);--muted:light-dark(#5d6b61,#a2aea4);--line:light-dark(#e3d8c4,#26382d);
---pine:#173a28;--terra:#c4472f;--terra2:light-dark(#b13d27,#ef7a5f);--ok:light-dark(#2f7d47,#6fd08f);--warn:light-dark(#b7791f,#f2b14a);--soft:light-dark(#efe6d4,#1b2a21)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#12110d);--panel:light-dark(#fbfaf6,#1b1a15);--ink:light-dark(#1b2a21,#ece6da);--muted:light-dark(#5d6b61,#a2aea4);--line:light-dark(#e3d8c4,#26382d);
+--pine:#15291f;--terra:#c4472f;--terra2:light-dark(#b13d27,#ef7a5f);--ok:light-dark(#2f7d47,#6fd08f);--warn:light-dark(#b7791f,#f2b14a);--soft:light-dark(#efe6d4,#1b2a21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+*{box-sizing:border-box;min-width:0}::selection{background:#c4472f;color:#fff}.panel h2,.kpi .l{text-transform:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo",Manrope,sans-serif;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.05;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #f2b14a;outline-offset:2px}
 .scroll{overflow-x:auto}
@@ -24,7 +24,7 @@ button,input,select{font:inherit;color:inherit}
 /* login */
 #login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 80% at 50% 0%,#21503a,#0b1d13)}
 #login[hidden]{display:none}
-.lcard{width:min(400px,100%);background:#f6f1e7;color:#1b2a21;border-radius:24px;padding:28px;display:grid;gap:14px;box-shadow:0 30px 60px #0006}
+.lcard{width:min(400px,100%);background:#f6f1e7;color:#1b2a21;border-radius:8px;padding:28px;display:grid;gap:14px;box-shadow:0 30px 60px #0006}
 .lcard h1{font-size:28px}
 .lcard label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .lcard input{min-height:48px;border-radius:12px;border:1px solid #d8ccb4;background:#fff;padding:0 14px;font-size:16px;color:#1b2a21}
@@ -37,8 +37,8 @@ button,input,select{font:inherit;color:inherit}
 #app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
 #app[hidden]{display:none}
 .rail{background:var(--pine);color:#f3ecdf;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
-.brand{font:700 16px Sora,sans-serif;padding:4px 10px 16px;display:flex;align-items:center;gap:10px}
-.brand small{display:block;font:500 12px Inter,sans-serif;color:#a9c0b0}
+.brand{font:700 16px "Archivo",sans-serif;padding:4px 10px 16px;display:flex;align-items:center;gap:10px}
+.brand small{display:block;font:500 12px Manrope,sans-serif;color:#a9c0b0}
 .rail button{min-height:44px;border:0;background:none;border-radius:12px;text-align:left;padding:0 12px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
 .rail button[aria-current=true]{background:#f3ecdf;color:var(--pine)}
 .rail .sp{flex:1}
@@ -47,17 +47,17 @@ main{padding:20px clamp(14px,3vw,32px) 40px;display:grid;gap:18px;align-content:
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .top h1{font-size:clamp(24px,3vw,32px);margin-right:auto}
 .clock{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px}
-.clock b{font:600 20px Sora,sans-serif;font-variant-numeric:tabular-nums}
+.clock b{font:500 19px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
 .live{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
 .speed{display:flex;gap:2px;background:var(--soft);border-radius:10px;padding:3px}
 .speed button{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;font-weight:600;font-size:13px;cursor:pointer}
 .speed button[aria-pressed=true]{background:var(--pine);color:#fff}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
 .panel h2{font-size:17px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.panel h2 small{font:500 13px Inter,sans-serif;color:var(--muted)}
+.panel h2 small{font:500 13px Manrope,sans-serif;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:12px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
-.kpi .v{font:600 clamp(26px,3vw,36px) Sora,sans-serif;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.kpi .v{font:500 clamp(26px,3vw,36px) 'JetBrains Mono',monospace;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
 .kpi .l{font-size:13px;color:var(--muted)}
 .kpi.main{background:var(--pine);color:#f3ecdf;border:0}.kpi.main .l{color:#b9cdbf}.kpi.main .v{font-size:clamp(40px,5vw,56px)}
 .bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .5s}
@@ -94,11 +94,11 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
 .who{display:flex;align-items:center;gap:10px}
-.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Sora,sans-serif;flex:none}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px "Archivo",sans-serif;flex:none}
 .who small{display:block;color:var(--muted);font-size:12px}
 .sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .sys .panel h2{font-size:16px}
-.big{font:600 28px Sora,sans-serif;font-variant-numeric:tabular-nums}
+.big{font:500 26px 'JetBrains Mono',monospace;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .muted{color:var(--muted);font-size:13px}
 .count{font-size:13px;color:var(--muted);margin:10px 0 0}
 
@@ -111,7 +111,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
 .dhead h2{font-size:22px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
-.stats b{display:block;font:600 22px Sora,sans-serif}
+.stats b{display:block;font:600 22px "Archivo",sans-serif}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dots span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
 .tline{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -128,7 +128,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
 </style></head><body>
 
 <section id="login"><form class="lcard" id="lform" autocomplete="off">
-<div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10" fill="none" stroke="#c4472f" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="15" width="16" height="11" rx="2" fill="#e9dcc4"/><circle cx="15" cy="20" r="2.6" fill="#173a28"/></svg><b style="font-family:Sora">School of 2050</b></div>
+<div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10" fill="none" stroke="#c4472f" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="15" width="16" height="11" rx="2" fill="#e9dcc4"/><circle cx="15" cy="20" r="2.6" fill="#173a28"/></svg><b style="font-family:Archivo">School of 2050</b></div>
 <h1>Administration</h1>
 <p style="margin:0;color:#5d6b61">Attendance, check-ins and student records for school staff.</p>
 <label>Username<input id="u" value="admin" autocapitalize="off"></label>
