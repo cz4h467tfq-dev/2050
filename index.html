@@ -261,7 +261,7 @@ footer b{font:700 18px Sora,sans-serif;color:#fff;display:block}
 </head><body>
 
 <nav><a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10" fill="none" stroke="#f08a6c" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="15" width="16" height="11" rx="2" fill="#e9dcc4"/><circle cx="15" cy="20" r="2.6" fill="#173a28"/></svg>School of 2050</a>
-<div class="links"><a href="#campus" class="go">Enter campus</a><a href="#live">Live data</a><a href="#student">Student demo</a><a href="#systems">Systems</a><a href="#game">AI bin game</a><a href="#vision">Vision</a></div></nav>
+<div class="links"><a href="#campus" class="go">Enter campus</a><a href="#live">Live data</a><a href="#student">Student demo</a><a href="#systems">Systems</a><a href="admin.html">Admin</a><a href="#game">AI bin game</a><a href="#vision">Vision</a></div></nav>
 
 <header class="hero" id="top"><img src="campus-wide.jpg" alt="Aerial view of the Collège Notre-Dame des Sœurs Antonines campus in Kfarchima">
 <div class="in">
@@ -351,6 +351,7 @@ footer b{font:700 18px Sora,sans-serif;color:#fff;display:block}
 <ol class="tl" id="tl"></ol>
 <div><h3 style="font-size:18px;margin-bottom:4px">Eco points leaderboard</h3><div class="sub" id="oncampus" style="margin-bottom:10px"></div><ol class="lb" id="lb"></ol></div>
 <p class="demo" style="margin:0">Demo students and their points are simulated to show how the app would work.</p>
+<a href="admin.html" class="btn p" style="align-self:flex-start;text-decoration:none">Open the admin panel →</a><p class="demo" style="margin:0">For school staff: see who checked in, every student's record, and system status. Demo PIN 2050.</p>
 </div></div>
 </div></section>
 
@@ -497,7 +498,7 @@ function reset(){pts=0;inside=false;tab='home';sortedN=0;watered=false;res=null;
 
 // actions
 function tapCard(){if(tapAnim)return;tapAnim=true;tab='card';render();
- setTimeout(()=>{inside=!inside;S.entry(`${me.n} · ${me.g}${inside?'':' (left)'}`);dispatchEvent(new CustomEvent('gateopen'));
+ setTimeout(()=>{inside=!inside;S.entry(`${me.n} · ${me.g}${inside?'':' (left)'}`);try{const k='sch2050_log',a=JSON.parse(localStorage.getItem(k)||'[]');a.unshift({t:S.hh(),n:me.n,g:me.g,dir:inside?'in':'out',at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,50)))}catch(e){}dispatchEvent(new CustomEvent('gateopen'));
   if(inside){addPts(2);note(`Checked in at ${S.hh()} — +2 pts for arriving on time.`)}else note(`Checked out at ${S.hh()}. See you tomorrow!`);
   tapAnim=false;render()},900)}
 function sortAs(c){if(res||!item)return;const ok=c===item.c;S.sorted(item.c);dispatchEvent(new CustomEvent('binsort',{detail:item}));sortedN++;

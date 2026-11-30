@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School 2050 Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise staff console — the school office's control room
+   IDEA: the attendance register reimagined as a live board fed by the NFC gate
+   PICTURE: the big "on campus now" readout with arrivals filling in minute by minute
+   COLOUR+TYPE: pine green rail, limestone panels, terracotta for alerts; Sora + Inter
+   LAYOUT: side rail (tabs) → overview / students / check-ins / systems; drawer for one student */
+:root{color-scheme:light dark;--bg:light-dark(#f3eee4,#0c1510);--panel:light-dark(#fffdf8,#15221a);--ink:light-dark(#1b2a21,#ece6da);--muted:light-dark(#5d6b61,#a2aea4);--line:light-dark(#e3d8c4,#26382d);
+--pine:#173a28;--terra:#c4472f;--terra2:light-dark(#b13d27,#ef7a5f);--ok:light-dark(#2f7d47,#6fd08f);--warn:light-dark(#b7791f,#f2b14a);--soft:light-dark(#efe6d4,#1b2a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f2b14a;outline-offset:2px}
+.scroll{overflow-x:auto}
+[data-view]:not([hidden]){display:grid;gap:16px}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 80% at 50% 0%,#21503a,#0b1d13)}
+#login[hidden]{display:none}
+.lcard{width:min(400px,100%);background:#f6f1e7;color:#1b2a21;border-radius:24px;padding:28px;display:grid;gap:14px;box-shadow:0 30px 60px #0006}
+.lcard h1{font-size:28px}
+.lcard label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.lcard input{min-height:48px;border-radius:12px;border:1px solid #d8ccb4;background:#fff;padding:0 14px;font-size:16px;color:#1b2a21}
+.lcard .hint{font-size:14px;color:#5d6b61;background:#efe6d4;border-radius:12px;padding:10px 12px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--pine);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.t{background:var(--terra)}.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.err{color:#b13d27;font-size:14px;min-height:20px;margin:0}
+
+/* app shell */
+#app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+#app[hidden]{display:none}
+.rail{background:var(--pine);color:#f3ecdf;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{font:700 16px Sora,sans-serif;padding:4px 10px 16px;display:flex;align-items:center;gap:10px}
+.brand small{display:block;font:500 12px Inter,sans-serif;color:#a9c0b0}
+.rail button{min-height:44px;border:0;background:none;border-radius:12px;text-align:left;padding:0 12px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.rail button[aria-current=true]{background:#f3ecdf;color:var(--pine)}
+.rail .sp{flex:1}
+.rail a{color:#cfe0d6;font-size:14px;padding:8px 12px;text-decoration:none}
+main{padding:20px clamp(14px,3vw,32px) 40px;display:grid;gap:18px;align-content:start}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(24px,3vw,32px);margin-right:auto}
+.clock{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px}
+.clock b{font:600 20px Sora,sans-serif;font-variant-numeric:tabular-nums}
+.live{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.speed{display:flex;gap:2px;background:var(--soft);border-radius:10px;padding:3px}
+.speed button{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;font-weight:600;font-size:13px;cursor:pointer}
+.speed button[aria-pressed=true]{background:var(--pine);color:#fff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h2{font-size:17px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.panel h2 small{font:500 13px Inter,sans-serif;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.kpi .v{font:600 clamp(26px,3vw,36px) Sora,sans-serif;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi.main{background:var(--pine);color:#f3ecdf;border:0}.kpi.main .l{color:#b9cdbf}.kpi.main .v{font-size:clamp(40px,5vw,56px)}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .5s}
+.kpi.main .bar{background:#ffffff22}.kpi.main .bar i{background:#8fe0a8}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.hist{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:6px}
+.hist div{flex:1;background:var(--pine);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.hist div.late{background:var(--terra)}
+.hx{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grades{display:grid;gap:8px}
+.grow{display:grid;grid-template-columns:72px 1fr 64px;gap:10px;align-items:center;font-size:14px}
+.grow .bar{margin:0}
+.grow span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:330px;overflow:auto}
+.feed li{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 6px;border-radius:10px;font-size:14px}
+.feed li:hover{background:var(--soft)}
+.feed time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-on{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.p-late{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.p-abs{background:color-mix(in srgb,var(--terra2) 18%,transparent);color:var(--terra2)}
+.p-left,.p-exp{background:var(--soft);color:var(--muted)}
+.p-exc{background:color-mix(in srgb,#5b8fd6 20%,transparent);color:light-dark(#2f5d9a,#8fb5ef)}
+.alerts{display:grid;gap:8px}
+.alert{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;align-items:flex-start}
+.alert i{width:8px;height:8px;border-radius:50%;background:var(--terra);margin-top:7px;flex:none}.alert.w i{background:var(--warn)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.tools input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Sora,sans-serif;flex:none}
+.who small{display:block;color:var(--muted);font-size:12px}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.sys .panel h2{font-size:16px}
+.big{font:600 28px Sora,sans-serif;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:13px}
+.count{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+/* drawer */
+#drawer{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:#0b1d1360}
+#drawer[hidden]{display:none}
+.dr{width:min(440px,100%);height:100%;overflow:auto;background:var(--bg);padding:20px;display:grid;gap:14px;align-content:start;box-shadow:-20px 0 50px #0004}
+.dhead{display:flex;gap:14px;align-items:center}
+.dhead .av{width:56px;height:56px;font-size:18px}
+.dhead h2{font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stats b{display:block;font:600 22px Sora,sans-serif}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.tline{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tline li{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:14px}
+.tline time{color:var(--muted);font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pine);color:#fff;padding:12px 18px;border-radius:12px;z-index:80;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:500;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.main{grid-column:span 2}.g2{grid-template-columns:1fr}}
+@media(max-width:760px){#app{grid-template-columns:1fr}.rail{position:sticky;top:0;height:auto;flex-direction:row;z-index:20;padding:8px;overflow-x:auto;gap:2px}.brand,.rail .sp,.rail a{display:none}.rail button{flex:none;padding:0 12px;font-size:14px}
+ .rail button svg{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:12px}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
+</style></head><body>
+
+<section id="login"><form class="lcard" id="lform" autocomplete="off">
+<div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10" fill="none" stroke="#c4472f" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="15" width="16" height="11" rx="2" fill="#e9dcc4"/><circle cx="15" cy="20" r="2.6" fill="#173a28"/></svg><b style="font-family:Sora">School of 2050</b></div>
+<h1>Administration</h1>
+<p style="margin:0;color:#5d6b61">Attendance, check-ins and student records for school staff.</p>
+<label>Username<input id="u" value="admin" autocapitalize="off"></label>
+<label>PIN<input id="pin" type="password" inputmode="numeric" placeholder="••••"></label>
+<p class="hint">Demo access — PIN <b>2050</b>. All students and data on this panel are simulated.</p>
+<p class="err" id="lerr"></p>
+<button class="btn" type="submit">Sign in</button>
+<a href="index.html" style="text-align:center;color:#5d6b61;font-size:14px">← Back to the School of 2050 site</a>
+</form></section>
+
+<div id="app" hidden>
+<nav class="rail" aria-label="Admin sections">
+<div class="brand"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10" fill="none" stroke="#f08a6c" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="15" width="16" height="11" rx="2" fill="#e9dcc4"/><circle cx="15" cy="20" r="2.6" fill="#173a28"/></svg><div>School 2050<small>Admin panel</small></div></div>
+<button data-tab="overview" aria-current="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</button>
+<button data-tab="students"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M16 4a3.5 3.5 0 0 1 0 7M18 14c2 1 3.5 3 4 6"/></svg>Students</button>
+<button data-tab="checkins"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4M15 10l2 2-2 2"/></svg>Check-ins</button>
+<button data-tab="systems"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Systems</button>
+<div class="sp"></div>
+<a href="index.html">← Public site</a>
+<button id="logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sign out</button>
+</nav>
+<main>
+<div class="top"><h1 id="ttl">Today at a glance</h1>
+<div class="clock"><span class="live" title="Live"></span><b id="clk">07:20</b><div class="speed" role="group" aria-label="Simulation speed"><button data-sp="0">Pause</button><button data-sp="1">1×</button><button data-sp="30" aria-pressed="true">30×</button><button data-sp="120">120×</button></div></div>
+<button class="btn g" id="restart">Restart day</button></div>
+
+<section data-view="overview">
+<div class="kpis">
+<div class="kpi main"><div class="l">On campus now</div><div class="v" id="k-on">0</div><div class="l" id="k-on2">of 0 students</div><div class="bar"><i id="k-onb" style="width:0"></i></div></div>
+<div class="kpi"><div class="l">Arrived on time</div><div class="v" id="k-ok">0</div></div>
+<div class="kpi"><div class="l">Late</div><div class="v" id="k-late" style="color:var(--warn)">0</div></div>
+<div class="kpi"><div class="l">Absent / missing</div><div class="v" id="k-abs" style="color:var(--terra2)">0</div></div>
+<div class="kpi"><div class="l">Left campus</div><div class="v" id="k-left">0</div></div>
+</div>
+<div class="g2">
+<div class="panel"><h2>Arrivals at the gate <small>07:20 – 08:40, 5-minute slots</small></h2><div class="hist" id="hist"></div><div class="hx"><span>07:20</span><span>07:40</span><span>08:00 bell</span><span>08:20</span><span>08:40</span></div><div class="leg"><span><b style="background:var(--pine)"></b>On time</span><span><b style="background:var(--terra)"></b>Late</span></div></div>
+<div class="panel"><h2>Alerts <small id="a-n"></small></h2><div class="alerts" id="alerts"></div></div>
+</div>
+<div class="g2">
+<div class="panel"><h2>Latest check-ins <small>live from the NFC gate</small></h2><ul class="feed" id="feed"></ul></div>
+<div class="panel"><h2>Attendance by grade</h2><div class="grades" id="grades"></div></div>
+</div>
+</section>
+
+<section data-view="students" hidden><div class="panel">
+<div class="tools"><input id="q" type="search" placeholder="Search name or ID" aria-label="Search students">
+<select id="fg" aria-label="Grade"><option value="">All grades</option></select>
+<select id="fs" aria-label="Status"><option value="">All statuses</option><option>On campus</option><option>Late</option><option>Expected</option><option>Missing</option><option>Absent</option><option>Left</option><option>Excused</option></select>
+<select id="so" aria-label="Sort"><option value="name">Sort: name</option><option value="grade">Sort: grade</option><option value="arr">Sort: arrival</option><option value="pts">Sort: eco points</option><option value="att">Sort: attendance</option></select></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Student</th><th>Grade</th><th>Status</th><th class="n">Arrived</th><th class="n">Eco pts</th><th class="n">Attendance</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="count" id="cnt"></p></div></section>
+
+<section data-view="checkins" hidden><div class="panel">
+<div class="tools"><select id="fd" aria-label="Direction"><option value="">In and out</option><option value="in">Entries only</option><option value="out">Exits only</option></select><button class="btn g" id="copy">Copy as CSV</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th class="n">Time</th><th>Student</th><th>Grade</th><th>Gate</th><th>Direction</th></tr></thead><tbody id="lg"></tbody></table></div>
+<p class="count" id="lgc"></p></div></section>
+
+<section data-view="systems" hidden><div class="sys" id="sys"></div><p class="muted">Readings are simulated to show what the panel would display with the ESP32 and Arduino boards connected.</p></section>
+</main></div>
+
+<div id="drawer" hidden><aside class="dr" role="dialog" aria-modal="true" aria-labelledby="dName" id="dr"></aside></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id),R=Math.round;
+let seed=2050;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
+const FIRST=['Maya','Karim','Nour','Elie','Rita','Jad','Yara','Rami','Lara','Marc','Sara','Tony','Christa','Joe','Mira','Charbel','Hala','Georges','Lynn','Fadi','Nadine','Ralph','Celia','Paul','Rana','Antoine','Jana','Elias','Tala','Michel','Clara','Ziad','Maria','Hadi','Perla','Chris','Dana','Samir','Lea','Toni','Rawan','Nicolas','Joelle','Wassim','Grace','Fares'];
+const LAST=['Haddad','Nassar','Khoury','Saliba','Aoun','Gemayel','Hanna','Mansour','Azar','Karam','Daher','Frem','Rizk','Abboud','Sfeir','Habib','Nader','Chidiac','Maalouf','Tannous','Bou Saab','Khalil','Matar','Zgheib'];
+const COLS=['#c4472f','#2f4a6b','#3f8a4f','#7a5a3c','#6a4fa0','#b7791f','#173a28','#2f7d7a'];
+const GR=[7,8,9,10,11,12];
+const ini=s=>s.first[0]+s.last[0];
+const T=m=>{m=Math.max(0,m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0')};
+const BELL=8*60,START=7*60+20,LEAVE=14*60+45;
+let S=[],LOG=[],now=START,speed=30,excused=new Set(),notes={};
+
+function build(){seed=2050;S=[];const used=new Set();
+ const fixed=[['Maya','Haddad',9],['Karim','Nassar',11],['Nour','Khoury',7]];
+ for(let i=0;i<54;i++){let f,l,g;if(i<3){[f,l,g]=fixed[i]}else{do{f=pick(FIRST);l=pick(LAST)}while(used.has(f+l));g=GR[i%6]}used.add(f+l);
+  const r=rnd(),absent=r<.06,late=!absent&&r<.17;
+  const arr=absent?null:late?BELL+2+rnd()*30:START+5+rnd()*38;
+  const hist=Array.from({length:10},()=>{const x=rnd();return x<.05?'A':x<.15?'L':'P'});
+  S.push({id:'2050-'+String(g).padStart(2,'0')+String(10+i).padStart(2,'0'),first:f,last:l,grade:g,sec:i%2?'B':'A',arr,dep:arr==null?null:LEAVE+rnd()*25-(rnd()<.04?180:0),pts:Math.floor(rnd()*30),sorted:0,duty:i%9===0,
+   hist,att:R(100-(hist.filter(h=>h==='A').length*4+rnd()*4)),late30:hist.filter(h=>h==='L').length+Math.floor(rnd()*2),col:COLS[i%COLS.length],app:false})}
+ S.forEach(s=>s.name=s.first+' '+s.last)}
+function reset(){build();LOG=[];now=START;excused=new Set();lastApp=0;readApp(true);draw()}
+
+function status(s){if(excused.has(s.id))return'Excused';
+ if(s.arr==null||now<s.arr){if(now<BELL)return'Expected';return s.arr==null&&now>BELL+45?'Absent':'Missing'}
+ if(s.dep!=null&&now>=s.dep)return'Left';return s.arr>BELL?'Late':'On campus'}
+const PC={'On campus':'p-on',Late:'p-late',Absent:'p-abs',Missing:'p-abs',Left:'p-left',Expected:'p-exp',Excused:'p-exc'};
+const pill=st=>`<span class="pill ${PC[st]}">${st}</span>`;
+
+// link with the public site's student demo (same browser)
+let lastApp=0;
+function readApp(init){let a=[];try{a=JSON.parse(localStorage.getItem('sch2050_log')||'[]')}catch(e){}
+ for(const e of a.slice().reverse()){if(e.at<=lastApp)continue;lastApp=e.at;const s=S.find(x=>x.name===e.n);if(!s)continue;
+  const [h,m]=e.t.split(':').map(Number),tm=h*60+m;s.app=true;
+  if(e.dir==='in'){s.arr=tm;s.dep=null;if(!init)toast(`${s.name} scanned in from the student app`)}else{s.dep=tm}
+  LOG.push({t:tm,s,dir:e.dir,gate:'Main gate · app'})}}
+
+// clock
+let last=performance.now();
+function tick(t){const dt=(t-last)/1000;last=t;const prev=now;now=Math.min(15*60,now+dt*speed/60);
+ for(const s of S){if(s.arr!=null&&!s.app&&prev<s.arr&&now>=s.arr)LOG.push({t:s.arr,s,dir:'in',gate:pick(['Main gate','Main gate','Side gate'])});
+  if(s.dep!=null&&!s.app&&prev<s.dep&&now>=s.dep)LOG.push({t:s.dep,s,dir:'out',gate:'Main gate'});
+  if(status(s)==='On campus'||status(s)==='Late'){if(rnd()<dt*speed/60*.015){s.pts+=5;s.sorted++}}}
+ }
+setInterval(()=>tick(performance.now()),100);
+
+// views
+let tab='overview';
+const TT={overview:'Today at a glance',students:'Students',checkins:'Gate check-ins',systems:'Systems'};
+document.querySelector('.rail').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;
+ document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-current',x===b));document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==tab);$('ttl').textContent=TT[tab];draw()});
+
+function draw(){$('clk').textContent=T(now);
+ const st=S.map(s=>[s,status(s)]),c=k=>st.filter(x=>x[1]===k).length,tot=S.length;
+ if(tab==='overview'){const on=c('On campus')+c('Late');
+  $('k-on').textContent=on;$('k-on2').textContent=`of ${tot} students`;$('k-onb').style.width=on/tot*100+'%';
+  $('k-ok').textContent=st.filter(([s])=>s.arr!=null&&now>=s.arr&&s.arr<=BELL).length;$('k-late').textContent=st.filter(([s])=>s.arr!=null&&now>=s.arr&&s.arr>BELL).length;
+  $('k-abs').textContent=c('Absent')+c('Missing');$('k-left').textContent=c('Left');
+  const B=Array(16).fill(0),L=Array(16).fill(0);for(const s of S){if(s.arr==null||now<s.arr)continue;const i=Math.floor((s.arr-START)/5);if(i>=0&&i<16){s.arr>BELL?L[i]++:B[i]++}}
+  const mx=Math.max(4,...B.map((b,i)=>b+L[i]));$('hist').innerHTML=B.map((b,i)=>`<div class="${i>=8?'late':''}" style="height:${(b+L[i])/mx*100}%" title="${T(START+i*5)} · ${b+L[i]} arrivals"></div>`).join('');
+  const al=[];const miss=st.filter(x=>x[1]==='Missing'||x[1]==='Absent');
+  if(miss.length&&now>BELL)al.push(['',`${miss.length} student${miss.length>1?'s':''} not checked in after the bell: ${miss.slice(0,3).map(x=>x[0].name).join(', ')}${miss.length>3?'…':''}`]);
+  const lt=st.filter(([s])=>s.arr!=null&&now>=s.arr&&s.arr>BELL+15);if(lt.length)al.push(['w',`${lt.length} arrived more than 15 minutes late.`]);
+  const early=st.filter(([s,k])=>k==='Left'&&s.dep<LEAVE-60);if(early.length)al.push(['',`${early.map(x=>x[0].name).join(', ')} left campus early.`]);
+  const fill=Math.min(98,R(20+(now-START)/(15*60-START)*85));if(fill>80)al.push(['w',`AI bin is ${fill}% full — schedule emptying.`]);
+  if(now>12*60)al.push(['w','Garden bed 2 below 35% moisture — pump scheduled.']);
+  if(!al.length)al.push(['w','No alerts. First bell at 08:00.']);
+  $('a-n').textContent=al.length+' active';$('alerts').innerHTML=al.map(([k,t])=>`<div class="alert ${k}"><i></i>${t}</div>`).join('');
+  $('feed').innerHTML=LOG.slice(-14).reverse().map(e=>`<li data-id="${e.s.id}"><time>${T(e.t)}</time><span class="who"><span class="av" style="background:${e.s.col};width:28px;height:28px;font-size:11px">${ini(e.s)}</span>${e.s.name}${e.s.app?' <small>· app</small>':''}</span>${e.dir==='in'?pill(e.t>BELL?'Late':'On campus').replace('On campus','In'):'<span class="pill p-left">Out</span>'}</li>`).join('')||'<li><time>—</time>Waiting for the first scan…<span></span></li>';
+  $('grades').innerHTML=GR.map(g=>{const gs=st.filter(([s])=>s.grade===g),p=gs.filter(x=>x[1]==='On campus'||x[1]==='Late'||x[1]==='Left').length;return `<div class="grow"><span>Grade ${g}</span><div class="bar"><i style="width:${p/gs.length*100}%"></i></div><span>${p}/${gs.length}</span></div>`}).join('')}
+ if(tab==='students'){const q=$('q').value.trim().toLowerCase(),g=$('fg').value,f=$('fs').value,so=$('so').value;
+  let rows=st.filter(([s,k])=>(!q||s.name.toLowerCase().includes(q)||s.id.includes(q))&&(!g||s.grade==g)&&(!f||k===f));
+  const key={name:([s])=>s.last+s.first,grade:([s])=>s.grade*100+s.last.charCodeAt(0),arr:([s])=>s.arr==null||now<s.arr?9999:s.arr,pts:([s])=>-s.pts,att:([s])=>-s.att}[so];
+  rows.sort((a,b)=>{const x=key(a),y=key(b);return x<y?-1:x>y?1:0});
+  $('tb').innerHTML=rows.map(([s,k])=>`<tr data-id="${s.id}" tabindex="0"><td><span class="who"><span class="av" style="background:${s.col}">${ini(s)}</span><span>${s.name}<small>${s.id}</small></span></span></td><td data-l="Grade">${s.grade}${s.sec}</td><td data-l="Status">${pill(k)}</td><td class="n" data-l="Arrived">${s.arr!=null&&now>=s.arr?T(s.arr):'—'}</td><td class="n" data-l="Eco pts">${s.pts}</td><td class="n" data-l="Attendance">${s.att}%</td></tr>`).join('');
+  $('cnt').textContent=`${rows.length} of ${tot} students`}
+ if(tab==='checkins'){const d=$('fd').value,rows=LOG.filter(e=>!d||e.dir===d).slice().reverse();
+  $('lg').innerHTML=rows.map(e=>`<tr data-id="${e.s.id}"><td class="n">${T(e.t)}</td><td data-l="Student">${e.s.name}</td><td data-l="Grade">${e.s.grade}${e.s.sec}</td><td data-l="Gate">${e.gate}</td><td data-l="Direction">${e.dir==='in'?(e.t>BELL?'<span class="pill p-late">In · late</span>':'<span class="pill p-on">In</span>'):'<span class="pill p-left">Out</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No scans yet — the gate opens at 07:20.</td></tr>';
+  $('lgc').textContent=`${rows.length} scans today`}
+ if(tab==='systems'){const h=now/60,e=Math.max(0,Math.sin((h-6)/12*Math.PI)),scans=LOG.length,fill=Math.min(98,R(20+(now-START)/(15*60-START)*85)),sorted=S.reduce((a,s)=>a+s.sorted,0);
+  const card=(t,ok,v,sub)=>`<div class="panel"><h2>${t} <span class="pill ${ok?'p-on':'p-late'}">${ok?'Online':'Check'}</span></h2><div class="big">${v}</div><p class="muted" style="margin:4px 0 0">${sub}</p></div>`;
+  $('sys').innerHTML=card('NFC entrance gate',1,scans+' scans','Last scan '+(LOG.length?T(LOG[LOG.length-1].t):'—')+' · reader RC522 + ESP32')+
+   card('AI trash bin',fill<90,fill+'% full',`${sorted+31} items sorted today · AI accuracy 94%`)+
+   card('Garden watering',1,now>12*60?'Pump scheduled':'Beds OK','Bed moisture 62% · 41% · 55%')+
+   card('Solar + wind',1,R(52*e*1.3+12)+' W',`Battery ${Math.min(100,R(58+e*30))}% · wind ${R(8+e*4)} W`)+
+   card('Solar tracker',1,'Following sun','Servo angle '+R(20+e*120)+'° · +30% vs fixed panel')+
+   card('Future classroom board',1,'Live','Showing campus data in room 2050')}}
+setInterval(()=>{readApp(false);draw()},700);
+
+// filters
+['q','fg','fs','so','fd'].forEach(id=>$(id).addEventListener('input',draw));
+$('fg').innerHTML+=GR.map(g=>`<option value="${g}">Grade ${g}</option>`).join('');
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('restart').onclick=()=>{reset();toast('New school day started at 07:20')};
+
+// drawer
+function openS(id){const s=S.find(x=>x.id===id);if(!s)return;const k=status(s);
+ const tl=[];if(s.arr!=null&&now>=s.arr)tl.push([s.arr,`Scanned in at the ${s.app?'gate (student app)':'main gate'}${s.arr>BELL?' — late':''}`]);
+ if(s.sorted)tl.push([Math.min(now,s.arr+140),`Sorted ${s.sorted} item${s.sorted>1?'s':''} in the AI bin (+${s.sorted*5} pts)`]);
+ if(s.duty&&now>12.5*60)tl.push([12.5*60,'Garden duty — watered bed 2']);
+ if(s.dep!=null&&now>=s.dep)tl.push([s.dep,'Scanned out']);
+ const D={P:['#2f7d47','P'],L:['#b7791f','L'],A:['#b13d27','A']};
+ $('dr').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">Student record</span><button class="btn g" id="dX" aria-label="Close">Close</button></div>
+ <div class="dhead"><span class="av" style="background:${s.col}">${ini(s)}</span><div><h2 id="dName">${s.name}</h2><div class="muted">Grade ${s.grade}${s.sec} · ID ${s.id}</div><div style="margin-top:6px">${pill(k)}</div></div></div>
+ <div class="stats"><div><span class="muted">Arrived today</span><b>${s.arr!=null&&now>=s.arr?T(s.arr):'—'}</b></div><div><span class="muted">Attendance (30 days)</span><b>${s.att}%</b></div><div><span class="muted">Late arrivals (30 days)</span><b>${s.late30}</b></div><div><span class="muted">Eco points</span><b>${s.pts}</b></div></div>
+ <div class="panel"><h2>Last 10 school days</h2><div class="dots">${s.hist.map(h=>`<span style="background:${D[h][0]}" title="${h==='P'?'Present':h==='L'?'Late':'Absent'}">${D[h][1]}</span>`).join('')}</div><p class="muted" style="margin:8px 0 0">P present · L late · A absent</p></div>
+ <div class="panel"><h2>Today</h2>${tl.length?`<ul class="tline">${tl.sort((a,b)=>a[0]-b[0]).map(([t,x])=>`<li><time>${T(t)}</time><span>${x}</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">No activity yet today.</p>'}</div>
+ <div class="panel"><h2>Info</h2><p style="margin:0;font-size:14px">Class ${s.grade}${s.sec} · Homeroom room ${200+s.grade*10+(s.sec==='B'?2:1)}<br>Garden duty: ${s.duty?'today':'not this week'}<br>Parent contact: on file${notes[s.id]?`<br>Note: ${notes[s.id]}`:''}</p></div>
+ <div class="acts">${k==='Absent'||k==='Missing'?'<button class="btn" id="dEx">Mark as excused</button>':''}<button class="btn t" id="dMsg">Notify parents</button><button class="btn g" id="dNote">Add note</button></div>
+ <p class="muted" style="margin:0">Demo record — simulated student.</p>`;
+ $('drawer').hidden=false;$('dX').focus();
+ $('dX').onclick=closeD;
+ $('dMsg').onclick=()=>toast(`Message to ${s.first}'s parents queued (demo — nothing is sent)`);
+ $('dNote').onclick=()=>{const n=['Forgot card — scanned manually','Left early for a doctor appointment','Excellent eco-team work this week'][Math.floor(Math.random()*3)];notes[s.id]=n;toast('Note added');openS(id)};
+ $('dEx')&&($('dEx').onclick=()=>{excused.add(s.id);toast(`${s.name} marked as excused`);openS(id);draw()})}
+function closeD(){$('drawer').hidden=true}
+$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeD()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeD();if(e.key==='Enter'&&e.target.matches('tr[data-id]'))openS(e.target.dataset.id)});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-id]');if(r&&!e.target.closest('#dr'))openS(r.dataset.id)});
+
+// copy CSV
+$('copy').onclick=async()=>{const csv='time,student,id,grade,gate,direction\n'+LOG.map(e=>[T(e.t),e.s.name,e.s.id,e.s.grade+e.s.sec,e.gate,e.dir].join(',')).join('\n');
+ try{await navigator.clipboard.writeText(csv);toast(`Copied ${LOG.length} rows as CSV`)}catch(err){toast('Copy was blocked here — try in your browser')}};
+
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2600)}
+
+// login
+let ok=false;try{ok=sessionStorage.getItem('adm2050')==='1'}catch(e){}
+function enter(){$('login').hidden=true;$('app').hidden=false;try{sessionStorage.setItem('adm2050','1')}catch(e){}draw()}
+$('lform').addEventListener('submit',e=>{e.preventDefault();if($('pin').value.trim()==='2050'&&$('u').value.trim())enter();else{$('lerr').textContent='Wrong PIN — the demo PIN is 2050.';$('pin').select()}});
+$('logout').onclick=()=>{try{sessionStorage.removeItem('adm2050')}catch(e){}$('app').hidden=true;$('login').hidden=false;$('pin').value=''};
+reset();if(ok)enter();
+}
+</script>
+</body></html>
