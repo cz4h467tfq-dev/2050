@@ -155,6 +155,58 @@ nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-con
 @media(max-width:1000px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dash{grid-template-columns:1fr}.span2{grid-column:auto}}
 
+/* student demo */
+#student{background:light-dark(#efe6d4,#111d17)}
+.sbox{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+.phone{width:min(360px,100%);margin:0 auto;border-radius:44px;background:#0d1712;padding:10px;box-shadow:0 30px 60px #0004}
+.pscreen{border-radius:36px;overflow:hidden;background:#f6f1e7;color:#1b2a21;height:660px;display:flex;flex-direction:column}
+.pbar{display:flex;justify-content:space-between;padding:12px 22px 6px;font:600 13px Inter,sans-serif}
+.phead{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;border-bottom:1px solid #e3d8c4}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px Sora,sans-serif;flex:none}
+.phead b{display:block;font:600 16px Sora,sans-serif;line-height:1.2}.phead small{color:#5d6b61;font-size:13px}
+.ptsb{margin-left:auto;background:#173a28;color:#f3ecdf;border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;white-space:nowrap}
+.ptsb.pop{animation:pop .5s}@keyframes pop{50%{transform:scale(1.18);background:#c4472f}}
+.pbody{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pc{background:#fffdf8;border:1px solid #e3d8c4;border-radius:18px;padding:14px}
+.pc h4{margin:0 0 6px;font:600 15px Sora,sans-serif}.pc p{margin:0;font-size:14px;color:#5d6b61}
+.pc .v{font:600 28px Sora,sans-serif;line-height:1.1}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pbtn{min-height:48px;width:100%;border-radius:14px;border:0;background:#173a28;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.pbtn.alt{background:#c4472f}.pbtn:disabled{opacity:.5;cursor:default}
+.note{display:flex;gap:10px;font-size:14px;padding:10px 12px;border-radius:14px;background:#fffdf8;border:1px solid #e3d8c4}
+.note i{width:8px;height:8px;border-radius:50%;background:#c4472f;flex:none;margin-top:7px}
+.ncard{border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#173a28,#2f5d47);position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.ncard small{opacity:.8}.ncard b{font:600 20px Sora,sans-serif}
+.ncard svg{position:absolute;right:16px;top:16px;opacity:.85}
+.ncard.tap{animation:tapc 1s}@keyframes tapc{30%{transform:translateY(-14px) scale(.97);box-shadow:0 0 0 10px #14c38e66}}
+.ok{border-radius:14px;padding:12px;font-size:14px;font-weight:500}
+.ok.g{background:#dff3e6;color:#1d5a34}.ok.r{background:#f8e0da;color:#8a2a18}
+.pitem{text-align:center;font-size:60px;line-height:1.1}
+.ptabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e3d8c4;background:#fffdf8;padding:6px 6px 14px}
+.ptabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 11px Inter,sans-serif;color:#5d6b61;min-height:48px;cursor:pointer;border-radius:12px}
+.ptabs button[aria-current=true]{color:#c4472f;background:#c4472f14}
+.bed{display:flex;align-items:center;gap:10px;font-size:13px}.bed .meter{flex:1;margin:0}
+.sside{display:flex;flex-direction:column;gap:16px}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.who button{min-height:44px;padding:0 14px 0 6px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.who button span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.who button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dayctl{display:flex;gap:10px;flex-wrap:wrap}
+.dayctl button{min-height:48px;padding:0 20px;border-radius:99px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;background:var(--pine);color:#fff}
+.dayctl button.s{background:none;border:1px solid var(--line);color:var(--ink)}
+.say{background:var(--pine);color:#f3ecdf;border-radius:20px;padding:18px 20px;font-size:16px;min-height:96px}
+.say b{display:block;font:600 13px Inter,sans-serif;color:#f6a88f;margin-bottom:4px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:8px 12px;border-radius:12px;font-size:15px;color:var(--muted)}
+.tl li span{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.tl li.done{opacity:.6}.tl li.now{background:var(--card);color:var(--ink);box-shadow:inset 3px 0 0 var(--terra)}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lb li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.lb li.me{border-color:var(--terra)}.lb li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.lb .rk{width:22px;font-weight:700;color:var(--terra2)}
+@media(max-width:860px){.sbox{grid-template-columns:1fr}}
+@media(max-width:420px){.pscreen{height:600px}}
+
 /* systems */
 #systems{background:light-dark(#efe6d4,#111d17)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -209,7 +261,7 @@ footer b{font:700 18px Sora,sans-serif;color:#fff;display:block}
 </head><body>
 
 <nav><a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10" fill="none" stroke="#f08a6c" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="15" width="16" height="11" rx="2" fill="#e9dcc4"/><circle cx="15" cy="20" r="2.6" fill="#173a28"/></svg>School of 2050</a>
-<div class="links"><a href="#campus" class="go">Enter campus</a><a href="#live">Live data</a><a href="#systems">Systems</a><a href="#game">AI bin game</a><a href="#vision">Vision</a></div></nav>
+<div class="links"><a href="#campus" class="go">Enter campus</a><a href="#live">Live data</a><a href="#student">Student demo</a><a href="#systems">Systems</a><a href="#game">AI bin game</a><a href="#vision">Vision</a></div></nav>
 
 <header class="hero" id="top"><img src="campus-wide.jpg" alt="Aerial view of the Collège Notre-Dame des Sœurs Antonines campus in Kfarchima">
 <div class="in">
@@ -281,6 +333,27 @@ footer b{font:700 18px Sora,sans-serif;color:#fff;display:block}
 <p class="demo">Simulated demo data. Connect the ESP32 and Arduino boards to show real readings.</p>
 </div></section>
 
+<section class="band" id="student"><div class="wrap">
+<p class="kick">Student demo</p>
+<h2>A school day, as a student</h2>
+<p class="lead">Pick a demo student and use the School of 2050 app on their phone: scan in at the gate, sort waste for eco points, take garden duty and check the classroom's energy. Or press <b>Play the day</b> and watch it run from 07:35 to 14:45 — everything shows up in the live data and the 3D campus.</p>
+<div class="sbox">
+<div class="phone"><div class="pscreen">
+<div class="pbar"><span id="p-time">07:35</span><span>School 2050</span></div>
+<div class="phead"><div class="av" id="p-av">MH</div><div><b id="p-name">Maya Haddad</b><small id="p-grade">Grade 9</small></div><div class="ptsb" id="p-pts">0 pts</div></div>
+<div class="pbody" id="p-body"></div>
+<nav class="ptabs" id="p-tabs" aria-label="App sections"></nav>
+</div></div>
+<div class="sside">
+<div><div class="sub" style="margin-bottom:8px">Demo student</div><div class="who" id="who"></div></div>
+<div class="dayctl"><button id="dayPlay">Play the day</button><button class="s" id="dayReset">Reset</button></div>
+<div class="say" id="say"><b>Narrator</b>Tap through the app yourself, or press Play the day.</div>
+<ol class="tl" id="tl"></ol>
+<div><h3 style="font-size:18px;margin-bottom:4px">Eco points leaderboard</h3><div class="sub" id="oncampus" style="margin-bottom:10px"></div><ol class="lb" id="lb"></ol></div>
+<p class="demo" style="margin:0">Demo students and their points are simulated to show how the app would work.</p>
+</div></div>
+</div></section>
+
 <section class="band" id="systems"><div class="wrap">
 <p class="kick">Five connected innovations, one concept room</p>
 <h2>The smart systems</h2>
@@ -334,7 +407,7 @@ window.ITEMS=[{n:'Banana peel',e:'🍌',c:'o',hard:0},{n:'Plastic bottle',e:'�
 
 const SIM=window.SIM={rain:false,hour:15.5,play:false,trackOn:true,gust:0,battery:64,solar:0,wind:0,use:0,windK:.5,pump:0,moist:[.62,.4,.55],entries:[],org:12,non:19,hist:[],light:0,era:2050,t:0,next:3,
  sunE(){return Math.sin((this.hour-6)/12*Math.PI)},
- hh(h=this.hour){h=((h%24)+24)%24;return String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*60)).padStart(2,'0')},
+ hh(h=this.hour){h=((h%24)+24)%24;return String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*60+.01)).padStart(2,'0')},
  entry(who){this.entries.unshift({t:this.hh(),who});if(this.entries.length>40)this.entries.pop();dash()},
  sorted(c){c==='o'?this.org++:this.non++;dash()}};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -405,6 +478,94 @@ function pick(c){if(answered)return;answered=true;const it=order[round];const ok
  SIM.sorted(it.c);dispatchEvent(new CustomEvent('binsort',{detail:it}));set('g-you',String(you));set('g-ai',String(ai))}
 newGame();
 dash();
+// ---------- demo student ----------
+{
+const STU=[{n:'Maya Haddad',g:'Grade 9',id:'2050-0912',c:'#c4472f'},{n:'Karim Nassar',g:'Grade 11',id:'2050-1107',c:'#2f4a6b'},{n:'Nour Khoury',g:'Grade 7',id:'2050-0731',c:'#3f8a4f'}];
+const ini=n=>n.split(' ').map(w=>w[0]).join('');
+const others=[{n:'Rami S.',p:34},{n:'Yara M.',p:29},{n:'Jad T.',p:21},{n:'Sami B.',p:17}];
+const TABS=[['home','Home','<path d="M3 11 12 4l9 7v9H3z"/>'],['card','Card','<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4"/>'],['bin','Bin','<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'],['garden','Garden','<path d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>'],['class','Class','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']];
+const ic=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+let me=STU[0],pts=0,inside=false,tab='home',sortedN=0,watered=false,notes=[],item=null,res=null,tapAnim=false;
+const S=window.SIM,ITEMS=window.ITEMS,R=Math.round;
+function note(t){notes.unshift(t);notes=notes.slice(0,4)}
+function addPts(n){pts+=n;const el=$('p-pts');el.textContent=pts+' pts';el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');lb()}
+function newItem(){item=ITEMS[Math.floor(Math.random()*ITEMS.length)];res=null}
+function reset(){pts=0;inside=false;tab='home';sortedN=0;watered=false;res=null;notes=[];newItem();step=-1;stopDay();
+ note(`Battery charged to ${R(S.battery)}% overnight from sun and wind.`);note('Garden duty today: bed 2.');
+ $('p-av').textContent=ini(me.n);$('p-av').style.background=me.c;$('p-name').textContent=me.n;$('p-grade').textContent=me.g;$('p-pts').textContent='0 pts';
+ $('say').innerHTML='<b>Narrator</b>Tap through the app yourself, or press Play the day.';render();tl();lb()}
+
+// actions
+function tapCard(){if(tapAnim)return;tapAnim=true;tab='card';render();
+ setTimeout(()=>{inside=!inside;S.entry(`${me.n} · ${me.g}${inside?'':' (left)'}`);dispatchEvent(new CustomEvent('gateopen'));
+  if(inside){addPts(2);note(`Checked in at ${S.hh()} — +2 pts for arriving on time.`)}else note(`Checked out at ${S.hh()}. See you tomorrow!`);
+  tapAnim=false;render()},900)}
+function sortAs(c){if(res||!item)return;const ok=c===item.c;S.sorted(item.c);dispatchEvent(new CustomEvent('binsort',{detail:item}));sortedN++;
+ const conf=86+Math.floor(Math.random()*13);res={ok,conf};if(ok){addPts(5);note(`+5 pts: ${item.n} sorted correctly.`)}render()}
+function water(){if(watered)return;S.pump=5;watered=true;addPts(10);note('+10 pts: garden duty done — bed 2 watered.');render()}
+
+// screens
+function screen(){const hh=S.hh(),solarPct=S.use>0?Math.min(100,R((S.solar+S.wind)/S.use*100)):0;
+ if(tab==='home')return `<div class="pc"><h4>Good ${S.hour<12?'morning':'afternoon'}, ${me.n.split(' ')[0]}</h4><p>${inside?'You\'re on campus.':'You\'re not on campus yet.'} It's ${hh}.</p></div>
+ <div class="pgrid"><div class="pc"><p>Eco points</p><div class="v">${pts}</div></div><div class="pc"><p>Campus battery</p><div class="v">${R(S.battery)}%</div></div></div>
+ <div class="pc"><h4>Next up</h4><p>${S.hour<8?'08:00 · Physics, Future Classroom':S.hour<12?'12:30 · Garden duty, bed 2':S.hour<14.5?'14:00 · Energy check in class':'School day finished'}</p></div>
+ ${notes.map(n=>`<div class="note"><i></i>${n}</div>`).join('')}`;
+ if(tab==='card')return `<div class="ncard ${tapAnim?'tap':''}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 8c2.5-2.5 5.5-2.5 8 0M10 11c1.3-1.3 2.7-1.3 4 0"/><circle cx="12" cy="14.5" r="1.2" fill="#fff"/></svg><small>School of 2050 · Student card</small><div><b>${me.n}</b><br><small>${me.g} · ID ${me.id}</small></div></div>
+ <button class="pbtn ${inside?'alt':''}" id="a-tap" ${tapAnim?'disabled':''}>${tapAnim?'Reading card…':inside?'Tap to leave':'Tap at the gate'}</button>
+ ${inside?`<div class="ok g">Access granted · entry logged on the live data website.</div>`:'<div class="pc"><p>Hold your phone or card near the NFC reader at the entrance gate. The barrier lifts and your entry is recorded.</p></div>'}`;
+ if(tab==='bin')return `<div class="pc"><h4>What are you throwing away?</h4><p>The AI camera checks it too. Correct sorting earns +5 pts.</p></div>
+ <div class="pitem" aria-hidden="true">${item.e}</div><div style="text-align:center;font:600 18px Sora,sans-serif">${item.n}</div>
+ ${res?`<div class="ok ${res.ok?'g':'r'}">${res.ok?'Correct!':'Not quite.'} It's ${item.c==='o'?'organic':'non-organic'} · AI agreed (${res.conf}%).</div><button class="pbtn" id="a-next">Next item</button>`:
+ `<div class="pgrid"><button class="pbtn" id="a-o" style="background:#3f8a4f">Organic</button><button class="pbtn" id="a-n" style="background:#5c6b7a">Non-organic</button></div>`}
+ <div class="pc"><p>Sorted today: ${sortedN} · compost made: ${(S.org*.15).toFixed(1)} kg</p></div>`;
+ if(tab==='garden')return `<div class="pc"><h4>Garden duty · bed 2</h4><p>Sensors water the beds on their own. On duty days you can start the pump yourself and check the plants.</p></div>
+ <div class="pc" style="display:grid;gap:8px">${S.moist.map((m,i)=>`<div class="bed"><span>Bed ${i+1}</span><div class="meter"><i style="width:${m*100}%;background:${m<.3?'#c4472f':'#5b8fd6'}"></i></div><span>${R(m*100)}%</span></div>`).join('')}</div>
+ <button class="pbtn" id="a-water" ${watered?'disabled':''}>${watered?(S.pump>0?'Pump running…':'Duty done ✓'):'Start the pump'}</button>`;
+ return `<div class="pc"><h4>Future Classroom · live board</h4><p>Your classroom right now:</p></div>
+ <div class="pgrid"><div class="pc"><p>Solar</p><div class="v">${R(S.solar)} W</div></div><div class="pc"><p>Wind</p><div class="v">${R(S.wind)} W</div></div></div>
+ <div class="pc"><p>Clean energy covers</p><div class="v">${solarPct}%</div><p>of what the campus uses right now.</p></div>
+ <div class="pc"><p>Today's lesson: how the solar tracker gains ${S.trackOn?'about 30%':'nothing (it\'s switched off)'} more energy by following the sun.</p></div>`}
+function render(){$('p-time').textContent=S.hh();$('p-body').innerHTML=screen();
+ $('p-tabs').innerHTML=TABS.map(([k,l,p])=>`<button data-t="${k}" aria-current="${k===tab}">${ic(p)}${l}</button>`).join('');
+ const b=id=>$(id);b('a-tap')&&(b('a-tap').onclick=tapCard);b('a-o')&&(b('a-o').onclick=()=>sortAs('o'));b('a-n')&&(b('a-n').onclick=()=>sortAs('n'));
+ b('a-next')&&(b('a-next').onclick=()=>{newItem();render()});b('a-water')&&(b('a-water').onclick=water)}
+$('p-tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;render()}});
+setInterval(()=>{if(tab!=='bin'&&!tapAnim)render();else $('p-time').textContent=S.hh()},1000);
+
+// who
+$('who').innerHTML=STU.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><span style="background:${s.c}">${ini(s.n)}</span>${s.n.split(' ')[0]} · ${s.g}</button>`).join('');
+$('who').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;me=STU[+b.dataset.i];$('who').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+
+// play the day
+const FIX=n=>ITEMS.find(x=>x.n===n)||ITEMS[0];
+const DAY=[
+ {h:7+35/60,t:'home',say:n=>`${n} wakes up to the app: the campus battery charged overnight from the sun and the wind turbine.`},
+ {h:7+42/60,t:'card',go:()=>tapCard(),say:n=>`07:42 — ${n} taps the student card at the gate. The barrier lifts and the entry appears on the live data website.`},
+ {h:8,t:'class',say:n=>`08:00 — Physics in the Future Classroom. The smart board shows how much of the school is running on clean energy.`},
+ {h:10.25,t:'bin',go:()=>{item=FIX('Banana peel');res=null;render();setTimeout(()=>sortAs('o'),1200)},say:n=>`10:15 — Recess. ${n} drops a banana peel in the AI bin. The camera agrees: organic, off to the compost.`},
+ {h:10+17/60,t:'bin',go:()=>{item=FIX('Plastic bottle');res=null;render();setTimeout(()=>sortAs('n'),1200)},say:n=>`Then a plastic bottle — non-organic. Two correct sorts, +10 eco points.`},
+ {h:12.5,t:'garden',go:()=>setTimeout(water,900),say:n=>`12:30 — Garden duty. ${n} starts the pump for bed 2 and earns +10 points.`},
+ {h:14.0,t:'class',say:n=>`14:00 — Energy check. Solar is near its peak and the tracker is following the sun.`},
+ {h:14.75,t:'card',go:()=>tapCard(),say:n=>`14:45 — Home time. ${n} taps out at the gate; the exit is logged too.`},
+ {h:14.9,t:'home',say:n=>`Day complete: ${pts} eco points, ${sortedN} items sorted, garden watered — and the whole school ran on clean energy.`}];
+let step=-1,playing=false,tmr=null;
+function stopDay(){playing=false;clearTimeout(tmr);$('dayPlay').textContent=step>=DAY.length-1?'Play again':step>=0?'Continue':'Play the day'}
+function nextStep(){step++;if(step>=DAY.length){step=DAY.length-1;stopDay();return}
+ const s=DAY[step];S.hour=s.h;S.play=false;tab=s.t;render();s.go&&s.go();
+ setTimeout(()=>{$('say').innerHTML=`<b>${S.hh()}</b>${s.say(me.n.split(' ')[0])}`},s.t==='home'&&step>0?1500:0);tl();
+ if(step===DAY.length-1){stopDay();return}tmr=setTimeout(nextStep,4600)}
+$('dayPlay').onclick=()=>{if(playing){stopDay();return}if(step>=DAY.length-1)reset();playing=true;$('dayPlay').textContent='Pause';nextStep()};
+$('dayReset').onclick=reset;
+function tl(){$('tl').innerHTML=DAY.slice(0,-1).map((s,i)=>`<li class="${i<step?'done':i===step?'now':''}"><span>${S.hh(s.h)}</span>${['Wake up','Scan in at the gate','Physics class','Sort a banana peel','Sort a bottle','Garden duty','Energy check','Scan out'][i]}</li>`).join('')}
+
+// leaderboard (simulated students)
+function lb(){const all=[...others,{n:me.n.split(' ')[0]+' '+me.n.split(' ')[1][0]+'. (you)',p:pts,me:1}].sort((a,b)=>b.p-a.p);
+ $('lb').innerHTML=all.map((x,i)=>`<li class="${x.me?'me':''}"><span class="rk">${i+1}</span>${x.n}<b>${x.p} pts</b></li>`).join('');
+ const h=S.hour;$('oncampus').textContent=h>7.4&&h<15.2?`About ${400+R(Math.sin(S.t*.3)*8)} students on campus right now (simulated)`:'Campus closed — students are home';}
+setInterval(()=>{if(S.hour>7.4&&S.hour<15.2&&Math.random()<.6){others[Math.floor(Math.random()*others.length)].p+=[2,5,10][Math.floor(Math.random()*3)]}lb()},3500);
+reset();
+}
+
 document.body.classList.add('lock');
 window.unlockGate=()=>{const g=$('gate');if(g&&!g.hidden){g.hidden=true;if(!$('stage').classList.contains('full')&&$('ar').hidden)document.body.classList.remove('lock')}};
 setTimeout(()=>{if(!window.__3d){const l=$('load');if(l)l.textContent='The 3D campus could not load. Check your internet connection and reload the page.';$('gateNote').textContent='AR couldn\'t load on this connection, so the site is open.';setTimeout(unlockGate,2500)}},20000);
@@ -712,6 +873,7 @@ function act(id){
  else if(id==='track'){SIM.trackOn=!SIM.trackOn;toast(SIM.trackOn?'Tracking on — the panel follows the sun':'Tracking off — the panel stays fixed');if(active==='track')$('i-act').textContent=SIM.trackOn?'Turn tracking off':'Turn tracking on'}
  else if(id==='class'){if(mode==='walk'){holoBoost=4;toast('Hologram awake — the globe spins up')}else enterWalk('class')}}
 addEventListener('binsort',e=>{if(SIM.era===2050)binQ.push(e.detail)});
+addEventListener('gateopen',()=>{gateT=6});
 
 // ---------- era ----------
 function setEra(y){SIM.era=y;future.visible=y===2050;$('e25').setAttribute('aria-pressed',y===2025);$('e50').setAttribute('aria-pressed',y===2050);
