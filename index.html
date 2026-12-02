@@ -410,6 +410,32 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 .t-safety.on h3 small{color:var(--accent-ink)}
 @media(max-width:1000px){.t-weather,.t-safety{grid-column:span 6}.t-impact{grid-column:span 12}}
 @media(max-width:620px){.t-weather,.t-safety,.t-impact{grid-column:span 12}.imp{grid-template-columns:1fr 1fr}.imp>div:last-child{grid-column:1/-1}}
+
+/* 2050 assistant */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ai-fab{position:fixed;right:18px;bottom:18px;z-index:320;width:58px;height:58px;border-radius:50%;border:0;background:var(--night);color:#efe7d6;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px #0005;transition:transform .2s var(--ease)}
+.ai-fab:hover{transform:scale(1.06)}.ai-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ai-fab i{position:absolute;inset:-4px;border-radius:50%;border:2px solid #14c38e;opacity:.6;animation:airing 2.4s infinite}
+@keyframes airing{to{transform:scale(1.25);opacity:0}}
+body:has(.stage.full) .ai-fab{bottom:86px}body:has(.stage.full) .drillbar{right:88px}
+.ai{position:fixed;right:18px;bottom:88px;z-index:321;width:min(390px,calc(100% - 24px));max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--paper);color:#15140f;box-shadow:0 30px 70px #0006;border:1px solid #15140f1a}
+.ai[hidden]{display:none}
+body:has(.stage.full) .ai{bottom:156px}
+.ai-h{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:var(--night);color:#efe7d6}
+.ai-h b{font:800 1rem var(--f-display);font-stretch:108%;display:block}.ai-h small{color:#9fb6a7;font-size:.78rem}
+.ai-h button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff14;color:inherit;font-size:1.3rem;cursor:pointer}
+.ai-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:160px}
+.ai-m{max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#fff;font-size:.92rem;line-height:1.45;box-shadow:0 1px 0 #15140f14}
+.ai-m.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--night);color:#efe7d6}
+.ai-m ul{margin:6px 0 0;padding-left:18px}
+.ai-chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+.ai-chips button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #15140f26;background:transparent;font:600 .8rem var(--f-body);cursor:pointer;white-space:nowrap}
+.ai-chips button:hover{background:#15140f0d}
+.ai-f{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #15140f14}
+.ai-f input{flex:1;min-height:46px;border-radius:999px;border:1px solid #15140f26;background:#fff;padding:0 16px;font:500 .95rem var(--f-body);color:#15140f}
+.ai-f button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--night);color:#efe7d6;display:grid;place-items:center;cursor:pointer}
+.ai-f button.mic[aria-pressed=true]{background:var(--accent);animation:ping 1s infinite}
+@media(max-width:620px){.ai{right:12px;left:12px;width:auto;bottom:84px}.ai-fab{right:14px;bottom:14px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
@@ -667,6 +693,94 @@ wxTile();
 
 // ---------- what the systems would mean for the real campus (labelled estimates) ----------
 {const k=$('kwp'),f=n=>Math.round(n).toLocaleString('en-US'),up=()=>{const v=+k.value,kwh=v*1600,l=kwh*.3,co2=l*2.68/1000;set('k-out',v+' kWp');set('k-kwh',f(kwh));set('k-l',f(l));set('k-co2',(co2<10?co2.toFixed(1):f(co2))+' t')};k.addEventListener('input',up);up()}
+
+// ---------- 2050 assistant: plain-language commands that drive the whole site ----------
+{
+const IC={bot:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5c1.4 1 3.6 1 5 0"/></svg>',
+ send:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+document.body.insertAdjacentHTML('beforeend',`<button class="ai-fab" id="aiFab" aria-label="Open the 2050 assistant" aria-expanded="false" aria-controls="ai"><i aria-hidden="true"></i>${IC.bot}</button>
+<section class="ai" id="ai" hidden aria-label="2050 assistant"><div class="ai-h">${IC.bot}<div><b>2050 Assistant</b><small>Type or say what you want — I run the site</small></div><button id="aiX" aria-label="Close">×</button></div>
+<div class="ai-log" id="aiLog" aria-live="polite"></div>
+<div class="ai-chips" id="aiChips">${['Make it night','Start a fire drill','Fly the drone','Show the energy flow','Make it rain and play the day','Open the Face ID gate','Show me 2025','What\'s the battery?'].map(c=>`<button>${c}</button>`).join('')}</div>
+<form class="ai-f" id="aiF"><label class="vh" for="aiIn">Command</label><input id="aiIn" autocomplete="off" placeholder="e.g. make it night and start the drone"><button type="button" class="mic" id="aiMic" aria-label="Speak a command" aria-pressed="false" hidden>${IC.mic}</button><button type="submit" aria-label="Send">${IC.send}</button></form></section>`);
+const box=$('ai'),fab=$('aiFab'),log=$('aiLog'),inp=$('aiIn');
+const say=(t,me)=>{const d=document.createElement('div');d.className='ai-m'+(me?' me':'');d.innerHTML=t;log.appendChild(d);log.scrollTop=log.scrollHeight};
+const open=o=>{box.hidden=!o;fab.setAttribute('aria-expanded',o);if(o){if(!log.childElementCount)say('Hi! Tell me what to do — I control the 3D campus, the data and every page. Try <b>"make it night"</b>, <b>"start a fire drill"</b> or <b>"help"</b>.');setTimeout(()=>inp.focus(),50)}};
+fab.onclick=()=>open(box.hidden);$('aiX').onclick=()=>{open(false);fab.focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)open(false)});
+const btn=id=>$(id),pressed=id=>btn(id)?.getAttribute('aria-pressed')==='true';
+const tog=(id,on)=>{const b=btn(id);if(b&&pressed(id)!==on)b.click()};
+const has3d=()=>!!window.__3d;
+const inView=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.4};
+const toCampus=()=>{const c=$('campus');if(!$('stage').classList.contains('full')&&!inView(c)){c.scrollIntoView({behavior:'smooth'});return 450}return 0};
+const goEv=(how,id)=>dispatchEvent(new CustomEvent('go',{detail:{how,id}}));
+const setHour=h=>{const r=$('hour');r.value=h;r.dispatchEvent(new Event('input'))};
+const OFF=/\b(off|stop|end|disable|cancel|hide|no more|quit|exit|close)\b|turn it off|don'?t/;
+const SYSW=[[/gate|face ?id|entrance|scan/,'nfc','the Face ID gate'],[/bin|trash|waste|rubbish|recycl/,'bin','the AI trash bin'],[/garden|water|plant|irrigat/,'water','the smart garden'],[/tracker/,'track','the solar tracker'],[/turbine|wind|solar|panel/,'energy','solar + wind'],[/class(room)?|hologram|board/,'class','the future classroom']];
+const RULES=[
+ [/^(help|commands?|what can you do|\?)/,()=>({t:'Here\'s what I can do:<ul><li>Time: <b>night, morning, sunset, 3 pm, play the day</b></li><li>Weather: <b>rain / stop the rain, go live</b></li><li>Views: <b>drone, walk, tour, orbit, AR, full screen, take a photo</b></li><li>Systems: <b>show the gate / bin / garden / tracker / classroom, open the gate</b></li><li>Layers: <b>energy flow, sound, fire drill</b></li><li>Years: <b>2025 / 2050</b></li><li>Pages: <b>dashboard, student app, game, parents, admin</b></li><li>Questions: <b>battery? solar? weather? time? who came in?</b></li></ul>You can chain them: "make it night and fly the drone".'})],
+ [/battery/,()=>({t:`The battery bank is at <b>${Math.round(SIM.battery)}%</b>.`})],
+ [/how much|solar now|power now|energy now|producing/,()=>({t:`Right now: solar <b>${Math.round(SIM.solar)} W</b>, wind <b>${Math.round(SIM.wind)} W</b>, campus use <b>${Math.round(SIM.use)} W</b>.`})],
+ [/\bweather\b|temperature|degrees|\bhot\b|\bcold\b/,()=>{const w=WX.data;if(!w){getWx(true);return{t:'Checking the Kfarchima weather — ask me again in a second.'}}return{t:`Kfarchima: <b>${Math.round(w.temperature_2m)}°</b>, ${(WMO[w.weather_code]||'').toLowerCase()}, wind ${Math.round(w.wind_speed_10m)} km/h.`}}],
+ [/what time|the time|time is it/,()=>({t:`It's <b>${SIM.hh(beirutHour())}</b> in Kfarchima. The 3D campus shows <b>${SIM.hh()}</b>.`})],
+ [/who (came|checked|entered)|entries|check.?ins|log/,()=>{const e=SIM.entries.slice(0,4);return{t:e.length?'Latest at the Face ID gate:<ul>'+e.map(x=>`<li>${x.t} · ${x.who}</li>`).join('')+'</ul>':'No one has come through the gate yet.'}}],
+ [/fire|drill|evacuat|emergency|alarm/,c=>{if(OFF.test(c)){window.drill(false);return{t:'Drill ended — everyone walks back.'}}if(!has3d()){window.drill(true);return{t:'Fire drill started — counting on the dashboard.'}}return{d:toCampus(),f:()=>goEv('drill'),t:'Fire drill started — everyone walks to the court and Face ID counts them.'}}],
+ [/drone|fly over|aerial|from the sky|bird.?s.?eye/,c=>OFF.test(c)?{f:()=>btn('m-orbit').click(),t:'Drone landed.'}:{d:toCampus(),f:()=>goEv('drone'),t:'Taking off — drone flight over the campus.'}],
+ [/\bwalk|first.?person|on foot/,c=>({d:toCampus(),f:()=>goEv('walk'),t:'You\'re at the entrance — walk in with WASD or the left thumb.'})],
+ [/\btour\b|guide me|show me around/,c=>OFF.test(c)?{f:()=>btn('texit').click(),t:'Tour ended.'}:{d:toCampus(),f:()=>goEv('tour'),t:'Starting the 8-stop tour.'}],
+ [/\bar\b|augmented|on my table|on the table/,c=>({d:toCampus(),f:()=>goEv('ar'),t:'Opening AR — point your phone at a table.'})],
+ [/orbit|normal view|reset (the )?view|go back|exit/,c=>({f:()=>btn('m-orbit').click(),t:'Back to orbit view.'})],
+ [/full ?screen|expand|bigger/,c=>({d:toCampus(),f:()=>{const f=$('stage').classList.contains('full');if(OFF.test(c)?f:!f)btn('expand').click()},t:OFF.test(c)?'Full screen off.':'Full screen on.'})],
+ [/\bphoto|snapshot|screenshot|picture/,c=>({d:toCampus(),f:()=>btn('snapB').click(),t:'Snapshot taken — save it from the preview.'})],
+ [/energy|power|flow|electric/,c=>({d:toCampus(),f:()=>tog('flowB',!OFF.test(c)),t:OFF.test(c)?'Energy flow hidden.':'Energy flow on — yellow from the sun, blue from the wind, green to the buildings.'})],
+ [/sound|audio|noise|ambien|mute|quiet|silen/,c=>{const off=OFF.test(c)||/mute|quiet|silen/.test(c);return{f:()=>tog('soundB',!off),t:off?'Sound off.':'Sound on — birds, wind and rain.'}}],
+ [/\blive\b|real (time|weather)|kfarchima now/,c=>{const off=OFF.test(c);window.setLive(!off);return{t:off?'Live mode off.':'Live: the campus now runs on the real Kfarchima time and weather.'}}],
+ [/rain|storm|wet/,c=>{const off=OFF.test(c);return{d:toCampus(),f:()=>tog('rain',!off),t:off?'The sky clears.':'Rain on — solar drops and the garden waters itself.'}}],
+ [/sunny|clear sky|clear the sky/,c=>({f:()=>tog('rain',false),t:'Clear skies.'})],
+ [/2025|today'?s school|the past|old (school|campus)|before/,()=>({d:toCampus(),f:()=>tog('e25',true),t:'This is the school in 2025 — no smart systems yet.'})],
+ [/2050|future/,()=>({d:toCampus(),f:()=>tog('e50',true),t:'Back to 2050.'})],
+ [/play (the )?day|time.?lapse|speed up|fast forward/,c=>({d:toCampus(),f:()=>{if(OFF.test(c)===SIM.play)btn('play').click()},t:OFF.test(c)?'Paused.':'Playing the day — one hour every 4 seconds.'})],
+ [/(\d{1,2})(?::(\d\d))?\s*(am|pm)?/,(c,m)=>{let h=+m[1]+(+m[2]||0)/60;if(m[3]==='pm'&&h<12)h+=12;if(m[3]==='am'&&h>=12)h-=12;if(h>23.9)return null;return{d:toCampus(),f:()=>setHour(h),t:`Time set to <b>${SIM.hh(h)}</b>.`}}],
+ [/night|dark|midnight|evening/,c=>({d:toCampus(),f:()=>setHour(/midnight/.test(c)?0:21.5),t:'Night — the lights come on.'})],
+ [/sunset|dusk/,()=>({d:toCampus(),f:()=>setHour(18.1),t:'Sunset.'})],
+ [/sunrise|dawn|morning/,()=>({d:toCampus(),f:()=>setHour(7.4),t:'Morning — students are arriving.'})],
+ [/noon|midday|lunch|afternoon|\bday\b|daytime|bright/,()=>({d:toCampus(),f:()=>setHour(13),t:'Daytime.'})],
+ [/open (the )?gate|let (me|someone) in/,()=>{dispatchEvent(new CustomEvent('gateopen'));SIM.entry('Visitor · Face ID (assistant)');return{d:toCampus(),f:()=>goEv('fly','nfc'),t:'Face recognised — gate open, entry logged.'}}],
+ [/sort|throw/,c=>{const it=/banana|apple|food|peel|organic/.test(c)?{c:'o'}:{c:'n'};SIM.sorted(it.c);return{t:`Sorted as <b>${it.c==='o'?'organic':'non-organic'}</b> — counted on the dashboard.`}}],
+ [/dashboard|data|stats|numbers|chart/,()=>({f:()=>$('live').scrollIntoView({behavior:'smooth'}),t:'Here\'s the live data.'})],
+ [/student|phone app|the app/,()=>({f:()=>$('student').scrollIntoView({behavior:'smooth'}),t:'Here\'s the student app — pick a student and press Play the day.'})],
+ [/game|play against|beat the ai/,()=>({f:()=>$('game').scrollIntoView({behavior:'smooth'}),t:'Can you beat the AI bin?'})],
+ [/systems|all the systems|list/,()=>({f:()=>$('systems').scrollIntoView({behavior:'smooth'}),t:'Here are all the systems.'})],
+ [/parent/,()=>({f:()=>location.href='parent.html',t:'Opening the parent portal (code 2050)…'})],
+ [/admin|staff|teacher panel/,()=>({f:()=>location.href='admin.html',t:'Opening the admin panel (PIN 2050)…'})],
+];
+function one(c){
+ for(const [re,fn] of RULES){const m=c.match(re);if(!m)continue;
+  // "show the bin", "go to the garden" → fly to a system before generic rules catch the words
+  if(/show|go to|take me|zoom|look at|where/.test(c)&&!/energy flow|drill|drone|dashboard|data|student|parent|admin|game/.test(c)){for(const [sr,id,name] of SYSW)if(sr.test(c))return{d:toCampus(),f:()=>goEv('fly',id),t:`Here's ${name}.`}}
+  const r=fn(c,m);if(r)return r}
+ for(const [sr,id,name] of SYSW)if(sr.test(c))return{d:toCampus(),f:()=>goEv('fly',id),t:`Here's ${name}.`};
+ return null}
+function run(text,spoken){text=text.trim();if(!text)return;say(text.replace(/[<>&]/g,''),true);
+ const parts=text.toLowerCase().replace(/[!.]+$/,'').split(/\s*(?:,|;|\band then\b|\bthen\b|\band\b|\balso\b)\s*/).filter(Boolean);
+ const out=[];let delay=0;
+ for(const p of parts){const r=one(p);if(!r){out.push(`I didn't get "<b>${p.replace(/[<>&]/g,'')}</b>".`);continue}
+  if(r.f){const need3d=r.d!==undefined;if(need3d&&!has3d()&&!/drill|live|parent|admin/.test(p)){out.push('The 3D campus isn\'t loaded on this device, so I can\'t do that one.');continue}
+   delay=Math.max(delay,r.d||0);const f=r.f;setTimeout(()=>{try{f()}catch(e){}},delay+out.length*120)}
+  out.push(r.t)}
+ if(out.every(o=>o.startsWith('I didn'))&&out.length)out.push('Try <b>"help"</b> to see what I can do.');
+ say(out.join('<br>'));
+ if(spoken&&'speechSynthesis'in window){const u=new SpeechSynthesisUtterance(out.join('. ').replace(/<[^>]+>/g,''));u.lang='en-US';u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}}
+window.assistant=run;
+$('aiF').onsubmit=e=>{e.preventDefault();run(inp.value);inp.value=''};
+$('aiChips').onclick=e=>{const b=e.target.closest('button');if(b)run(b.textContent)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const mic=$('aiMic');mic.hidden=false;let rec=null;
+ mic.onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='en-US';rec.interimResults=true;mic.setAttribute('aria-pressed',true);inp.placeholder='Listening…';
+  rec.onresult=e=>{const r=e.results[e.results.length-1];inp.value=r[0].transcript;if(r.isFinal){run(inp.value,true);inp.value=''}};
+  rec.onend=rec.onerror=()=>{rec=null;mic.setAttribute('aria-pressed',false);inp.placeholder='e.g. make it night and start the drone'};rec.start()}}
+}
 
 // system cards
 const svg=p=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
