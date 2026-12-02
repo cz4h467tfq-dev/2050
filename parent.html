@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parent portal · School of 2050</title>
+<meta name="theme-color" content="#15291f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315291f'/%3E%3Cpath d='M6 17 16 8l10 9' fill='none' stroke='%23c4472f' stroke-width='3'/%3E%3Crect x='10' y='17' width='12' height='8' fill='%23efe7d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm family dashboard — what a parent wants to know at 07:45 and at 14:50, nothing more
+   IDEA: the school day as one line of time, with the bus, lunch and the Face ID gate hanging off it
+   PICTURE: a big live status ("On campus since 07:41") over a timeline that fills as the day moves
+   COLOUR+TYPE: limestone paper, pine rail, terracotta only for actions and alerts; Archivo + Manrope, JetBrains Mono for times and money
+   DIALS: VARIANCE 5 · MOTION 4 · DENSITY 5 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#12110d);--panel:light-dark(#fbfaf6,#1b1a15);--ink:light-dark(#1b2a21,#ece6da);--muted:light-dark(#5d6b61,#a2aea4);--line:light-dark(#e3d8c4,#2b3a30);
+--pine:#15291f;--terra:#c4472f;--terra2:light-dark(#b13d27,#ef7a5f);--ok:light-dark(#2f7d47,#6fd08f);--warn:light-dark(#b7791f,#f2b14a);--soft:light-dark(#efe6d4,#1f2b23);--r:18px;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+::selection{background:#c4472f;color:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Manrope,sans-serif;font-weight:800;font-stretch:104%;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f2b14a;outline-offset:2px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.label{font:700 .72rem/1.3 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--pine);background:var(--pine);color:#f3ecdf;font-weight:700;font-size:.92rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .2s,color .2s,transform .15s var(--ease)}
+.btn:hover{background:#21402f}.btn:active{transform:scale(.98)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}.btn.g:hover{background:var(--soft)}
+.btn.t{background:var(--terra);border-color:var(--terra);color:#fff}.btn.t:hover{background:#a93a25}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.85rem}
+
+/* sign in */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(120% 80% at 50% 0%,#21503a,#0b1d13)}
+#login[hidden]{display:none}
+.lcard{width:min(440px,100%);background:#f6f1e7;color:#1b2a21;border-radius:24px;padding:28px;display:grid;gap:16px;box-shadow:0 30px 60px #0006}
+.lcard .back{color:#5d6b61;text-decoration:none;font-size:.85rem;font-weight:600}
+.lcard h1{font-size:2.1rem}
+.lcard .lede{color:#4e5a52}
+.kids{border:0;padding:0;margin:0;display:grid;gap:8px}
+.kids legend{font-weight:700;font-size:.9rem;margin-bottom:8px}
+.kid-opt{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #d8ccb4;border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.kid-opt:has(input:checked){border-color:#15291f;box-shadow:0 0 0 2px #15291f}
+.kid-opt input{position:absolute;opacity:0;pointer-events:none}
+.kid-opt:has(input:focus-visible){outline:3px solid #f2b14a;outline-offset:2px}
+.kid-opt b{display:block;font-size:.95rem}.kid-opt small{color:#5d6b61}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 .95rem Archivo,sans-serif;letter-spacing:.02em}
+.lcard label.code{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+.lcard input#code{min-height:50px;border-radius:14px;border:1px solid #d8ccb4;background:#fff;padding:0 16px;font:500 1.2rem 'JetBrains Mono',monospace;letter-spacing:.3em;color:#1b2a21}
+.hint{font-size:.85rem;color:#4e5a52;background:#efe6d4;border-radius:14px;padding:10px 12px}
+.err{color:#b13d27;font-size:.88rem;min-height:1.2em}
+
+/* shell */
+#app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+#app[hidden]{display:none}
+.rail{background:var(--pine);color:#f3ecdf;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;z-index:10}
+.brand{font:800 1rem Archivo,sans-serif;font-stretch:110%;text-transform:uppercase;padding:4px 10px 18px;line-height:1.15}
+.brand small{display:block;font:500 .78rem Manrope,sans-serif;text-transform:none;color:#a9c0b0;margin-top:2px}
+.rail button{position:relative;min-height:46px;border:0;background:none;border-radius:14px;text-align:left;padding:0 12px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:.93rem;color:#dfe8e1;transition:background .2s}
+.rail button:hover{background:#ffffff12}
+.rail button[aria-current=true]{background:#f3ecdf;color:var(--pine)}
+.rail svg{flex:none}
+.badge{margin-left:auto;min-width:22px;height:22px;border-radius:999px;background:var(--terra);color:#fff;font:700 .72rem Manrope,sans-serif;display:grid;place-items:center;padding:0 6px}
+.badge:empty{display:none}
+.rail .sp{flex:1}
+.rail a{color:#cfe0d6;font-size:.88rem;padding:8px 12px;text-decoration:none;border-radius:10px}
+.rail a:hover{background:#ffffff12}
+main{padding:22px clamp(16px,3vw,36px) 48px;display:grid;gap:18px;align-content:start;max-width:1180px;width:100%}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:14px;margin-right:auto}
+.who .av{width:54px;height:54px;font-size:1.1rem}
+.who h1{font-size:clamp(1.5rem,3vw,2.1rem)}
+.sel{position:relative}
+.sel select{appearance:none;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel);padding:0 38px 0 16px;font-weight:600;font-size:.9rem;cursor:pointer}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--soft)}
+.seg button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:none;font:600 .82rem 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--pine);color:#f3ecdf}
+.clockline{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+
+/* status */
+.status{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.st-main{background:var(--pine);color:#f3ecdf;padding:clamp(20px,3vw,30px);display:grid;gap:10px;align-content:center}
+.st-l{display:flex;align-items:center;gap:10px;font:700 .75rem Manrope,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#a9c0b0}
+.dot{width:10px;height:10px;border-radius:50%;background:#6fd08f;box-shadow:0 0 0 0 #6fd08f88;animation:ping 1.8s infinite}
+.dot.off{background:#a9c0b0;animation:none}.dot.bus{background:#f2b14a;box-shadow:0 0 0 0 #f2b14a88}
+@keyframes ping{to{box-shadow:0 0 0 10px #6fd08f00}}
+.st-main h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-stretch:108%}
+.st-main p{color:#cfe0d6;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.kpis>div{background:var(--panel);padding:18px 16px;display:grid;gap:4px;align-content:center}
+.kpis b{font:500 clamp(1.4rem,2.6vw,2rem)/1 'JetBrains Mono',monospace;letter-spacing:-.03em}
+.kpis span{font-size:.8rem;color:var(--muted);line-height:1.3}
+
+/* panels */
+.view{display:grid;gap:18px}
+.view[hidden]{display:none}
+.g2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.2vw,24px);display:grid;gap:14px}
+.panel h2{font-size:1.15rem;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.panel h2 small{font:500 .78rem 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:0}
+
+/* timeline */
+.tline{list-style:none;margin:0;padding:0;display:grid;position:relative}
+.tline::before{content:"";position:absolute;left:61px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tline li{display:grid;grid-template-columns:48px 28px minmax(0,1fr);gap:0 0;align-items:start;padding:9px 0;position:relative}
+.tline time{font:500 .8rem 'JetBrains Mono',monospace;color:var(--muted);padding-top:2px}
+.tline i{width:14px;height:14px;border-radius:50%;margin:3px 0 0 5px;background:var(--panel);border:2px solid var(--line);position:relative;z-index:1}
+.tline li.done i{background:var(--ink);border-color:var(--ink)}
+.tline li.now i{background:var(--terra);border-color:var(--terra);box-shadow:0 0 0 5px color-mix(in oklch,var(--terra) 22%,transparent)}
+.tline li.now{background:color-mix(in oklch,var(--terra) 7%,transparent);border-radius:12px}
+.tline b{display:block;font-weight:700;font-size:.95rem}
+.tline span{display:block;font-size:.85rem;color:var(--muted)}
+.tline li:not(.done):not(.now) b{color:var(--muted)}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font:700 .68rem Manrope,sans-serif;text-transform:uppercase;letter-spacing:.06em;vertical-align:2px;background:var(--soft);color:var(--ink)}
+.tag.live{background:#dff3e6;color:#1d5a34}
+
+/* forms */
+.form{display:grid;gap:12px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:grid;gap:6px;font-size:.85rem;font-weight:700}
+.form input,.form select,.form textarea{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;font-weight:500;font-size:.95rem}
+.form textarea{min-height:84px;resize:vertical}
+.ok{border-radius:12px;padding:10px 12px;font-size:.88rem;background:#dff3e6;color:#1d5a34}
+.ok.r{background:#f8e0da;color:#8a2a18}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:.88rem}
+.list li b{display:block}
+
+/* bus */
+.map{width:100%;height:auto;display:block;border-radius:14px;background:light-dark(#eae2d0,#18221c)}
+.map .blk{fill:light-dark(#e1d6bf,#1f2c24)}
+.map .rd{fill:none;stroke:light-dark(#fbf8f1,#2c3a31);stroke-width:7;stroke-linecap:round}
+.map .route{fill:none;stroke:var(--pine);stroke-width:5;stroke-linecap:round}
+.map .done{fill:none;stroke:var(--terra);stroke-width:5;stroke-linecap:round}
+.map .stop{fill:var(--panel);stroke:var(--pine);stroke-width:3}
+.map .stop.me{stroke:var(--terra);stroke-width:4}
+.map text{font:700 10px Manrope,sans-serif;fill:var(--ink)}
+.stops{list-style:none;margin:0;padding:0;display:grid}
+.stops li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.stops li:last-child{border:0}
+.stops time{font:500 .82rem 'JetBrains Mono',monospace;color:var(--muted)}
+.stops li.past{color:var(--muted)}
+.chip{padding:2px 10px;border-radius:999px;font:700 .7rem Manrope,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--soft)}
+.chip.me{background:var(--terra);color:#fff}
+.eta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.eta b{font:500 clamp(1.8rem,4vw,2.6rem)/1 'JetBrains Mono',monospace;letter-spacing:-.04em}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:14px;background:var(--soft);cursor:pointer;font-size:.9rem;font-weight:600}
+.sw input{appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:color-mix(in oklch,var(--ink) 22%,transparent);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s var(--ease);box-shadow:0 1px 3px #0003}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{transform:translateX(18px)}
+.sw small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+
+/* canteen */
+.wallet{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wallet b{font:500 clamp(2.2rem,5vw,3.2rem)/1 'JetBrains Mono',monospace;letter-spacing:-.04em}
+.tops{display:flex;gap:8px;flex-wrap:wrap}
+.menu{list-style:none;margin:0;padding:0;display:grid}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu li:last-child{border:0}
+.menu b{display:block;font-size:.95rem}.menu small{color:var(--muted);font-size:.8rem}
+.menu .pr{font:500 .9rem 'JetBrains Mono',monospace}
+.step{display:flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px}
+.step button{width:34px;height:34px;border:0;border-radius:50%;background:none;cursor:pointer;font-weight:700;font-size:1.1rem;line-height:1}
+.step button:hover{background:var(--panel)}
+.step output{min-width:20px;text-align:center;font:500 .9rem 'JetBrains Mono',monospace}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:4px}
+.total b{font:500 1.3rem 'JetBrains Mono',monospace}
+
+/* messages */
+.msgs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:18px;align-items:start}
+.threads{display:grid;gap:8px}
+.threads button{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;position:relative}
+.threads button[aria-current=true]{border-color:var(--pine);box-shadow:0 0 0 1px var(--pine)}
+.threads b{font-size:.92rem;padding-right:60px}.threads small{color:var(--muted);font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.threads time{position:absolute;right:14px;top:12px;font:500 .74rem 'JetBrains Mono',monospace;color:var(--muted)}
+.threads .new::before{content:"";position:absolute;left:-4px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--terra)}
+.bubbles{display:grid;gap:10px}
+.bub{max-width:88%;padding:12px 14px;border-radius:16px 16px 16px 4px;background:var(--soft);font-size:.92rem}
+.bub.me{justify-self:end;border-radius:16px 16px 4px 16px;background:var(--pine);color:#f3ecdf}
+.bub time{display:block;margin-top:4px;font:500 .72rem 'JetBrains Mono',monospace;opacity:.7}
+.reply{display:flex;gap:8px}
+.reply textarea{flex:1;min-height:46px;max-height:140px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:11px 14px;resize:vertical}
+
+/* privacy */
+.face{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.face svg{width:84px;height:84px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--panel);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.facts b{font-size:.9rem}.facts span{font-size:.86rem;color:var(--muted)}
+.scans{width:100%;border-collapse:collapse;font-size:.88rem}
+.scans th{text-align:left;font:700 .7rem Manrope,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)}
+.scans td{padding:9px 6px;border-bottom:1px solid var(--line)}
+.scans td.mono{font-size:.82rem}
+dialog{border:0;border-radius:22px;padding:24px;max-width:min(420px,calc(100% - 32px));background:var(--panel);color:var(--ink);box-shadow:0 30px 60px #0007}
+dialog::backdrop{background:#0b1d13aa;backdrop-filter:blur(3px)}
+dialog h3{font-size:1.4rem;margin-bottom:8px}
+dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--pine);color:#f3ecdf;padding:12px 18px;border-radius:999px;font-size:.9rem;font-weight:600;opacity:0;transition:opacity .3s,transform .3s var(--ease);pointer-events:none;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{font-size:.78rem;color:var(--muted)}
+
+@media(max-width:980px){.g2,.msgs{grid-template-columns:1fr}.status{grid-template-columns:1fr}}
+@media(max-width:900px){
+ #app{grid-template-columns:1fr}
+ .rail{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;border-top:1px solid #ffffff1a}
+ .rail .brand,.rail .sp,.rail a{display:none}
+ .rail button{flex:1;flex-direction:column;gap:3px;min-height:56px;padding:4px 2px;font-size:.68rem;text-align:center;justify-content:center;border-radius:12px}
+ .rail button .badge{position:absolute;top:2px;right:calc(50% - 22px);margin:0;min-width:18px;height:18px;font-size:.62rem}
+ main{padding-bottom:110px}
+ .toast{bottom:92px}
+ .mob-top{display:flex!important}
+}
+.mob-top{display:none;justify-content:space-between;align-items:center;gap:10px;font-size:.85rem}
+.mob-top a{color:var(--muted)}
+@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr 1fr}.kpis>div{padding:14px 10px}.facts{grid-template-columns:1fr}.form .row{grid-template-columns:1fr}.face{grid-template-columns:1fr}.seg button{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+
+<section id="login">
+<form class="lcard" id="lform" autocomplete="off" novalidate>
+<a class="back" href="index.html">← School of 2050</a>
+<h1>Parent portal</h1>
+<p class="lede">Your child's school day at CND Kfarchima — arrival, the bus, lunch and messages, in one place.</p>
+<fieldset class="kids" id="kidPick"><legend>Whose parent are you?</legend></fieldset>
+<label class="code" for="code">Parent code<input id="code" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="one-time-code" aria-describedby="hint err"></label>
+<p class="hint" id="hint">Demo code: <b class="mono">2050</b>. Everything you do here stays in this browser.</p>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">Sign in</button>
+</form>
+</section>
+
+<div id="app" hidden>
+<nav class="rail" aria-label="Sections">
+<div class="brand">School of 2050<small>Parent portal · CND Kfarchima</small></div>
+<button data-v="today" aria-current="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg>Today</button>
+<button data-v="bus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></svg>Bus</button>
+<button data-v="canteen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 12v9M17 21V3c-2.2 0-3.5 3-3.5 7.5 0 2.5 1.2 3.5 3.5 3.5"/></svg>Canteen</button>
+<button data-v="messages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3.5 21l1.4-4.6A8.5 8.5 0 1 1 21 12z"/></svg>Messages<span class="badge" id="badge"></span></button>
+<button data-v="privacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 15c1.6 1.3 4.4 1.3 6 0M9.5 10h.01M14.5 10h.01"/></svg>Face ID</button>
+<span class="sp"></span>
+<a href="index.html">Public site</a><a href="admin.html">Staff admin</a><a href="#" class="signout">Sign out</a>
+</nav>
+
+<main>
+<div class="mob-top"><a href="index.html">← School of 2050</a><a href="#" class="signout">Sign out</a></div>
+<header class="top">
+<div class="who"><div class="av" id="av">MH</div><div><h1 id="kname">Maya Haddad</h1><p class="muted" id="kgrade">Grade 9</p></div></div>
+<div class="sel"><label class="vh" for="kidSel">Child</label><select id="kidSel"></select></div>
+<div class="seg" role="group" aria-label="Demo clock"><button data-t="now" aria-pressed="true">Now</button><button data-t="7.92" aria-pressed="false">07:55</button><button data-t="12.6" aria-pressed="false">12:36</button><button data-t="15.1" aria-pressed="false">15:06</button></div>
+</header>
+
+<section class="status" aria-live="polite">
+<div class="st-main"><p class="st-l"><span class="dot" id="sdot"></span><span id="sLab">On campus</span></p><h2 id="sHead">Since 07:41</h2><p id="sSub">Face ID gate · Kfarchima</p></div>
+<div class="kpis"><div><b id="kAtt">97%</b><span>attendance this term</span></div><div><b id="kPts">240</b><span>eco points</span></div><div><b id="kBal">$18.50</b><span>canteen wallet</span></div></div>
+</section>
+
+<section class="view" data-v="today">
+<div class="g2">
+<div class="panel"><h2>Today <small id="tDay"></small></h2><ol class="tline" id="tline"></ol></div>
+<div class="panel"><h2>Absent or late?</h2>
+<form class="form" id="absForm">
+<div class="row"><label>Date<input type="date" id="aDate" required></label><label>What happens<select id="aType"><option>Absent all day</option><option>Arriving late</option><option>Leaving early</option></select></label></div>
+<label>Reason<select id="aWhy"><option>Unwell</option><option>Doctor or dentist</option><option>Family reason</option><option>Other</option></select></label>
+<label><span>Note for the school office <span class="muted" style="font-weight:500">(optional)</span></span><textarea id="aNote" maxlength="240" placeholder="e.g. back on Thursday"></textarea></label>
+<button class="btn t" type="submit">Send to the school office</button>
+</form>
+<ul class="list" id="absList"></ul>
+<p class="demo">Reports appear in the staff admin panel straight away, and the student is marked as excused.</p>
+</div>
+</div>
+</section>
+
+<section class="view" data-v="bus" hidden>
+<div class="g2">
+<div class="panel"><h2 id="busTitle">Bus 4 <small id="busClock"></small></h2>
+<svg class="map" id="map" viewBox="0 0 360 220" role="img" aria-label="Map of the bus route from the first stop to the school gate">
+<rect class="blk" x="16" y="20" width="70" height="54" rx="8"/><rect class="blk" x="104" y="16" width="86" height="40" rx="8"/><rect class="blk" x="236" y="72" width="104" height="56" rx="8"/><rect class="blk" x="24" y="104" width="64" height="48" rx="8"/><rect class="blk" x="150" y="150" width="96" height="52" rx="8"/><rect class="blk" x="262" y="150" width="82" height="52" rx="8"/><rect class="blk" x="100" y="78" width="70" height="40" rx="8"/>
+<path class="rd" d="M0 92h360M96 0v220M224 0v220M0 138h120"/>
+<path class="route" id="route" d="M30 190C70 190 84 160 104 142S150 128 170 120 204 98 214 82 246 46 268 42 310 40 330 40"/>
+<path class="done" id="routeDone" d="M30 190C70 190 84 160 104 142S150 128 170 120 204 98 214 82 246 46 268 42 310 40 330 40"/>
+<g id="stopsG"></g>
+<g id="school" transform="translate(330 40)"><rect x="-13" y="-30" width="26" height="18" rx="3" fill="#15291f"/><path d="M-16 -29 0 -40 16 -29" fill="none" stroke="#c4472f" stroke-width="3" stroke-linejoin="round"/><rect x="-3" y="-21" width="6" height="9" fill="#efe7d6"/></g>
+<g id="busG"><rect x="-15" y="-10" width="30" height="20" rx="6" fill="#c4472f"/><rect x="-11" y="-7" width="22" height="6" rx="2" fill="#f6efe2"/><text x="0" y="8" text-anchor="middle" style="fill:#fff;font-size:8px" id="busNum">4</text></g>
+</svg>
+<div class="eta"><b id="eta">—</b><span class="muted" id="etaSub"></span></div>
+<button class="btn g sm" id="watch" style="justify-self:start">Watch a morning run (30 s)</button>
+</div>
+<div class="panel"><h2>Stops</h2><ul class="stops" id="stops"></ul>
+<label class="sw"><span>Tell me when <span class="kfirst">Maya</span> gets on and off<small>The bus door has a Face ID camera too</small></span><input type="checkbox" id="notify" checked></label></div>
+</div>
+</section>
+
+<section class="view" data-v="canteen" hidden>
+<div class="g2">
+<div class="panel"><h2>Tomorrow's lunch <small>pre-order by 20:00</small></h2>
+<ul class="menu" id="menu"></ul>
+<div class="total"><span class="muted">Order total <b id="oTot" class="mono">$0.00</b></span><button class="btn t" id="order" disabled>Pre-order for tomorrow</button></div>
+<p class="demo" id="orderNote">Collected at the counter at 12:30 with a Face ID scan — no cash, no cards.</p>
+</div>
+<div class="panel"><h2>Wallet</h2>
+<div class="wallet"><b id="bal">$18.50</b><span class="muted" id="limitTxt">Daily limit $6</span></div>
+<div class="tops"><button class="btn g sm" data-top="5">+ $5</button><button class="btn g sm" data-top="10">+ $10</button><button class="btn g sm" data-top="20">+ $20</button></div>
+<div class="form"><label>Daily spending limit<select id="limit"><option value="4">$4 a day</option><option value="6" selected>$6 a day</option><option value="8">$8 a day</option><option value="0">No limit</option></select></label></div>
+<p class="label">Recent</p><ul class="list" id="spend"></ul>
+<p class="demo">Demo wallet — no real payment is taken.</p>
+</div>
+</div>
+</section>
+
+<section class="view" data-v="messages" hidden>
+<div class="msgs">
+<div class="threads" id="threads"></div>
+<div class="panel"><h2 id="thTitle">—</h2><div class="bubbles" id="bubbles"></div>
+<form class="reply" id="replyF"><label class="vh" for="replyT">Reply</label><textarea id="replyT" placeholder="Write a reply…" maxlength="500"></textarea><button class="btn" type="submit">Send</button></form></div>
+</div>
+</section>
+
+<section class="view" data-v="privacy" hidden>
+<div class="g2">
+<div class="panel">
+<div class="face"><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="2" y="2" width="80" height="80" rx="22" fill="#15291f"/><path d="M18 30v-8a4 4 0 0 1 4-4h8M54 18h8a4 4 0 0 1 4 4v8M66 54v8a4 4 0 0 1-4 4h-8M30 66h-8a4 4 0 0 1-4-4v-8" fill="none" stroke="#6fd08f" stroke-width="3.5" stroke-linecap="round"/><path d="M33 50c5 4 13 4 18 0" fill="none" stroke="#efe7d6" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="37" r="2.6" fill="#efe7d6"/><circle cx="50" cy="37" r="2.6" fill="#efe7d6"/></svg>
+<div><h2 style="display:block">Face ID for <span class="kfirst">Maya</span></h2><p class="muted" id="fStat">On · checks in at the gate and the bus door in about 0.4 s</p></div></div>
+<label class="sw"><span>Use Face ID<small id="fSub">Off means the guard checks in by name — nothing else changes</small></span><input type="checkbox" id="consent" checked></label>
+<div class="facts">
+<div><b>What is stored</b><span>An encrypted face template — a list of numbers made from the face. Never a photo.</span></div>
+<div><b>Where it lives</b><span>On the school's own server in Kfarchima. Not in the cloud, never sold or shared.</span></div>
+<div><b>Who can see it</b><span>No one. The gate only answers "<span class="kfull">Maya Haddad</span>" or "not recognised".</span></div>
+<div><b>How long</b><span>Until <span class="kfirst">Maya</span> leaves the school — or until you delete it.</span></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn g sm" id="dl">Download our data</button><button class="btn t sm" id="del">Delete the face template</button></div>
+</div>
+<div class="panel"><h2>Face ID scans <small>last school days</small></h2>
+<div style="overflow-x:auto"><table class="scans"><thead><tr><th scope="col">Day</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Where</th></tr></thead><tbody id="scans"></tbody></table></div>
+<p class="demo">Only the time and the gate are logged. Parents see their own child; staff see attendance.</p></div>
+</div>
+</section>
+</main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT"><h3 id="dlgT">Delete the face template?</h3><p class="muted" id="dlgP">The gate will stop recognising Maya straight away. She checks in with the guard by name until you turn Face ID on again and she re-enrols at the office (30 seconds).</p>
+<div class="acts"><button class="btn g" value="cancel" id="dlgNo">Keep it</button><button class="btn t" id="dlgYes">Delete now</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KIDS=[
+ {n:'Maya Haddad',g:'Grade 9',id:'2050-0912',c:'#c4472f',stop:1,c1:'Physics',c2:'Mathematics',lunch:['Chicken taouk wrap',3.5],att:97,pts:240},
+ {n:'Karim Nassar',g:'Grade 11',id:'2050-1107',c:'#2f4a6b',stop:2,c1:'Chemistry',c2:'English literature',lunch:['Fattoush bowl',2.5],att:95,pts:185},
+ {n:'Nour Khoury',g:'Grade 7',id:'2050-0731',c:'#3f8a4f',stop:0,c1:'Science',c2:'Arabic',lunch:['Zaatar manakish',1.5],att:99,pts:310}];
+const STOPS=[['Main road',6.92],['Pharmacy corner',7.13],['Municipality square',7.4],['School gate',7.68]];
+const MENU=[['Zaatar manakish','Baked this morning',1.5],['Cheese manakish','Akkawi cheese',2],['Chicken taouk wrap','Garlic sauce, pickles',3.5],['Fattoush bowl','Sumac, crispy bread',2.5],['Labneh sandwich','Mint, cucumber',2.25],['Fruit cup','Seasonal',1.25],['Water','500 ml',.5]];
+const ini=n=>n.split(' ').map(w=>w[0]).join('');
+const hh=h=>{h=((h%24)+24)%24;const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const money=v=>'$'+v.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let kid=LS.get('sch2050_parent_kid',0),view='today',demoT=null,watchT=null,thread='phys';
+if(!KIDS[kid])kid=0;
+const K=()=>KIDS[kid],first=()=>K().n.split(' ')[0];
+
+// --- Beirut time
+function beirut(){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Beirut',hour:'numeric',minute:'numeric',weekday:'short',hourCycle:'h23'}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return{h:+g('hour')+ +g('minute')/60,wd:g('weekday')}}catch(e){const d=new Date();return{h:d.getHours()+d.getMinutes()/60,wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]}}}
+const now=()=>demoT!=null?{h:demoT,wd:'Mon',demo:true}:beirut();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const consent=()=>{const c=LS.get('sch2050_consent',{})[K().n];return c?c:{on:true}};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2800)}
+
+// --- sign in
+$('kidPick').insertAdjacentHTML('beforeend',KIDS.map((k,i)=>`<label class="kid-opt"><input type="radio" name="kid" value="${i}" ${i===kid?'checked':''}><span class="av" style="background:${k.c}">${ini(k.n)}</span><span><b>${k.n}</b><small>${k.g}</small></span></label>`).join(''));
+$('lform').onsubmit=e=>{e.preventDefault();const v=$('code').value.trim();if(v!=='2050'){$('err').textContent=v?'That code is not right — the demo code is 2050.':'Enter the 4-digit code.';$('code').focus();return}
+ kid=+(new FormData($('lform')).get('kid')||0);LS.set('sch2050_parent_kid',kid);LS.set('sch2050_parent_in',true);enter()};
+$$('.signout').forEach(a=>a.onclick=e=>{e.preventDefault();LS.set('sch2050_parent_in',false);$('app').hidden=true;$('login').hidden=false;$('code').value='';$('err').textContent=''});
+function enter(){$('login').hidden=true;$('app').hidden=false;$('kidSel').innerHTML=KIDS.map((k,i)=>`<option value="${i}" ${i===kid?'selected':''}>${k.n} · ${k.g}</option>`).join('');render();window.scrollTo(0,0)}
+$('kidSel').onchange=e=>{kid=+e.target.value;LS.set('sch2050_parent_kid',kid);render();toast(`Showing ${K().n}`)};
+
+// --- navigation
+function go(v){view=v;$$('.rail button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));$$('.view').forEach(s=>s.hidden=s.dataset.v!==v);if(v==='messages'){const r=LS.get('sch2050_read',{});r[K().id+thread]=1;LS.set('sch2050_read',r)}render()}
+$$('.rail button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));demoT=b.dataset.t==='now'?null:+b.dataset.t;watchT=null;render()});
+
+// --- the school day
+function day(){const k=K(),c=consent(),fid=c.on?'Face ID gate · 0.4 s':'Checked in by the guard',st=STOPS[k.stop];
+ return[[st[1],'bus',`Got on Bus 4 · ${st[0]}`,c.on?'Face ID at the bus door':'Ticked off by the driver'],[7.68,'in','Arrived at school',fid],[8,'class',k.c1,'Future Classroom'],[9.67,'eco','Recess','Sorted 3 items in the AI bin · +15 pts'],[10,'class',k.c2,'Room 2'+(10+kid*7)],[12.5,'food','Lunch',`${k.lunch[0]} · ${money(k.lunch[1])} from the wallet`],[13.17,'eco','Garden duty','Bed 2 · the pump ran 4 minutes'],[14.77,'out','Left school',c.on?'Face ID gate':'Signed out by the guard'],[14.87,'bus','Got on Bus 4 home','Arrives around 15:30']]}
+function appLog(){const a=LS.get('sch2050_log',[]),t0=new Date();t0.setHours(0,0,0,0);return a.filter(e=>e.n===K().n&&e.at>=t0.getTime())}
+function status(){const {h,wd,demo}=now(),c=consent(),k=K(),st=STOPS[k.stop];
+ if(!demo&&(wd==='Sat'||wd==='Sun'))return['off','Weekend','No school today','The school bus runs again on Monday at 06:55.'];
+ const log=!demo&&appLog()[0];if(log&&Date.now()-log.at<3*36e5)return log.dir==='in'?['on','On campus',`Since ${log.t}`,'Scanned in from the student app demo']:['off','Left school',`At ${log.t}`,'Scanned out from the student app demo'];
+ if(h<st[1])return['off','At home',`Bus 4 picks ${first()} up at ${hh(st[1])}`,`${st[0]} stop`];
+ if(h<7.68)return['bus','On the bus',`Arriving at ${hh(7.68)}`,c.on?'Face ID logged the boarding':'The driver ticked the register'];
+ if(h<14.77)return['on','On campus',`Since ${hh(7.68)}`,c.on?'Face ID gate · Kfarchima':'Checked in by the guard'];
+ if(h<15.5)return['bus','On the bus home',`Home around ${hh(15.5)}`,'Left school at '+hh(14.77)];
+ return['off','Home',`Left school at ${hh(14.77)}`,`${!demo&&wd==='Fri'?'Monday':'Tomorrow'}: Bus 4 at ${hh(st[1])}`]}
+function renderStatus(){const [d,l,h,sub]=status(),k=K();$('sdot').className='dot'+(d==='on'?'':d==='bus'?' bus':' off');$('sLab').textContent=l;$('sHead').textContent=h;$('sSub').textContent=sub;
+ const w=wallet();$('kAtt').textContent=k.att+'%';$('kPts').textContent=k.pts+appLog().filter(e=>e.dir==='in').length*2;$('kBal').textContent=money(w.bal)}
+function renderToday(){const {h,wd,demo}=now(),weekend=!demo&&(wd==='Sat'||wd==='Sun'),ev=day().map(e=>[...e,false]);
+ for(const e of appLog())ev.push([+e.t.slice(0,2)+ +e.t.slice(3)/60,e.dir,e.dir==='in'?'Scanned in':'Scanned out','From the student app',true]);
+ ev.sort((a,b)=>a[0]-b[0]);let nowI=-1;if(!weekend)ev.forEach((e,i)=>{if(e[0]<=h)nowI=i});const live=nowI>=0&&h-ev[nowI][0]<1;
+ $('tDay').textContent=weekend?'a typical day':demo?'demo time '+hh(h):'Kfarchima '+hh(h);
+ $('tline').innerHTML=ev.map((e,i)=>`<li class="${weekend||i<nowI||(i===nowI&&!live)?'done':i===nowI?'now':''}"><time>${hh(e[0])}</time><i></i><div><b>${esc(e[2])}${e[4]?'<span class="tag live">live</span>':''}</b><span>${esc(e[3])}</span></div></li>`).join('');
+ const notes=LS.get('sch2050_notes',[]).filter(n=>n.n===K().n);
+ $('absList').innerHTML=notes.slice(0,3).map(n=>`<li><div><b>${esc(n.type)} · ${esc(n.date)}</b>${esc(n.why)}${n.note?' — '+esc(n.note):''}</div><span class="tag">sent</span></li>`).join('')}
+if(!$('aDate').value)$('aDate').value=today();
+$('absForm').onsubmit=e=>{e.preventDefault();const n=LS.get('sch2050_notes',[]);n.unshift({n:K().n,date:$('aDate').value||today(),type:$('aType').value,why:$('aWhy').value,note:$('aNote').value.trim(),at:Date.now()});LS.set('sch2050_notes',n.slice(0,30));$('aNote').value='';render();toast('Sent — the school office sees it now')};
+
+// --- bus
+const route=$('route'),L=route.getTotalLength(),stopP=[0,.3,.62,1];
+$('stopsG').innerHTML=stopP.map((p,i)=>{const q=route.getPointAtLength(p*L);return`<circle class="stop" data-i="${i}" cx="${q.x}" cy="${q.y}" r="6"/>`}).join('');
+function busAt(h){if(h>=6.92&&h<7.68){const s=STOPS;let i=0;while(i<3&&h>=s[i+1][1])i++;const f=(h-s[i][1])/(s[i+1][1]-s[i][1]);return{p:stopP[i]+(stopP[i+1]-stopP[i])*f,run:'to'}}
+ if(h>=14.87&&h<15.55)return{p:1-(h-14.87)/.68,run:'home'};return{p:h<6.92?0:h<14.87?1:0,run:null}}
+function renderBus(){const k=K(),h=watchT!=null?watchT:now().h,b=busAt(h),q=route.getPointAtLength(b.p*L),q2=route.getPointAtLength(Math.min(L,b.p*L+2));
+ const a=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI;$('busG').setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.abs(a)>90?a+180:a})`);
+ $('routeDone').style.strokeDasharray=`${b.p*L} ${L}`;$$('#stopsG circle').forEach((c,i)=>c.classList.toggle('me',i===k.stop));
+ $('busClock').textContent=(watchT!=null?'replay ':'')+hh(h);
+ const mine=STOPS[k.stop];let eta,sub;
+ if(b.run==='to'){if(h<mine[1]){eta=Math.max(1,Math.round((mine[1]-h)*60))+' min';sub=`until Bus 4 reaches ${mine[0]}`}else{eta=Math.max(1,Math.round((7.68-h)*60))+' min';sub=`to school · ${first()} is on board`}}
+ else if(b.run==='home'){eta=Math.max(1,Math.round((15.55-h)*60))+' min';sub=`until ${first()} is home`}
+ else if(h<6.92){eta=hh(mine[1]);sub=`pick-up at ${mine[0]} · leaves the depot at 06:55`}
+ else if(h<14.87){eta='At school';sub='Bus 4 waits in the car park until 14:52'}
+ else{eta='Done';sub='No more runs today'}
+ $('eta').textContent=eta;$('etaSub').textContent=sub;
+ $('stops').innerHTML=STOPS.map((s,i)=>`<li class="${b.run==='to'&&h>s[1]?'past':''}"><time>${hh(s[1])}</time><span>${s[0]}</span>${i===k.stop?`<span class="chip me">${esc(first())}'s stop</span>`:i===3?'<span class="chip">school</span>':'<span></span>'}</li>`).join('');
+ $('notify').checked=LS.get('sch2050_notify',{})[k.id]!==false}
+$('notify').onchange=e=>{const n=LS.get('sch2050_notify',{});n[K().id]=e.target.checked;LS.set('sch2050_notify',n);toast(e.target.checked?`You'll get a notification when ${first()} gets on and off`:'Bus notifications off')};
+let watchRaf=0;$('watch').onclick=()=>{cancelAnimationFrame(watchRaf);const t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?3000:30000;
+ const step=t=>{const f=Math.min(1,(t-t0)/dur);watchT=6.92+(7.68-6.92)*f;renderBus();if(f<1)watchRaf=requestAnimationFrame(step);else{watchT=null;toast(`${first()} arrived at school — Face ID logged it`);renderBus()}};watchRaf=requestAnimationFrame(step)};
+
+// --- canteen
+function wallet(){const w=LS.get('sch2050_wallet',{});return w[K().id]||{bal:18.5,limit:6,orders:[]}}
+function saveW(x){const w=LS.get('sch2050_wallet',{});w[K().id]=x;LS.set('sch2050_wallet',w)}
+let cart={};
+function renderCanteen(){const w=wallet(),k=K(),{h}=now();$('bal').textContent=money(w.bal);$('limit').value=String(w.limit);$('limitTxt').textContent=w.limit?`Daily limit ${money(w.limit)}`:'No daily limit';
+ $('menu').innerHTML=MENU.map((m,i)=>`<li><div><b>${m[0]}</b><small>${m[1]}</small></div><span class="pr">${money(m[2])}</span><div class="step"><button data-d="-1" data-i="${i}" aria-label="One less ${m[0]}">−</button><output aria-live="polite">${cart[i]||0}</output><button data-d="1" data-i="${i}" aria-label="One more ${m[0]}">+</button></div></li>`).join('');
+ const tot=Object.entries(cart).reduce((s,[i,n])=>s+MENU[i][2]*n,0);$('oTot').textContent=money(tot);$('order').disabled=!tot;
+ const sp=[...w.orders.slice(0,3).map(o=>[`Pre-order · ${o.items}`,o.total,'tomorrow'])];if(h>=12.5)sp.push([`Lunch · ${k.lunch[0]}`,k.lunch[1],'today 12:31']);sp.push(['Lunch · Fruit cup + water',1.75,'yesterday']);
+ $('spend').innerHTML=sp.slice(0,4).map(s=>`<li><div><b>${esc(s[0])}</b><span class="muted">${s[2]}</span></div><span class="mono">−${money(s[1])}</span></li>`).join('')}
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;cart[i]=Math.max(0,Math.min(5,(cart[i]||0)+ +b.dataset.d));renderCanteen();$(`menu`).querySelector(`button[data-i="${i}"][data-d="${b.dataset.d}"]`)?.focus()});
+$('order').onclick=()=>{const w=wallet(),tot=Object.entries(cart).reduce((s,[i,n])=>s+MENU[i][2]*n,0);
+ if(w.limit&&tot>w.limit){toast(`That's over the ${money(w.limit)} daily limit`);return}if(tot>w.bal){toast('Not enough in the wallet — top up first');return}
+ w.bal=Math.round((w.bal-tot)*100)/100;w.orders.unshift({items:Object.entries(cart).filter(([,n])=>n).map(([i,n])=>(n>1?n+'× ':'')+MENU[i][0]).join(', '),total:tot,at:Date.now()});w.orders=w.orders.slice(0,8);saveW(w);cart={};render();toast(`Ordered — ${first()} collects it at 12:30 with Face ID`)};
+$$('[data-top]').forEach(b=>b.onclick=()=>{const w=wallet();w.bal+= +b.dataset.top;saveW(w);render();toast(`Added $${b.dataset.top} — demo, no real payment`)});
+$('limit').onchange=e=>{const w=wallet();w.limit=+e.target.value;saveW(w);render()};
+
+// --- messages
+const TH=()=>[{id:'phys',from:`${K().c1} teacher`,t:'10:12',text:`${first()}'s group finished the solar tracker model today. They present it to Grade 8 on Thursday — parents are welcome at 13:00 in the Future Classroom.`},
+ {id:'office',from:'School office',t:'09:05',text:'Fire drill on Friday at 10:00. Everyone walks to the basketball court and the Face ID cameras count who is safe — please don\'t call the school during the drill.'},
+ {id:'eco',from:'Eco club',t:'Mon',text:'The AI bin sorted 1,240 items this month: 63% organic, all composted for the garden beds. Thank you for the extra lunch boxes!'}];
+function renderMsgs(){const th=TH(),read=LS.get('sch2050_read',{}),rep=LS.get('sch2050_msgs',{})[K().id]||{};
+ $('threads').innerHTML=th.map(t=>{const last=(rep[t.id]||[]).slice(-1)[0];return`<button data-th="${t.id}" aria-current="${t.id===thread}" class="${read[K().id+t.id]?'':'new'}"><time>${t.t}</time><b>${esc(t.from)}</b><small>${esc(last?'You: '+last.text:t.text)}</small></button>`}).join('');
+ const cur=th.find(t=>t.id===thread)||th[0];$('thTitle').textContent=cur.from;
+ $('bubbles').innerHTML=`<div class="bub">${esc(cur.text)}<time>${cur.t}</time></div>`+(rep[cur.id]||[]).map(m=>`<div class="bub me">${esc(m.text)}<time>${m.t}</time></div>`).join('');
+ $('badge').textContent=th.filter(t=>!read[K().id+t.id]).length||''}
+$('threads').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;thread=b.dataset.th;const r=LS.get('sch2050_read',{});r[K().id+thread]=1;LS.set('sch2050_read',r);renderMsgs()});
+$('replyF').onsubmit=e=>{e.preventDefault();const v=$('replyT').value.trim();if(!v)return;const all=LS.get('sch2050_msgs',{}),mine=all[K().id]||{};(mine[thread]=mine[thread]||[]).push({text:v,t:hh(beirut().h)});all[K().id]=mine;LS.set('sch2050_msgs',all);$('replyT').value='';renderMsgs();toast('Sent')};
+$('replyT').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('replyF').requestSubmit()});
+
+// --- Face ID & privacy
+function setConsent(v){const c=LS.get('sch2050_consent',{});c[K().n]={...(c[K().n]||{}),...v,at:Date.now()};LS.set('sch2050_consent',c);render()}
+function renderPrivacy(){const c=consent(),k=K();$('consent').checked=c.on!==false;
+ $('fStat').textContent=c.on===false?(c.deleted?`Off · template deleted ${new Date(c.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} — the guard checks ${first()} in by name`:`Off · the guard checks ${first()} in by name`):c.reenrol?`On · ${first()} re-enrols at the office camera tomorrow (30 seconds)`:'On · checks in at the gate and the bus door in about 0.4 s';
+ $('del').disabled=c.deleted===true;
+ let seed=k.id.split('').reduce((s,ch)=>s+ch.charCodeAt(0),0);const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const days=['Mon','Tue','Wed','Thu','Fri'],rows=[];for(let i=0;i<5;i++){const inT=7.55+rnd()*.25,outT=14.75+rnd()*.12;rows.push([days[i],hh(inT),hh(outT),rnd()<.8?'Main gate':'Bus door'])}
+ for(const e of appLog().slice(0,2))rows.unshift(['Today',e.dir==='in'?e.t:'—',e.dir==='out'?e.t:'—','Student app']);
+ $('scans').innerHTML=rows.slice(0,6).map(r=>`<tr><td>${r[0]}</td><td class="mono">${c.on===false&&r[0]!=='Today'?'guard':r[1]}</td><td class="mono">${c.on===false&&r[0]!=='Today'?'guard':r[2]}</td><td>${r[3]}</td></tr>`).join('')}
+$('consent').onchange=e=>{const c=consent();if(e.target.checked){setConsent({on:true,reenrol:!!c.deleted,deleted:false});toast(c.deleted?`Face ID on — ${first()} re-enrols at the office`:'Face ID on')}else{setConsent({on:false});toast(`Face ID off — the guard checks ${first()} in by name`)}};
+const dlg=$('dlg');$('del').onclick=()=>{$('dlgP').textContent=`The gate will stop recognising ${first()} straight away. ${first()} checks in with the guard by name until you turn Face ID on again and re-enrols at the office (30 seconds).`;if(dlg.showModal)dlg.showModal();else if(confirm('Delete the face template?'))doDel()};
+const doDel=()=>{setConsent({on:false,deleted:true,reenrol:false});toast('Face template deleted')};
+$('dlgNo').onclick=()=>dlg.close();$('dlgYes').onclick=()=>{dlg.close();doDel()};
+$('dl').onclick=()=>{const k=K(),data={student:{name:k.n,grade:k.g,id:k.id},faceId:{...consent(),stored:'encrypted face template (no photo)'},absenceReports:LS.get('sch2050_notes',[]).filter(n=>n.n===k.n),wallet:wallet(),messages:LS.get('sch2050_msgs',{})[k.id]||{},exported:new Date().toISOString(),note:'Demo data from the School of 2050 parent portal'};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=`school2050-${k.id}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Downloaded')};
+
+// --- render
+function render(){const k=K();$('av').textContent=ini(k.n);$('av').style.background=k.c;$('kname').textContent=k.n;$('kgrade').textContent=`${k.g} · ID ${k.id}`;
+ $$('.kfirst').forEach(e=>e.textContent=first());$$('.kfull').forEach(e=>e.textContent=k.n);
+ renderStatus();renderToday();renderBus();renderCanteen();renderMsgs();renderPrivacy()}
+setInterval(()=>{if(!$('app').hidden&&watchT==null){renderStatus();if(view==='today')renderToday();if(view==='bus')renderBus()}},20000);
+addEventListener('storage',()=>{if(!$('app').hidden)render()});
+if(LS.get('sch2050_parent_in',false))enter();
+}
+</script>
+</body></html>

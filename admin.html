@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, precise staff console — the school office's control room
-   IDEA: the attendance register reimagined as a live board fed by the NFC gate
+   IDEA: the attendance register reimagined as a live board fed by the Face ID gate
    PICTURE: the big "on campus now" readout with arrivals filling in minute by minute
    COLOUR+TYPE: pine green rail, limestone panels, terracotta for alerts; Archivo + Manrope, JetBrains Mono for numbers
    LAYOUT: side rail (tabs) → overview / students / check-ins / systems; drawer for one student */
@@ -168,7 +168,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
 <div class="panel"><h2>Alerts <small id="a-n"></small></h2><div class="alerts" id="alerts"></div></div>
 </div>
 <div class="g2">
-<div class="panel"><h2>Latest check-ins <small>live from the NFC gate</small></h2><ul class="feed" id="feed"></ul></div>
+<div class="panel"><h2>Latest check-ins <small>live from the Face ID gate</small></h2><ul class="feed" id="feed"></ul></div>
 <div class="panel"><h2>Attendance by grade</h2><div class="grades" id="grades"></div></div>
 </div>
 </section>
@@ -224,7 +224,15 @@ const pill=st=>`<span class="pill ${PC[st]}">${st}</span>`;
 
 // link with the public site's student demo (same browser)
 let lastApp=0;
-function readApp(init){let a=[];try{a=JSON.parse(localStorage.getItem('sch2050_log')||'[]')}catch(e){}
+// link with the parent portal (same browser): absence reports excuse the student, Face ID consent shows on the record
+const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pnotes={},faceOff=new Set();const seenP=new Set();
+function readParent(init){let ns=[],cs={};try{ns=JSON.parse(localStorage.getItem('sch2050_notes')||'[]');cs=JSON.parse(localStorage.getItem('sch2050_consent')||'{}')}catch(e){}
+ const d=new Date(),td=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');pnotes={};faceOff=new Set();
+ for(const n of ns.slice().reverse()){const s=S.find(x=>x.name===n.n);if(!s||n.date!==td)continue;if(n.type==='Absent all day')excused.add(s.id);pnotes[s.id]=`Parent report: ${escH(n.type.toLowerCase())} — ${escH(n.why)}${n.note?' ('+escH(n.note)+')':''}`;
+  if(!seenP.has(n.at)){seenP.add(n.at);if(!init)toast(`Parent report: ${s.name} — ${n.type.toLowerCase()}`)}}
+ for(const [name,c] of Object.entries(cs)){const s=S.find(x=>x.name===name);if(s&&c&&c.on===false)faceOff.add(s.id)}}
+function readApp(init){readParent(init);let a=[];try{a=JSON.parse(localStorage.getItem('sch2050_log')||'[]')}catch(e){}
  for(const e of a.slice().reverse()){if(e.at<=lastApp)continue;lastApp=e.at;const s=S.find(x=>x.name===e.n);if(!s)continue;
   const [h,m]=e.t.split(':').map(Number),tm=h*60+m;s.app=true;
   if(e.dir==='in'){s.arr=tm;s.dep=null;if(!init)toast(`${s.name} scanned in from the student app`)}else{s.dep=tm}
@@ -259,6 +267,7 @@ function draw(){$('clk').textContent=T(now);
   const early=st.filter(([s,k])=>k==='Left'&&s.dep<LEAVE-60);if(early.length)al.push(['',`${early.map(x=>x[0].name).join(', ')} left campus early.`]);
   const fill=Math.min(98,R(20+(now-START)/(15*60-START)*85));if(fill>80)al.push(['w',`AI bin is ${fill}% full — schedule emptying.`]);
   if(now>12*60)al.push(['w','Garden bed 2 below 35% moisture — pump scheduled.']);
+  for(const id in pnotes){const s=S.find(x=>x.id===id);if(s)al.push(['w',`${s.name}: ${pnotes[id]}`])}
   if(!al.length)al.push(['w','No alerts. First bell at 08:00.']);
   $('a-n').textContent=al.length+' active';$('alerts').innerHTML=al.map(([k,t])=>`<div class="alert ${k}"><i></i>${t}</div>`).join('');
   $('feed').innerHTML=LOG.slice(-14).reverse().map(e=>`<li data-id="${e.s.id}"><time>${T(e.t)}</time><span class="who"><span class="av" style="background:${e.s.col};width:28px;height:28px;font-size:11px">${ini(e.s)}</span>${e.s.name}${e.s.app?' <small>· app</small>':''}</span>${e.dir==='in'?pill(e.t>BELL?'Late':'On campus').replace('On campus','In'):'<span class="pill p-left">Out</span>'}</li>`).join('')||'<li><time>—</time>Waiting for the first scan…<span></span></li>';
@@ -274,7 +283,7 @@ function draw(){$('clk').textContent=T(now);
   $('lgc').textContent=`${rows.length} scans today`}
  if(tab==='systems'){const h=now/60,e=Math.max(0,Math.sin((h-6)/12*Math.PI)),scans=LOG.length,fill=Math.min(98,R(20+(now-START)/(15*60-START)*85)),sorted=S.reduce((a,s)=>a+s.sorted,0);
   const card=(t,ok,v,sub)=>`<div class="panel"><h2>${t} <span class="pill ${ok?'p-on':'p-late'}">${ok?'Online':'Check'}</span></h2><div class="big">${v}</div><p class="muted" style="margin:4px 0 0">${sub}</p></div>`;
-  $('sys').innerHTML=card('NFC entrance gate',1,scans+' scans','Last scan '+(LOG.length?T(LOG[LOG.length-1].t):'—')+' · reader RC522 + ESP32')+
+  $('sys').innerHTML=card('Face ID entrance gate',1,scans+' scans','Last scan '+(LOG.length?T(LOG[LOG.length-1].t):'—')+' · ESP32-CAM face recognition · avg 0.4 s')+
    card('AI trash bin',fill<90,fill+'% full',`${sorted+31} items sorted today · AI accuracy 94%`)+
    card('Garden watering',1,now>12*60?'Pump scheduled':'Beds OK','Bed moisture 62% · 41% · 55%')+
    card('Solar + wind',1,R(52*e*1.3+12)+' W',`Battery ${Math.min(100,R(58+e*30))}% · wind ${R(8+e*4)} W`)+
@@ -300,13 +309,13 @@ function openS(id){const s=S.find(x=>x.id===id);if(!s)return;const k=status(s);
  <div class="stats"><div><span class="muted">Arrived today</span><b>${s.arr!=null&&now>=s.arr?T(s.arr):'—'}</b></div><div><span class="muted">Attendance (30 days)</span><b>${s.att}%</b></div><div><span class="muted">Late arrivals (30 days)</span><b>${s.late30}</b></div><div><span class="muted">Eco points</span><b>${s.pts}</b></div></div>
  <div class="panel"><h2>Last 10 school days</h2><div class="dots">${s.hist.map(h=>`<span style="background:${D[h][0]}" title="${h==='P'?'Present':h==='L'?'Late':'Absent'}">${D[h][1]}</span>`).join('')}</div><p class="muted" style="margin:8px 0 0">P present · L late · A absent</p></div>
  <div class="panel"><h2>Today</h2>${tl.length?`<ul class="tline">${tl.sort((a,b)=>a[0]-b[0]).map(([t,x])=>`<li><time>${T(t)}</time><span>${x}</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">No activity yet today.</p>'}</div>
- <div class="panel"><h2>Info</h2><p style="margin:0;font-size:14px">Class ${s.grade}${s.sec} · Homeroom room ${200+s.grade*10+(s.sec==='B'?2:1)}<br>Garden duty: ${s.duty?'today':'not this week'}<br>Parent contact: on file${notes[s.id]?`<br>Note: ${notes[s.id]}`:''}</p></div>
+ <div class="panel"><h2>Info</h2><p style="margin:0;font-size:14px">Class ${s.grade}${s.sec} · Homeroom room ${200+s.grade*10+(s.sec==='B'?2:1)}<br>Garden duty: ${s.duty?'today':'not this week'}<br>Parent contact: on file${faceOff.has(s.id)?'<br>Face ID: switched off by a parent — guard check-in':''}${pnotes[s.id]?'<br>'+pnotes[s.id]:''}${notes[s.id]?`<br>Note: ${notes[s.id]}`:''}</p></div>
  <div class="acts">${k==='Absent'||k==='Missing'?'<button class="btn" id="dEx">Mark as excused</button>':''}<button class="btn t" id="dMsg">Notify parents</button><button class="btn g" id="dNote">Add note</button></div>
  <p class="muted" style="margin:0">Demo record — simulated student.</p>`;
  $('drawer').hidden=false;$('dX').focus();
  $('dX').onclick=closeD;
  $('dMsg').onclick=()=>toast(`Message to ${s.first}'s parents queued (demo — nothing is sent)`);
- $('dNote').onclick=()=>{const n=['Forgot card — scanned manually','Left early for a doctor appointment','Excellent eco-team work this week'][Math.floor(Math.random()*3)];notes[s.id]=n;toast('Note added');openS(id)};
+ $('dNote').onclick=()=>{const n=['Not recognised (new glasses) — verified by the guard','Left early for a doctor appointment','Excellent eco-team work this week'][Math.floor(Math.random()*3)];notes[s.id]=n;toast('Note added');openS(id)};
  $('dEx')&&($('dEx').onclick=()=>{excused.add(s.id);toast(`${s.name} marked as excused`);openS(id);draw()})}
 function closeD(){$('drawer').hidden=true}
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeD()});

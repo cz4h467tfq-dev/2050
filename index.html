@@ -122,7 +122,7 @@ section{position:relative}
 .info .row button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #15140f;font:700 .9rem var(--f-body);cursor:pointer;background:#15140f;color:#efe7d6}
 .info .row button.alt{background:transparent;color:#15140f}
 .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:none;font-size:22px;cursor:pointer;color:inherit}
-.toast{top:72px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:999px;font-size:.9rem;font-weight:500;max-width:calc(100% - 24px);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast{top:72px;left:50%;transform:translateX(-50%);width:max-content;padding:10px 16px;border-radius:999px;font-size:.9rem;font-weight:500;max-width:calc(100% - 24px);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:720px){.toast{top:116px}}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--night);font:700 1rem var(--f-body);z-index:6;text-align:center;padding:20px}
@@ -327,12 +327,95 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 [data-reveal].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none}.mega .line>span{transform:none}}
+
+/* Face ID (student demo) */
+.fid{position:relative;width:min(210px,70%);aspect-ratio:1;margin:4px auto 0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#2c4537,#15140f 72%);display:grid;place-items:center;isolation:isolate;box-shadow:0 0 0 1px #15140f22}
+.fid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.fid-av{width:80%;height:80%;margin-top:24%}
+.fid-line{position:absolute;left:12%;right:12%;top:20%;height:2px;border-radius:2px;background:#5fffc0;box-shadow:0 0 14px 3px #5fffc099;opacity:0}
+.fid.scan .fid-line{opacity:1;animation:fidscan .9s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes fidscan{from{top:18%}to{top:80%}}
+.fid-c{position:absolute;width:20%;height:20%;border:3px solid #efe7d6cc}
+.fid-c.c1{left:13%;top:13%;border-right:0;border-bottom:0;border-radius:16px 0 0 0}.fid-c.c2{right:13%;top:13%;border-left:0;border-bottom:0;border-radius:0 16px 0 0}
+.fid-c.c3{left:13%;bottom:13%;border-right:0;border-top:0;border-radius:0 0 0 16px}.fid-c.c4{right:13%;bottom:13%;border-left:0;border-top:0;border-radius:0 0 16px 0}
+.fid.scan .fid-c{border-color:#5fffc0;transition:border-color .2s}
+.fid-dots{position:absolute;inset:0;background:radial-gradient(#5fffc0 1.1px,transparent 1.6px) 0 0/13px 13px;opacity:0;-webkit-mask:radial-gradient(circle at 50% 44%,#000 26%,transparent 58%);mask:radial-gradient(circle at 50% 44%,#000 26%,transparent 58%)}
+.fid.scan .fid-dots{opacity:.55;animation:fiddots 1.4s linear infinite}
+@keyframes fiddots{to{background-position:0 13px}}
+.fid.ok{box-shadow:0 0 0 4px #2f7d47}.fid.ok .fid-c{border-color:#6fd08f}
+.fid.ok::after{content:"";position:absolute;right:12%;bottom:12%;width:38px;height:38px;border-radius:50%;background:#2f7d47 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 0 0 3px #f4f1ea}
+.fid-name{text-align:center;display:grid;gap:2px}
+.fid-name b{font:800 1.15rem var(--f-display);font-stretch:105%}
+.fid-name small{color:#6b6660;font:500 .78rem var(--f-mono)}
+.pbtn.ghost{background:transparent;color:#15140f;border:1px solid #15140f33}
+.pbtn.ghost:hover{background:#15140f0d}
+/* 3D: options, drone, drill */
+.layers{top:70px;right:12px;width:280px;padding:8px;border-radius:22px;display:grid;gap:2px;z-index:5}
+.layers[hidden]{display:none}
+.lay-h{margin:6px 12px 6px;font:700 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:#9fb6a7}
+.layers button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:54px;padding:6px 12px;border:0;border-radius:16px;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.layers button:hover{background:#ffffff12}
+.layers button:focus-visible,.dhud button:focus-visible,.drillbar button:focus-visible{outline:2px solid #efe7d6;outline-offset:2px}
+.layers b{display:block;font:700 .92rem/1.25 var(--f-body)}
+.layers small{display:block;color:#9fb6a7;font-size:.78rem;line-height:1.3}
+.sw{width:36px;height:22px;border-radius:999px;background:#ffffff26;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#efe7d6;transition:transform .25s var(--ease)}
+.layers [aria-pressed=true] .sw{background:var(--accent)}
+.layers [aria-pressed=true] .sw::after{transform:translateX(14px)}
+.tr #layB[aria-expanded=true]{background:#efe7d6;color:var(--night)}
+@media(max-width:720px){.layers{top:auto;bottom:68px;left:8px;right:8px;width:auto}.tr{gap:6px}.tr .ibtn{width:44px;height:44px}}
+.d-only{display:none!important}
+.stage[data-mode=drone] .d-only{display:flex!important}
+.stage[data-mode=drone]::before,.stage[data-mode=drone]::after{content:"";position:absolute;left:0;right:0;height:6%;background:#07090a;z-index:3;pointer-events:none}
+.stage[data-mode=drone]::before{top:0}.stage[data-mode=drone]::after{bottom:0}
+.dhud{left:50%;transform:translateX(-50%);bottom:calc(6% + 12px);align-items:center;gap:14px;padding:6px 6px 6px 16px;border-radius:999px;white-space:nowrap;z-index:5}
+.dhud b{font:700 .74rem var(--f-body);text-transform:uppercase;letter-spacing:.1em}
+.dhud .mono{font-size:.82rem;color:#cfe0d4}
+.dhud button,.drillbar button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#efe7d6;color:#15291f;font:700 .85rem var(--f-body);cursor:pointer}
+.rec{width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:rec 1.2s steps(2,jump-none) infinite}
+@keyframes rec{50%{opacity:.15}}
+.dframe{inset:calc(6% + 16px) 18px calc(6% + 80px);pointer-events:none;z-index:4}
+.dframe i{position:absolute;width:26px;height:26px;border:2px solid #ffffffb3}
+.dframe i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.dframe i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.dframe i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.dframe i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.drillbar{right:12px;bottom:76px;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px;border-radius:20px;background:color-mix(in oklch,#3b0e09 88%,transparent);border-color:#ff5a4a55;z-index:5}
+.drillbar[hidden]{display:none}
+.drillbar b{display:block;font:700 .92rem var(--f-body)}
+.drillbar small{display:block;color:#f6cfc6;font-size:.8rem}
+.drillbar .mono{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.drillbar .dot{flex:none;width:12px;height:12px;border-radius:50%;background:#ff3b30;animation:ping 1s infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 #ff3b30aa}to{box-shadow:0 0 0 12px #ff3b3000}}
+@media(max-width:720px){.drillbar{left:8px;right:8px;top:132px;bottom:auto}.stage.drilling .toast{top:200px}}
+.btn.t{background:none;border-color:transparent;color:var(--text);padding:0 10px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.btn.t:hover{text-decoration-thickness:2px}
+/* new dashboard tiles */
+.t-weather{grid-column:span 4}.t-impact{grid-column:span 5}.t-safety{grid-column:span 3}
+.wx{display:flex;align-items:center;gap:16px}
+.wx b{display:block;font:700 1rem var(--f-body)}
+#w-temp:empty{display:none}
+.wx .sub{display:block;line-height:1.45}
+.tbtn{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--text);background:var(--text);color:var(--bg);font:700 .88rem var(--f-body);cursor:pointer;transition:background .2s,color .2s}
+.tbtn:hover{background:transparent;color:var(--text)}
+.tbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fine{margin:0;font-size:.75rem;line-height:1.45;color:var(--muted)}
+.fine a{color:inherit}
+.kwp{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font-size:.85rem;color:var(--muted)}
+.kwp output{color:var(--text);font-size:.9rem}
+.kwp input{grid-column:1/-1;width:100%;accent-color:var(--accent);height:28px}
+.imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.imp .big{display:block;font-size:clamp(1.45rem,2.4vw,2.1rem)}
+.imp .sub{display:block;margin-top:6px;line-height:1.35}
+.t-safety.on{background:color-mix(in oklch,var(--accent) 10%,var(--surface))}
+.t-safety.on h3 small{color:var(--accent-ink)}
+@media(max-width:1000px){.t-weather,.t-safety{grid-column:span 6}.t-impact{grid-column:span 12}}
+@media(max-width:620px){.t-weather,.t-safety,.t-impact{grid-column:span 12}.imp{grid-template-columns:1fr 1fr}.imp>div:last-child{grid-column:1/-1}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 
 <nav class="nav"><div class="container"><a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#15291f"/><path d="M6 17 16 8l10 9" fill="none" stroke="#c4472f" stroke-width="3"/><rect x="10" y="17" width="12" height="8" fill="#efe7d6"/></svg>School of 2050</a>
-<div class="links"><a href="#campus">3D model</a><a href="#live">Live data</a><a href="#student">Student day</a><a href="#systems">Systems</a><a href="#game">AI bin game</a><a href="admin.html" class="adm">Admin</a><a href="#campus" class="go">Enter campus</a></div></div></nav>
+<div class="links"><a href="#campus">3D model</a><a href="#live">Live data</a><a href="#student">Student day</a><a href="#systems">Systems</a><a href="#game">AI bin game</a><a href="parent.html" class="adm">Parents</a><a href="admin.html" class="adm">Admin</a><a href="#campus" class="go">Enter campus</a></div></div></nav>
 
 <header class="hero" id="top">
 <div class="container hero-top"><p class="label">Collège Notre-Dame des Sœurs Antonines · Kfarchima</p><p class="label">Robotics maquette · <b>Plate 01</b></p></div>
@@ -340,14 +423,14 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 <div class="container hero-grid">
 <div class="hero-copy" data-reveal>
 <p>We rebuilt our own campus as a working maquette — five robotics systems, one live data website, and a 3D school you can walk through, tour at night, or place on your table in AR.</p>
-<div class="cta"><button class="btn p" data-go="tour">Take the 8-stop tour <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="btn s" data-go="walk">Walk it in first person</button></div>
+<div class="cta"><button class="btn p" data-go="tour">Take the 8-stop tour <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="btn s" data-go="walk">Walk it in first person</button><button class="btn t" data-go="drone">Watch the drone flight</button></div>
 <div class="facts"><div><b>05</b><span>connected systems</span></div><div><b>54</b><span>demo students</span></div><div><b>02</b><span>clean sources: sun and wind</span></div></div>
 </div>
 <figure class="hero-fig" data-reveal><img src="campus-west.jpg" alt="Aerial view of the campus: sports court, classroom wing and chapel among pine trees"><figcaption><b>Fig. 1</b>The campus today, Kfarchima. Scroll down for the same campus in 2050.</figcaption></figure>
 </div>
 <div class="marquee" aria-hidden="true"><div class="track">
-<span>NFC entrance</span><i>/</i><span>Solar + wind</span><i>/</i><span>AI trash bin</span><i>/</i><span>Smart garden</span><i>/</i><span>Solar tracker</span><i>/</i><span>Future classroom</span><i>/</i><span>Live data</span><i>/</i><span>AR on your table</span><i>/</i>
-<span>NFC entrance</span><i>/</i><span>Solar + wind</span><i>/</i><span>AI trash bin</span><i>/</i><span>Smart garden</span><i>/</i><span>Solar tracker</span><i>/</i><span>Future classroom</span><i>/</i><span>Live data</span><i>/</i><span>AR on your table</span><i>/</i>
+<span>Face ID entrance</span><i>/</i><span>Solar + wind</span><i>/</i><span>AI trash bin</span><i>/</i><span>Smart garden</span><i>/</i><span>Solar tracker</span><i>/</i><span>Future classroom</span><i>/</i><span>Live data</span><i>/</i><span>AR on your table</span><i>/</i>
+<span>Face ID entrance</span><i>/</i><span>Solar + wind</span><i>/</i><span>AI trash bin</span><i>/</i><span>Smart garden</span><i>/</i><span>Solar tracker</span><i>/</i><span>Future classroom</span><i>/</i><span>Live data</span><i>/</i><span>AR on your table</span><i>/</i>
 </div></div>
 </header>
 
@@ -361,17 +444,17 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 <div id="joy" class="ui"><i></i></div>
 
 <div class="ui glass seg modes o-only" role="group" aria-label="View mode">
-<button id="m-orbit" aria-pressed="true">Orbit</button><button id="m-walk" aria-pressed="false">Walk</button><button id="m-tour" aria-pressed="false">Tour</button><button id="m-ar" aria-pressed="false">AR</button></div>
+<button id="m-orbit" aria-pressed="true">Orbit</button><button id="m-walk" aria-pressed="false">Walk</button><button id="m-tour" aria-pressed="false">Tour</button><button id="m-drone" aria-pressed="false">Drone</button><button id="m-ar" aria-pressed="false">AR</button></div>
 <div class="ui tr o-only"><div class="glass seg" role="group" aria-label="Era"><button id="e25" aria-pressed="false">2025</button><button id="e50" aria-pressed="true">2050</button></div>
 <button class="ibtn glass" id="rain" aria-pressed="false" aria-label="Toggle rain"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 15a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 8a3.5 3.5 0 0 1 0 7z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg></button>
-<button class="ibtn glass" id="snapB" aria-label="Take a snapshot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+<button class="ibtn glass" id="layB" aria-expanded="false" aria-controls="layers" aria-label="More campus options"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2.5 7.8 12 12.6l9.5-4.8z"/><path d="m2.5 12.2 9.5 4.8 9.5-4.8"/><path d="m2.5 16.4 9.5 4.8 9.5-4.8"/></svg></button><button class="ibtn glass" id="snapB" aria-label="Take a snapshot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 <button class="ibtn glass" id="expand" aria-label="Expand to full screen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg></button></div>
 
 <div class="ui glass timebar o-only"><button class="play" id="play" aria-label="Play the day"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" id="playIco"><path d="M5 3l10 6-10 6z"/></svg></button>
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6c46a" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
 <input type="range" id="hour" min="0" max="23.9" step="0.1" value="15.5" aria-label="Time of day"><output id="hourOut">15:30</output></div>
 
-<div class="ui info o-only" id="info"><button class="x" id="infoX" aria-label="Close">×</button><div class="tag" id="i-tag">Campus overview</div><h3 id="i-title">A school designed for tomorrow</h3><p id="i-desc">Six things to try on this campus. Tap a numbered marker, or switch to Walk and explore on foot.</p><ul id="i-list"><li>Drag the sun slider to see the campus at night</li><li>Switch to 2025 to see the school today</li><li>Use AR to put the school on your table</li></ul><div class="row" id="i-btns"><button id="i-act">Start the tour</button><button class="alt" id="i-walk">Walk in</button></div></div>
+<div class="ui info o-only" id="info"><button class="x" id="infoX" aria-label="Close">×</button><div class="tag" id="i-tag">Campus overview</div><h3 id="i-title">A school designed for tomorrow</h3><p id="i-desc">Six things to try on this campus. Tap a numbered marker, or switch to Walk and explore on foot.</p><ul id="i-list"><li>Drag the sun slider to see the campus at night</li><li>Switch to 2025 to see the school today</li><li>Fly over the school in Drone mode</li><li>Open the layers button for live weather, energy flow, sound and a fire drill</li></ul><div class="row" id="i-btns"><button id="i-act">Start the tour</button><button class="alt" id="i-walk">Walk in</button></div></div>
 
 <!-- walk -->
 <div class="ui wtop w-only"><button class="wbtn glass" id="wexit">← Exit walk</button></div>
@@ -384,6 +467,16 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 <div class="ui glass tourbox t-only"><div class="tbar"><i id="tprog"></i></div><h3 id="t-title"></h3><p id="t-text"></p>
 <div class="tnav"><button id="tprev">Back</button><button class="p" id="tnext">Next</button><button id="texit">End tour</button><span id="tcount"></span></div></div>
 
+<div class="ui glass layers o-only" id="layers" hidden>
+<p class="lay-h">Campus options</p>
+<button id="liveB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span><b>Live Kfarchima</b><small>Real time and real weather</small></span><i class="sw"></i></button>
+<button id="flowB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Energy flow</b><small>Watch power move, live</small></span><i class="sw"></i></button>
+<button id="soundB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Ambient sound</b><small>Birds, wind, rain, crickets</small></span><i class="sw"></i></button>
+<button id="drillB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14v-3H5zM12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/></svg><span><b>Fire drill</b><small>Everyone to the court</small></span><i class="sw"></i></button>
+</div>
+<div class="ui glass dhud d-only"><span class="rec" aria-hidden="true"></span><b>Drone</b><span class="mono" id="dAlt">ALT 30 m</span><span class="mono" id="dSpd">22 km/h</span><button id="dexit">Exit</button></div>
+<div class="ui dframe d-only" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="ui glass drillbar" id="drillBar" hidden role="status"><span class="dot" aria-hidden="true"></span><span><b>Fire drill</b><small id="drillN">Walking to the court…</small></span><span class="mono" id="drillT">00:00</span><button id="drillX">End drill</button></div>
 <div class="ui glass toast" id="toast"></div>
 </div>
 <div class="hint3d"><span><b>Orbit</b> drag · pinch to zoom</span><span><b>Walk</b> left thumb moves, right thumb looks</span><span><b>Sun</b> slider sets the hour</span><span><b>2025</b> shows the school today</span></div>
@@ -399,12 +492,23 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 <div style="margin-top:auto"><div class="sub">Battery bank <b id="d-batv" style="color:#efe7d6" class="mono">64%</b></div><div class="meter"><i id="d-bat"></i></div></div></div>
 <div class="tile t-chart"><h3>Energy over time <small>last 80 s</small></h3><div class="fig"><canvas id="chart"></canvas></div>
 <div class="legend"><span><b style="background:#e0a32e"></b>Solar</span><span><b style="background:#5b8fd6"></b>Wind</span><span><b style="background:#c4472f"></b>Use</span></div></div>
-<div class="tile t-log"><h3>NFC entrance <small id="d-ecount">0 today</small></h3><ul class="log" id="d-log"><li><span>—</span>No entries yet</li></ul></div>
+<div class="tile t-log"><h3>Face ID entrance <small id="d-ecount">0 today</small></h3><ul class="log" id="d-log"><li><span>—</span>No entries yet</li></ul></div>
 <div class="tile t-waste"><h3>AI trash bin <small id="d-wtotal"></small></h3>
 <div class="sub">Organic</div><div class="meter"><i id="d-org" style="background:#2f6b3f"></i></div><div class="sub" id="d-orgv"></div>
 <div class="sub" style="margin-top:8px">Non-organic</div><div class="meter"><i id="d-non" style="background:#4f5b66"></i></div><div class="sub" id="d-nonv"></div></div>
 <div class="tile t-garden"><h3>Garden beds <small id="d-pump">Pump off</small></h3><div id="d-beds"></div></div>
 <div class="tile t-track"><h3>Solar tracker <small id="d-trk">On</small></h3><div class="big" id="d-gain" style="color:var(--accent-ink)">+30%</div><div class="sub">extra energy from following the sun, compared with a fixed panel</div></div>
+<div class="tile t-weather"><h3>Kfarchima right now <small id="w-src">simulated</small></h3>
+<div class="wx"><span class="big" id="w-temp">—</span><div><b id="w-cond">Not loaded yet</b><span class="sub" id="w-meta"></span></div></div>
+<span class="sub mono" id="w-time"></span>
+<button class="tbtn" id="w-live" aria-pressed="false">Make the 3D campus live</button><p class="fine">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p></div>
+<div class="tile t-impact"><h3>What it means for the real campus <small>yearly estimate</small></h3>
+<label class="kwp"><span>Solar on the real roofs</span><output id="k-out" class="mono">40 kWp</output><input type="range" id="kwp" min="10" max="150" step="5" value="40" aria-label="Solar size on the real roofs, in kilowatt-peak"></label>
+<div class="imp"><div><span class="big" id="k-kwh">64,000</span><span class="sub">kWh of clean power a year</span></div><div><span class="big" id="k-l">19,200</span><span class="sub">litres of generator diesel avoided</span></div><div><span class="big" id="k-co2">51 t</span><span class="sub">of CO₂ kept out of the air</span></div></div>
+<p class="fine">Estimates, not measurements: ≈1,600 kWh per kWp a year in coastal Lebanon · 0.3 L of diesel per kWh from a generator · 2.68 kg of CO₂ per litre.</p></div>
+<div class="tile t-safety"><h3>Fire drill <small id="s-state">ready</small></h3>
+<div class="big" id="s-time">--:--</div><span class="sub" id="s-meta">Everyone walks to the basketball court. Face ID cameras count who is safe.</span>
+<button class="tbtn" id="s-run">Run a fire drill</button></div>
 </div>
 <p class="demo">Simulated demo data. Connect the ESP32 and Arduino boards to show real readings.</p>
 </div></section>
@@ -425,6 +529,7 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 <ol class="tl" id="tl"></ol>
 <div><p class="label" style="margin-bottom:6px">Eco points leaderboard</p><div class="sub" id="oncampus" style="margin-bottom:8px"></div><ol class="lb" id="lb"></ol></div>
 <div class="admin-cta"><div><b>School staff?</b><p>See who checked in, every student's record and system status. Demo PIN 2050.</p></div><a href="admin.html" class="btn">Admin panel <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+<div class="admin-cta"><div><b>Parent?</b><p>Arrival, the school bus, the canteen wallet, messages and Face ID privacy for your child. Demo code 2050.</p></div><a href="parent.html" class="btn">Parent portal <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
 <p class="demo" style="margin:0">Demo students and their points are simulated to show how the app would work.</p>
 </div></div>
 </div></section>
@@ -447,7 +552,7 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 <p class="quote" data-reveal>We didn't imagine a new school. We took <span>ours</span> and asked what it could become.</p>
 <figure class="vfig" data-reveal><img src="campus-wide.jpg" alt="Wide aerial view of the campus with its rotunda and terracotta roofs" loading="lazy"><figcaption>Fig. 8 — The main wing and rotunda, Kfarchima.</figcaption></figure>
 <p class="vtext" data-reveal>Safer entrances, cleaner energy, less waste and smarter gardens — built from Arduino boards, ESP32s, servos and sensors, on a campus every one of us already knows by heart.</p>
-<div class="chain" data-reveal><div><i>01</i><b>Sense</b><span>NFC readers, light and soil sensors, a camera</span></div><div><i>02</i><b>Decide</b><span>An ESP32 or Arduino reads them</span></div><div><i>03</i><b>Act</b><span>Servos, a pump and the gate respond</span></div><div><i>04</i><b>Share</b><span>Data goes live on this website</span></div></div>
+<div class="chain" data-reveal><div><i>01</i><b>Sense</b><span>Face ID cameras, light and soil sensors, an AI camera</span></div><div><i>02</i><b>Decide</b><span>An ESP32 or Arduino reads them</span></div><div><i>03</i><b>Act</b><span>Servos, a pump and the gate respond</span></div><div><i>04</i><b>Share</b><span>Data goes live on this website</span></div></div>
 </div></section>
 
 <footer><div class="container">
@@ -472,7 +577,7 @@ footer{background:var(--night);color:#b9c8bd;padding:clamp(3rem,6vw,5rem) 0 2rem
 {
 const $=id=>document.getElementById(id);
 const SYS=window.SYS=[
-{id:'nfc',n:1,name:'NFC entrance',tag:'Smart access',text:'A registered student taps an NFC card. The servo gate lifts and the entry appears on the live data website.',list:['RC522 NFC reader + ESP32','Servo-controlled barrier','Live entry log'],act:'Tap your card',icon:'<rect x="5" y="4" width="14" height="18" rx="3"/><path d="M9 10c2-2 4-2 6 0M10.5 13c1-1 2-1 3 0"/><circle cx="12" cy="17" r="1"/>'},
+{id:'nfc',n:1,name:'Face ID entrance',tag:'Smart access',text:'A camera at the gate recognises registered students in under a second. The barrier lifts and the entry is logged — no cards to forget, lose or share.',list:['ESP32-CAM + on-device face recognition','Servo-controlled barrier','Encrypted face templates, never photos'],act:'Scan your face',icon:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="9.5" cy="10" r=".6"/><circle cx="14.5" cy="10" r=".6"/><path d="M12 10v3h-1M9.5 15.5c1.4 1.2 3.6 1.2 5 0"/>'},
 {id:'energy',n:2,name:'Solar + wind power',tag:'Clean energy',text:'Rooftop solar panels and a small wind turbine charge a battery bank that lights the campus after dark.',list:['Solar panels + mini wind turbine','Battery charging circuit','LED campus lighting'],act:'Send a gust of wind',icon:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'},
 {id:'bin',n:3,name:'AI trash bin',tag:'Artificial intelligence',text:'A camera recognises each piece of waste and a servo flap drops it into the right side. Organic waste becomes compost for the garden.',list:['ESP32-CAM + image classifier','Servo sorting flap','Organic waste → compost'],act:'Throw something away',icon:'<path d="M5 7h14M9 7V4h6v3M7 7l1 14h8l1-14"/><path d="M10.5 11v6M13.5 11v6"/>'},
 {id:'water',n:4,name:'Automatic watering',tag:'Smart garden',text:'Soil sensors watch the moisture. When a bed gets dry, the pump waters it on its own and logs it online.',list:['Soil moisture sensors','Relay + water pump','Watering log online'],act:'Water the garden now',icon:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>'},
@@ -486,21 +591,24 @@ const SIM=window.SIM={rain:false,hour:15.5,play:false,trackOn:true,gust:0,batter
  entry(who){this.entries.unshift({t:this.hh(),who});if(this.entries.length>40)this.entries.pop();dash()},
  sorted(c){c==='o'?this.org++:this.non++;dash()}};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-let last=performance.now(),acc=0,histAcc=0;
+let last=performance.now(),acc=0,histAcc=0,liveAcc=0;
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;const s=SIM;s.t+=dt;
  if(s.play)s.hour=(s.hour+dt/4)%24;
  s.gust=Math.max(0,s.gust-dt*.12);
  s.windK=clamp(.42+.25*Math.sin(s.t*.13)+.12*Math.sin(s.t*.71+1)+s.gust+(s.rain?.25:0),0,1.3);
+ if(s.live){liveAcc+=dt;if(liveAcc>5){liveAcc=0;applyLive();getWx()}if(WX.data)s.windK=clamp(WX.data.wind_speed_10m/30+.06*Math.sin(s.t*.9)+s.gust,0,1.3)}
  const e=s.sunE(),on=s.era===2050;
  s.light=clamp((.15-e)/.2);
  s.solar=on?52*Math.max(0,e)*(s.trackOn?1.3:1)*(s.rain?.3:1):0;
+ if(s.live&&WX.data&&on)s.solar=52*clamp(WX.data.shortwave_radiation/850,0,1.2)*(s.trackOn?1.3:1);
+ if(DR.on&&!window.__3d){const el=s.t-DR.t0,n=Math.min(22,Math.floor(el/1.1));window.__drillStat={n,tot:22,el};if(n>=22&&!DR.doneAt)DR.doneAt=s.t;if(DR.doneAt&&s.t-DR.doneAt>3)window.drill(false,{n:22,tot:22,dur:DR.doneAt-DR.t0})}
  s.wind=on?34*s.windK**3:0;
  s.use=on?6+s.light*24+(s.pump>0?9:0):0;
  if(on)s.battery=clamp(s.battery+(s.solar+s.wind-s.use)*dt*.06,0,100);
  for(let i=0;i<3;i++){s.moist[i]=clamp(s.moist[i]+(s.rain?dt*.03:-dt*(.004+.006*Math.max(0,e))*(1+i*.3)),.05,.95)}
  if(on&&s.pump<=0&&s.moist.some(m=>m<.3))s.pump=5;
  if(s.pump>0){s.pump-=dt;for(let i=0;i<3;i++)s.moist[i]=clamp(s.moist[i]+dt*.09,0,.9)}
- if(on&&s.hour>7&&s.hour<15.5&&s.t>s.next){s.entry('Student card #'+(1000+Math.floor(Math.random()*900)));s.next=s.t+6+Math.random()*9}
+ if(on&&s.hour>7&&s.hour<15.5&&s.t>s.next){s.entry('Student #'+(1000+Math.floor(Math.random()*900))+' · Face ID');s.next=s.t+6+Math.random()*9}
  histAcc+=dt;if(histAcc>.5){histAcc=0;s.hist.push([s.solar,s.wind,s.use]);if(s.hist.length>160)s.hist.shift()}
  acc+=dt;if(acc>.35){acc=0;dash()}
  requestAnimationFrame(loop)}
@@ -518,6 +626,10 @@ function dash(){const s=SIM,R=Math.round;
  $('d-beds').innerHTML=s.moist.map((m,i)=>`<div class="sub">Bed ${i+1} · ${R(m*100)}% moisture</div><div class="meter"><i style="width:${m*100}%;background:${m<.3?'#c4472f':'#5b8fd6'}"></i></div>`).join('');
  set('d-trk',s.trackOn?'Tracking':'Fixed');set('d-gain',s.trackOn?'+30%':'+0%');
  $('eraNote').hidden=s.era===2050;
+ {const st=window.__drillStat,tile=$('s-run').closest('.tile'),who=s.era===2050?'Face ID':'the teachers';tile.classList.toggle('on',DR.on);
+  if(DR.on){set('s-state','running');set('s-time',mmss2(st?st.el:s.t-DR.t0));set('s-meta',st?`${st.n} of ${st.tot} at the assembly point · counted by ${who}`:'Alarm sounding — everyone walks to the court');set('s-run','End drill')}
+  else{set('s-state',DR.last?'last drill':'ready');set('s-time',DR.last?mmss2(DR.last.dur):'--:--');set('s-meta',DR.last?(DR.last.n==null||DR.last.n>=DR.last.tot?`Everyone${DR.last.tot?' — all '+DR.last.tot+' —':''} safe at the assembly point · counted by ${who}.`:`Ended early — ${DR.last.n} of ${DR.last.tot} had reached the court.`):'Everyone walks to the basketball court. Face ID cameras count who is safe.');set('s-run','Run a fire drill')}}
+ set('w-time','Kfarchima · '+s.hh(beirutHour())+(s.live?' · 3D campus in sync':''));
  chart()}
 const cv=$('chart');
 function chart(){const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const d=Math.min(2,devicePixelRatio||1);if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}
@@ -527,6 +639,34 @@ function chart(){const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const d=M
  ['#e0a32e','#5b8fd6','#c4472f'].forEach((c,k)=>{g.strokeStyle=c;g.lineWidth=2.2;g.beginPath();h.forEach((r,i)=>{const x=W-(h.length-1-i)*(W/159),y=H-4-(r[k]/max)*(H-12);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});
  g.fillStyle=getComputedStyle(cv).color;g.globalAlpha=.6;g.font='12px Inter';g.fillText(Math.round(max)+' W',4,14);g.globalAlpha=1}
 new ResizeObserver(chart).observe(cv);
+
+// ---------- fire drill (3D people walk around the buildings to the court; this keeps the score) ----------
+const mmss2=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0');
+const DR=SIM.drill={on:false,t0:0,last:null,doneAt:0};
+window.drill=(on,stat)=>{on=!!on;if(on===DR.on)return;DR.on=on;if(on){DR.t0=SIM.t;DR.doneAt=0;window.__drillStat=null}else{const st=stat||window.__drillStat;DR.last={dur:stat?stat.dur:st?st.el:SIM.t-DR.t0,n:st?st.n:null,tot:st?st.tot:null}}
+ dispatchEvent(new CustomEvent('drill',{detail:{on}}));dash()};
+$('s-run').onclick=()=>{if(DR.on)return window.drill(false);if(!window.__3d)return window.drill(true);$('campus').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>dispatchEvent(new CustomEvent('go',{detail:{how:'drill'}})),500)};
+
+// ---------- live Kfarchima: real local time (Asia/Beirut) and real weather (Open-Meteo) ----------
+const WX={data:null,at:0,state:'idle'};
+const WMO={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Rain showers',81:'Rain showers',82:'Violent rain showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with hail'};
+const wet=c=>(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95;
+function beirutHour(){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Beirut',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value;return g('hour')+g('minute')/60}catch(e){const d=new Date();return d.getHours()+d.getMinutes()/60}}
+async function getWx(force){if(WX.state==='loading'||(!force&&WX.data&&Date.now()-WX.at<6e5))return;WX.state='loading';wxTile();
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.78&longitude=35.53&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m,shortwave_radiation&timezone=Asia%2FBeirut&wind_speed_unit=kmh');if(!r.ok)throw new Error(r.status);const j=await r.json();if(!j.current)throw new Error('no data');WX.data=j.current;WX.at=Date.now();WX.state='ok'}catch(e){WX.state='err'}
+ wxTile();if(SIM.live)applyLive()}
+function applyLive(){SIM.hour=beirutHour();SIM.play=false;const w=WX.data;if(w){SIM.rain=wet(w.weather_code)||w.precipitation>.1;const rb=$('rain');rb&&rb.setAttribute('aria-pressed',SIM.rain)}}
+window.setLive=on=>{on=!!on;SIM.live=on;if(on){applyLive();getWx()}dispatchEvent(new CustomEvent('live',{detail:{on}}));wxTile()};
+function wxTile(){const w=WX.data;
+ if(w){set('w-temp',Math.round(w.temperature_2m)+'°');set('w-cond',WMO[w.weather_code]||'—');set('w-meta',`Feels like ${Math.round(w.apparent_temperature)}° · wind ${Math.round(w.wind_speed_10m)} km/h · humidity ${Math.round(w.relative_humidity_2m)}% · sunlight ${Math.round(w.shortwave_radiation)} W/m²`);set('w-src',SIM.live?'live · in 3D':'live')}
+ else{set('w-temp','');set('w-cond',WX.state==='loading'?'Checking the sky…':WX.state==='err'?'Weather service unreachable':'Not loaded yet');set('w-meta',WX.state==='err'?'The campus keeps running on simulated weather.':'');set('w-src','simulated')}
+ const b=$('w-live');b.textContent=SIM.live?'Stop live mode':'Make the 3D campus live';b.setAttribute('aria-pressed',!!SIM.live)}
+$('w-live').onclick=()=>window.setLive(!SIM.live);
+new IntersectionObserver((en,o)=>{if(en.some(x=>x.isIntersecting)){getWx();o.disconnect()}},{rootMargin:'300px'}).observe($('live'));
+wxTile();
+
+// ---------- what the systems would mean for the real campus (labelled estimates) ----------
+{const k=$('kwp'),f=n=>Math.round(n).toLocaleString('en-US'),up=()=>{const v=+k.value,kwh=v*1600,l=kwh*.3,co2=l*2.68/1000;set('k-out',v+' kWp');set('k-kwh',f(kwh));set('k-l',f(l));set('k-co2',(co2<10?co2.toFixed(1):f(co2))+' t')};k.addEventListener('input',up);up()}
 
 // system cards
 const svg=p=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -559,7 +699,7 @@ dash();
 const STU=[{n:'Maya Haddad',g:'Grade 9',id:'2050-0912',c:'#c4472f'},{n:'Karim Nassar',g:'Grade 11',id:'2050-1107',c:'#2f4a6b'},{n:'Nour Khoury',g:'Grade 7',id:'2050-0731',c:'#3f8a4f'}];
 const ini=n=>n.split(' ').map(w=>w[0]).join('');
 const others=[{n:'Rami S.',p:34},{n:'Yara M.',p:29},{n:'Jad T.',p:21},{n:'Sami B.',p:17}];
-const TABS=[['home','Home','<path d="M3 11 12 4l9 7v9H3z"/>'],['card','Card','<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4"/>'],['bin','Bin','<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'],['garden','Garden','<path d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>'],['class','Class','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']];
+const TABS=[['home','Home','<path d="M3 11 12 4l9 7v9H3z"/>'],['card','Face ID','<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="9.5" cy="10" r=".6"/><circle cx="14.5" cy="10" r=".6"/><path d="M12 10v3h-1M9.5 15.5c1.4 1.2 3.6 1.2 5 0"/>'],['bin','Bin','<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'],['garden','Garden','<path d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>'],['class','Class','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']];
 const ic=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 let me=STU[0],pts=0,inside=false,tab='home',sortedN=0,watered=false,notes=[],item=null,res=null,tapAnim=false;
 const S=window.SIM,ITEMS=window.ITEMS,R=Math.round;
@@ -572,10 +712,13 @@ function reset(){pts=0;inside=false;tab='home';sortedN=0;watered=false;res=null;
  $('say').innerHTML='<b>Narrator</b>Tap through the app yourself, or press Play the day.';render();tl();lb()}
 
 // actions
+let camStream=null,camErr='';const faceOff=()=>{try{const c=JSON.parse(localStorage.getItem('sch2050_consent')||'{}');return!!(c[me.n]&&c[me.n].on===false)}catch(e){return false}};
+async function startCam(){camErr='';try{if(!navigator.mediaDevices?.getUserMedia)throw 0;camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480}},audio:false})}catch(e){camStream=null;camErr='Your camera isn\'t available here — open the site in Safari or Chrome to try it. The animated scan still works.'}render()}
+function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}}
 function tapCard(){if(tapAnim)return;tapAnim=true;tab='card';render();
- setTimeout(()=>{inside=!inside;S.entry(`${me.n} · ${me.g}${inside?'':' (left)'}`);try{const k='sch2050_log',a=JSON.parse(localStorage.getItem(k)||'[]');a.unshift({t:S.hh(),n:me.n,g:me.g,dir:inside?'in':'out',at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,50)))}catch(e){}dispatchEvent(new CustomEvent('gateopen'));
+ setTimeout(()=>{inside=!inside;S.entry(`${me.n} · ${me.g}${inside?'':' (left)'}${faceOff()?' · guard':''}`);try{const k='sch2050_log',a=JSON.parse(localStorage.getItem(k)||'[]');a.unshift({t:S.hh(),n:me.n,g:me.g,dir:inside?'in':'out',at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,50)))}catch(e){}dispatchEvent(new CustomEvent('gateopen'));
   if(inside){addPts(2);note(`Checked in at ${S.hh()} — +2 pts for arriving on time.`)}else note(`Checked out at ${S.hh()}. See you tomorrow!`);
-  tapAnim=false;render()},900)}
+  tapAnim=false;render()},1700)}
 function sortAs(c){if(res||!item)return;const ok=c===item.c;S.sorted(item.c);dispatchEvent(new CustomEvent('binsort',{detail:item}));sortedN++;
  const conf=86+Math.floor(Math.random()*13);res={ok,conf};if(ok){addPts(5);note(`+5 pts: ${item.n} sorted correctly.`)}render()}
 function water(){if(watered)return;S.pump=5;watered=true;addPts(10);note('+10 pts: garden duty done — bed 2 watered.');render()}
@@ -586,9 +729,12 @@ function screen(){const hh=S.hh(),solarPct=S.use>0?Math.min(100,R((S.solar+S.win
  <div class="pgrid"><div class="pc"><p>Eco points</p><div class="v">${pts}</div></div><div class="pc"><p>Campus battery</p><div class="v">${R(S.battery)}%</div></div></div>
  <div class="pc"><h4>Next up</h4><p>${S.hour<8?'08:00 · Physics, Future Classroom':S.hour<12?'12:30 · Garden duty, bed 2':S.hour<14.5?'14:00 · Energy check in class':'School day finished'}</p></div>
  ${notes.map(n=>`<div class="note"><i></i>${n}</div>`).join('')}`;
- if(tab==='card')return `<div class="ncard ${tapAnim?'tap':''}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 8c2.5-2.5 5.5-2.5 8 0M10 11c1.3-1.3 2.7-1.3 4 0"/><circle cx="12" cy="14.5" r="1.2" fill="#fff"/></svg><small>School of 2050 · Student card</small><div><b>${me.n}</b><br><small>${me.g} · ID ${me.id}</small></div></div>
- <button class="pbtn ${inside?'alt':''}" id="a-tap" ${tapAnim?'disabled':''}>${tapAnim?'Reading card…':inside?'Tap to leave':'Tap at the gate'}</button>
- ${inside?`<div class="ok g">Access granted · entry logged on the live data website.</div>`:'<div class="pc"><p>Hold your phone or card near the NFC reader at the entrance gate. The barrier lifts and your entry is recorded.</p></div>'}`;
+ if(tab==='card'){const fo=faceOff();return `${fo?'<div class="ok r">Your parent switched Face ID off in the parent portal, so the guard checks you in by name.</div>':''}<div class="fid ${tapAnim?'scan':''} ${inside&&!tapAnim?'ok':''}">${camStream?'<video id="fidv" playsinline muted autoplay></video>':`<svg class="fid-av" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="46" r="24" fill="${me.c}"/><path d="M18 116c4-26 22-40 42-40s38 14 42 40" fill="${me.c}"/><text x="60" y="54" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="20" fill="#fff">${ini(me.n)}</text></svg>`}<i class="fid-line"></i><b class="fid-c c1"></b><b class="fid-c c2"></b><b class="fid-c c3"></b><b class="fid-c c4"></b><span class="fid-dots"></span></div>
+ <div class="fid-name"><b>${me.n}</b><small>${me.g} · ID ${me.id}</small></div>
+ <button class="pbtn ${inside?'alt':''}" id="a-tap" ${tapAnim?'disabled':''}>${tapAnim?(fo?'Checking…':'Recognising…'):inside?(fo?'Check out with the guard':'Scan to leave'):(fo?'Check in with the guard':'Scan my face at the gate')}</button>
+ ${inside&&!tapAnim?`<div class="ok g">${fo?'Checked in by the guard':'Recognised · 99.4% match in 0.4 s'} · entry logged on the live data website.</div>`:`<button class="pbtn ghost" id="a-cam">${camStream?'Turn camera off':'Use my camera (demo)'}</button>`}
+ ${camErr?`<div class="ok r">${camErr}</div>`:''}
+ <div class="pc"><p><b style="color:#15140f">Privacy by design.</b> Only an encrypted face template is stored — never a photo — it stays on the school's own server, and parents opt in — or delete it — in the <a href="parent.html" style="color:inherit">parent portal</a>. This demo sends nothing.</p></div>`}
  if(tab==='bin')return `<div class="pc"><h4>What are you throwing away?</h4><p>The AI camera checks it too. Correct sorting earns +5 pts.</p></div>
  <div class="pitem" aria-hidden="true">${item.e}</div><div style="text-align:center;font:600 18px Sora,sans-serif">${item.n}</div>
  ${res?`<div class="ok ${res.ok?'g':'r'}">${res.ok?'Correct!':'Not quite.'} It's ${item.c==='o'?'organic':'non-organic'} · AI agreed (${res.conf}%).</div><button class="pbtn" id="a-next">Next item</button>`:
@@ -603,10 +749,10 @@ function screen(){const hh=S.hh(),solarPct=S.use>0?Math.min(100,R((S.solar+S.win
  <div class="pc"><p>Today's lesson: how the solar tracker gains ${S.trackOn?'about 30%':'nothing (it\'s switched off)'} more energy by following the sun.</p></div>`}
 function render(){$('p-time').textContent=S.hh();$('p-body').innerHTML=screen();
  $('p-tabs').innerHTML=TABS.map(([k,l,p])=>`<button data-t="${k}" aria-current="${k===tab}">${ic(p)}${l}</button>`).join('');
- const b=id=>$(id);b('a-tap')&&(b('a-tap').onclick=tapCard);b('a-o')&&(b('a-o').onclick=()=>sortAs('o'));b('a-n')&&(b('a-n').onclick=()=>sortAs('n'));
+ const b=id=>$(id);b('a-tap')&&(b('a-tap').onclick=tapCard);b('a-cam')&&(b('a-cam').onclick=()=>camStream?(stopCam(),render()):startCam());{const v=$('fidv');if(v&&camStream){v.srcObject=camStream;v.play().catch(()=>{})}}if(tab!=='card')stopCam();b('a-o')&&(b('a-o').onclick=()=>sortAs('o'));b('a-n')&&(b('a-n').onclick=()=>sortAs('n'));
  b('a-next')&&(b('a-next').onclick=()=>{newItem();render()});b('a-water')&&(b('a-water').onclick=water)}
 $('p-tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;render()}});
-setInterval(()=>{if(tab!=='bin'&&!tapAnim)render();else $('p-time').textContent=S.hh()},1000);
+setInterval(()=>{if(tab!=='bin'&&tab!=='card'&&!tapAnim)render();else $('p-time').textContent=S.hh()},1000);
 
 // who
 $('who').innerHTML=STU.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><span style="background:${s.c}">${ini(s.n)}</span>${s.n.split(' ')[0]} · ${s.g}</button>`).join('');
@@ -616,13 +762,13 @@ $('who').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b
 const FIX=n=>ITEMS.find(x=>x.n===n)||ITEMS[0];
 const DAY=[
  {h:7+35/60,t:'home',say:n=>`${n} wakes up to the app: the campus battery charged overnight from the sun and the wind turbine.`},
- {h:7+42/60,t:'card',go:()=>tapCard(),say:n=>`07:42 — ${n} taps the student card at the gate. The barrier lifts and the entry appears on the live data website.`},
+ {h:7+42/60,t:'card',go:()=>tapCard(),say:n=>`07:42 — ${n} looks at the gate camera. Face ID recognises them in under a second, the barrier lifts and the entry appears on the live data website.`},
  {h:8,t:'class',say:n=>`08:00 — Physics in the Future Classroom. The smart board shows how much of the school is running on clean energy.`},
  {h:10.25,t:'bin',go:()=>{item=FIX('Banana peel');res=null;render();setTimeout(()=>sortAs('o'),1200)},say:n=>`10:15 — Recess. ${n} drops a banana peel in the AI bin. The camera agrees: organic, off to the compost.`},
  {h:10+17/60,t:'bin',go:()=>{item=FIX('Plastic bottle');res=null;render();setTimeout(()=>sortAs('n'),1200)},say:n=>`Then a plastic bottle — non-organic. Two correct sorts, +10 eco points.`},
  {h:12.5,t:'garden',go:()=>setTimeout(water,900),say:n=>`12:30 — Garden duty. ${n} starts the pump for bed 2 and earns +10 points.`},
  {h:14.0,t:'class',say:n=>`14:00 — Energy check. Solar is near its peak and the tracker is following the sun.`},
- {h:14.75,t:'card',go:()=>tapCard(),say:n=>`14:45 — Home time. ${n} taps out at the gate; the exit is logged too.`},
+ {h:14.75,t:'card',go:()=>tapCard(),say:n=>`14:45 — Home time. ${n} walks out; Face ID logs the exit too — and tells the parents.`},
  {h:14.9,t:'home',say:n=>`Day complete: ${pts} eco points, ${sortedN} items sorted, garden watered — and the whole school ran on clean energy.`}];
 let step=-1,playing=false,tmr=null;
 function stopDay(){playing=false;clearTimeout(tmr);$('dayPlay').textContent=step>=DAY.length-1?'Play again':step>=0?'Continue':'Play the day'}
@@ -632,7 +778,7 @@ function nextStep(){step++;if(step>=DAY.length){step=DAY.length-1;stopDay();retu
  if(step===DAY.length-1){stopDay();return}tmr=setTimeout(nextStep,4600)}
 $('dayPlay').onclick=()=>{if(playing){stopDay();return}if(step>=DAY.length-1)reset();playing=true;$('dayPlay').textContent='Pause';nextStep()};
 $('dayReset').onclick=reset;
-function tl(){$('tl').innerHTML=DAY.slice(0,-1).map((s,i)=>`<li class="${i<step?'done':i===step?'now':''}"><span>${S.hh(s.h)}</span>${['Wake up','Scan in at the gate','Physics class','Sort a banana peel','Sort a bottle','Garden duty','Energy check','Scan out'][i]}</li>`).join('')}
+function tl(){$('tl').innerHTML=DAY.slice(0,-1).map((s,i)=>`<li class="${i<step?'done':i===step?'now':''}"><span>${S.hh(s.h)}</span>${['Wake up','Face ID at the gate','Physics class','Sort a banana peel','Sort a bottle','Garden duty','Energy check','Scan out'][i]}</li>`).join('')}
 
 // leaderboard (simulated students)
 function lb(){const all=[...others,{n:me.n.split(' ')[0]+' '+me.n.split(' ')[1][0]+'. (you)',p:pts,me:1}].sort((a,b)=>b.p-a.p);
@@ -659,6 +805,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 {
 const $=id=>document.getElementById(id);
 const S=window.SYS,SIM=window.SIM,ITEMS=window.ITEMS;
@@ -693,6 +840,10 @@ camera.position.copy(HOME.p);controls.target.copy(HOME.t);
 // post-processing: soft bloom on desktop only
 let composer=null,bloom=null;
 if(matchMedia('(pointer:fine)').matches&&!reduce){composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1024,1024,{type:THREE.HalfFloatType,samples:4}));composer.addPass(new RenderPass(scene,camera));bloom=new UnrealBloomPass(new THREE.Vector2(512,512),.2,.55,.9);composer.addPass(bloom);composer.addPass(new OutputPass())}
+let aoPass=null,aoN=0,aoAcc=0;
+if(composer){composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null},amt:{value:.22}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform sampler2D tDiffuse;uniform float amt;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 d=vUv-.5;c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),.14);c.rgb*=1.-amt*dot(d,d)*2.;gl_FragColor=c;}'}));
+ import('three/addons/postprocessing/GTAOPass.js').then(({GTAOPass})=>{try{const ao=new GTAOPass(scene,camera,host.clientWidth||1024,host.clientHeight||640);ao.updateGtaoMaterial&&ao.updateGtaoMaterial({radius:1.1,distanceExponent:1.5,thickness:1.4,scale:1,samples:16,distanceFallOff:1});ao.blendIntensity=.75;if(ao.overrideVisibility&&ao.restoreVisibility){const hid=[],ov=ao.overrideVisibility.bind(ao),rv=ao.restoreVisibility.bind(ao);ao.overrideVisibility=()=>{ov();hid.length=0;scene.traverse(o=>{if(o.visible&&(o.isSprite||(o.material&&o.material.transparent&&o.material.depthWrite===false))){o.visible=false;hid.push(o)}})};ao.restoreVisibility=()=>{rv();for(const o of hid)o.visible=true;hid.length=0}}composer.insertPass(ao,1);aoPass=ao;size()}catch(e){}}).catch(()=>{})}
 const draw=()=>composer?composer.render():renderer.render(scene,camera);
 
 const hemi=new THREE.HemisphereLight(0xfff4e0,0x5f7458,.8);scene.add(hemi);
@@ -802,7 +953,7 @@ function car(x,z,along,c){const g=new THREE.Group();g.position.set(x,0,z);g.rota
  const b=new THREE.Mesh(new RoundedBoxGeometry(1.62,.42,.8,3,.14),paint);b.position.y=.36;b.castShadow=true;g.add(b);
  const cab=new THREE.Mesh(new RoundedBoxGeometry(.92,.34,.72,3,.12),new THREE.MeshPhysicalMaterial({color:0x1a222a,metalness:.2,roughness:.05,clearcoat:1}));cab.position.set(-.06,.7,0);cab.castShadow=true;g.add(cab);
  for(const a of[-.52,.52])for(const d of[-.38,.38]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.12,16),mat.dark);w.rotation.x=Math.PI/2;w.position.set(a,.16,d);g.add(w)}return g}
-const MM={tank:mat.white,ac:M(0xb9b6ae),pole:M(0x6b5640),dash:mat.white,ao:aoRM,sill:null,col:mat.white,hedge:null,f0:M(0xe86a8c),f1:M(0xf2c14a),f2:M(0xffffff),f3:M(0x9b6ad6),win:mat.glass,pil:mat.stone2,rib:mat.white,trunk:mat.trunk,c0:mat.pine,c1:mat.pine2,b0:mat.pine2,b1:mat.grass,post:mat.dark};
+const MM={mull:M(0x2b3034,{roughness:.45,metalness:.5}),plinth:M(0xa48b66,{roughness:.95}),tank:mat.white,ac:M(0xb9b6ae),pole:M(0x6b5640),dash:mat.white,ao:aoRM,sill:null,col:mat.white,hedge:null,f0:M(0xe86a8c),f1:M(0xf2c14a),f2:M(0xffffff),f3:M(0x9b6ad6),win:mat.glass,pil:mat.stone2,rib:mat.white,trunk:mat.trunk,c0:mat.pine,c1:mat.pine2,b0:mat.pine2,b1:mat.grass,post:mat.dark};
 
 function add(geo,m,x,y,z,o={}){const me=new THREE.Mesh(geo,m);me.position.set(x,y,z);if(o.ry)me.rotation.y=o.ry;me.castShadow=o.cast!==false;me.receiveShadow=true;if(o.k)me.userData.m=o.k;(o.to||world).add(me);return me}
 function wuv(g,w,h,d,un){const uv=g.attributes.uv,D=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let k=0;k<4;k++){const i=f*4+k;uv.setXY(i,uv.getX(i)*D[f][0]/un,uv.getY(i)*D[f][1]/un)}return g}
@@ -823,11 +974,13 @@ function hip(w,d,h,x,y,z,o={}){const m=add(hipRoofGeo(w,d,h),mat.roof,x,y,z,o);
 const winGeo=cuv(new THREE.BoxGeometry(.9,.6,.08),.25,1);
 function windows(g,w,d,h,rows,y0=0){const fh=(h-y0)/rows;for(let r=0;r<rows;r++){const y=y0+r*fh+fh*.3;
  {const wg=new THREE.BoxGeometry(w-.9,fh*.5,d+.1),uv=wg.attributes.uv;for(let i=0;i<24;i++){const f=i>>2;const L=f<2?d+.1:w-.9;uv.setX(i,uv.getX(i)*L/8.8+r*.37)}add(wg,mat.glass,0,y+fh*.25,0,{to:g,k:'win',cast:false})}
- add(new THREE.BoxGeometry(w-.5,.14,d+.34),mat.stone2,0,y-.05,0,{to:g,k:'sill',cast:false})}}
+ add(new THREE.BoxGeometry(w-.5,.14,d+.34),mat.stone2,0,y-.05,0,{to:g,k:'sill',cast:false});
+ add(new THREE.BoxGeometry(w-.6,.12,d+.26),mat.stone2,0,y+fh*.5+.06,0,{to:g,k:'sill',cast:false});
+ const nm=Math.max(2,Math.round((w-.9)/1.15));for(let j=1;j<nm;j++)add(new THREE.BoxGeometry(.07,fh*.5,d+.16),MM.mull,-(w-.9)/2+j*(w-.9)/nm,y+fh*.25,0,{to:g,k:'mull',cast:false})}}
 function wing(w,h,d,x,z,rows,ry=0,pil=false){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;world.add(g);
  const y0=pil?2.3:0;
  if(pil){box(w-.6,y0,d-2,0,0,0,shadeM,{to:g});for(let i=0;i<=Math.floor(w/3);i++)for(const s of[1,-1])add(new THREE.CylinderGeometry(.24,.26,y0,12),mat.stone2,-w/2+.4+i*(w-.8)/Math.floor(w/3),y0/2,s*(d/2-.35),{to:g,k:'col'});box(w,.3,d,0,y0-.3,0,mat.stone2,{to:g})}
- box(w,h-y0,d,0,y0,0,mat.stone,{to:g});box(w+.6,.35,d+.6,0,h,0,mat.stone2,{to:g});hip(w+.4,d+.4,2.4,0,h+.35,0,{to:g});
+ box(w,h-y0,d,0,y0,0,mat.stone,{to:g});if(!pil)box(w+.14,.55,d+.14,0,0,0,MM.plinth,{to:g,k:'plinth'});box(w+.6,.35,d+.6,0,h,0,mat.stone2,{to:g});hip(w+.4,d+.4,2.4,0,h+.35,0,{to:g});
  const n=Math.floor(w/2.6);for(let i=0;i<=n;i++)for(const s of[1,-1])box(.32,h-y0,.3,-w/2+i*w/n,y0,s*(d/2+.12),mat.stone2,{to:g,k:'pil'});
  box(w+.2,.25,d+.2,0,y0+(h-y0)*.36,0,mat.stone2,{to:g,k:'sill',cast:false});
  windows(g,w,d,h,rows,y0);solid(x,z,w/2,d/2,ry);decal(x,z,w+3,d+3,ry);return g}
@@ -838,7 +991,7 @@ function crown(x,z,r,y){add(new THREE.CylinderGeometry(r,r,1.8,48),mat.stone,x,y
  const sl=Math.atan(1.9/(r*1.05));for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const b=add(new THREE.BoxGeometry(.3,.24,r*.62),mat.white,x+Math.cos(a)*r*.58,y+3.0,z+Math.sin(a)*r*.58,{k:'rib'});b.rotation.set(sl,Math.PI/2-a,0,'YXZ')}
  add(new THREE.CylinderGeometry(r*.3,r*.32,.5,24),mat.stone,x,y+4.1,z);add(new THREE.SphereGeometry(r*.29,24,12,0,Math.PI*2,0,Math.PI/2),mat.gold,x,y+4.35,z)}
 const stone2D=mat.stone2.clone();stone2D.side=THREE.DoubleSide;
-function hall(x,z,R,h,dr){add(cuv(new THREE.CylinderGeometry(R,R,h,72),Math.PI*2*R/3.2,h/3.2),mat.stone,x,h/2,z);decal(x,z,R*2.7,R*2.7,0,true);
+function hall(x,z,R,h,dr){add(cuv(new THREE.CylinderGeometry(R,R,h,72),Math.PI*2*R/3.2,h/3.2),mat.stone,x,h/2,z);add(new THREE.CylinderGeometry(R+.08,R+.08,.55,72),MM.plinth,x,.27,z,{k:'plinth'});decal(x,z,R*2.7,R*2.7,0,true);
  for(let r=0;r<3;r++){add(cuv(new THREE.CylinderGeometry(R+.05,R+.05,(h-1.2)/3*.5,72,1,true),Math.PI*2*R/8.8,1),mat.glass,x,1+r*(h-1.2)/3+(h-1.2)/6,z,{cast:false});add(new THREE.CylinderGeometry(R+.16,R+.16,.14,72),mat.stone2,x,.95+r*(h-1.2)/3,z,{cast:false})}
  for(let i=0;i<30;i++){const a=i/30*Math.PI*2;const f=add(new THREE.BoxGeometry(.32,h,.36),mat.stone2,x+Math.cos(a)*(R+.12),h/2,z+Math.sin(a)*(R+.12),{k:'pil'});f.rotation.y=Math.PI/2-a}
  add(new THREE.CylinderGeometry(R+.3,R+.3,.3,72),mat.terrace,x,h+.15,z);add(new THREE.CylinderGeometry(R+.3,R+.3,.7,72,1,true),stone2D,x,h+.65,z);
@@ -878,7 +1031,7 @@ const terrainY=(x,z)=>{const ex=Math.max(0,x<0?-x-71:x-59),ez=z<0?Math.max(0,-z-
 box(130,.6,74,-6,-.6,0,mat.grass,{cast:false});decal(-12,5,15,11);decal(-49.2,-10,9,12);decal(6,-8.5,13,3);
 [[-27,28,26,9],[22,26,30,8],[-6,-29,44,7]].forEach(([x,z,w,d])=>{box(w,.5,d,x,-.62,z,mat.grass2,{cast:false})});
 const flat=(w,d,x,z,m,y=0)=>box(w,.06,d,x,y,z,m,{cast:false,uv:m===mat.court?0:undefined});
-flat(62,3.6,-14,-.85,mat.road);flat(2.4,8,-4.5,4.6,mat.pave,.01);flat(40,2.4,0,10.6,mat.pave,.01);flat(12,6,6,-8.5,mat.pave,.01);flat(18,8,-36,-6.6,mat.road,.01);flat(3.4,74,-57.5,0,mat.road);flat(52,3,-30,10.4,mat.road);
+flat(62,3.6,-14,-.85,mat.road);flat(2.4,8,-4.5,4.6,mat.pave,.01);flat(40,2.4,0,10.6,mat.pave,.01);flat(12,6,6,-8.5,mat.pave,.01);flat(18,8,-36,-6.6,mat.road,.01);flat(3.4,74,-57.5,0,mat.road);flat(52,3,-30,10.4,mat.road);for(const x of[-59.3,-55.7])box(.2,.14,74,x,0,0,mat.stone2,{cast:false,k:'plinth'});box(52,.14,.2,-30,0,8.82,mat.stone2,{cast:false,k:'plinth'});
 for(let i=0;i<6;i++)box(.1,.08,2.4,1+i*2,.02,-7.8,mat.white,{cast:false});for(let z=-35;z<36;z+=4)box(.12,.07,1.8,-57.5,.01,z,mat.white,{cast:false,k:'dash'});for(let x=-54;x<-5;x+=4)box(1.8,.07,.12,x,.01,10.4,mat.white,{cast:false,k:'dash'});
 // boundary wall with gate opening
 
@@ -971,7 +1124,12 @@ const roomLight=new THREE.PointLight(0xfff0d8,18,16,1.2);roomLight.position.set(
 // 1 NFC gate
 const GX=-54,GZ=-13.2;const gate=new THREE.Group();gate.position.set(GX,0,GZ);gate.rotation.y=Math.PI/2;future.add(gate);gate.userData.hot='nfc';
 box(.6,2,.6,-2.2,0,0,mat.stone2,{to:gate});box(.6,2,.6,2.2,0,0,mat.stone2,{to:gate});
-const readerM=M(0x1b2a21,{emissive:0x14c38e,emissiveIntensity:.5});box(.45,.6,.15,-2.2,1.1,-.4,readerM,{to:gate});
+const readerM=M(0x14c38e,{emissive:0x14c38e,emissiveIntensity:.5});box(.34,.46,.34,-2.2,2,0,mat.dark,{to:gate});box(.5,.08,.5,-2.2,2.46,0,mat.dark,{to:gate});
+add(new THREE.SphereGeometry(.1,16,12),new THREE.MeshPhysicalMaterial({color:0x0a0f14,metalness:.3,roughness:.05,clearcoat:1}),-2.2,2.24,-.18,{to:gate,cast:false});
+add(new THREE.TorusGeometry(.15,.025,8,28),readerM,-2.2,2.24,-.18,{to:gate,cast:false});
+const scanM=new THREE.MeshBasicMaterial({color:0x5fffc0,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+const scanL=add(new THREE.PlaneGeometry(.9,.035),scanM,-.8,1.55,-1.15,{to:gate,cast:false}),scanF=add(new THREE.PlaneGeometry(.9,1.1),new THREE.MeshBasicMaterial({color:0x5fffc0,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}),-.8,1.55,-1.17,{to:gate,cast:false});
+const scanE=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(.9,1.1)),new THREE.LineBasicMaterial({color:0x5fffc0,transparent:true,opacity:0,toneMapped:false}));scanE.position.set(-.8,1.55,-1.16);gate.add(scanE);
 const arm=new THREE.Group();arm.position.set(-1.9,1.55,0);gate.add(arm);
 box(4,.18,.18,2,0,0,M(0xe0402a),{to:arm});box(.5,.2,.2,1.2,0,0,mat.white,{to:arm});box(.5,.2,.2,2.8,0,0,mat.white,{to:arm});
 round(GX,GZ-2.2,.45,true);round(GX,GZ+2.2,.45,true);
@@ -1022,11 +1180,19 @@ const flowerG=new THREE.IcosahedronGeometry(.16,0);
 // retaining walls on the terraces
 for(const [x,z,w] of[[-35,25,26],[22,22,30],[-6,-25.4,44]])box(w,.9,.5,x,-.6,z,mat.stone);
 
+// shrubs along the façades (instanced)
+{const bushG=new THREE.IcosahedronGeometry(1,1),bp=bushG.attributes.position,v=new THREE.Vector3();for(let i=0;i<bp.count;i++){v.fromBufferAttribute(bp,i);v.multiplyScalar(.8+.3*Math.sin(v.x*6+v.z*5)*Math.cos(v.y*4));bp.setXYZ(i,v.x,v.y,v.z)}bushG.computeVertexNormals();
+ const spots=[];const line=(x0,z0,x1,z1,skip)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.floor(L/1.5);for(let i=0;i<=n;i++){const q=i/n,x=x0+(x1-x0)*q,z=z0+(z1-z0)*q;if(skip&&skip(x,z))continue;spots.push([x,z])}};
+ const c=Math.cos(.22),s_=Math.sin(.22),fw=(lx,lz)=>[8+lx*c+lz*s_,6-lx*s_+lz*c];{const a=fw(-10.5,4.2),b=fw(10.5,4.2);line(a[0],a[1],b[0],b[1],(x,z)=>Math.abs(x-8.9)<4.2)}
+ line(-45.5,7.85,-26,7.85);line(-14,-3.75,-3.6,-3.75);
+ const bm=mat.leaf.clone();bm.color.set(0xffffff);const inst=new THREE.InstancedMesh(bushG,bm,spots.length),dm=new THREE.Object3D(),col=new THREE.Color();
+ spots.forEach(([x,z],i)=>{const sc=.42+Math.random()*.28;dm.position.set(x+(Math.random()-.5)*.3,sc*.55,z+(Math.random()-.5)*.2);dm.scale.set(sc*1.15,sc*.9,sc*1.15);dm.rotation.y=Math.random()*6;dm.updateMatrix();inst.setMatrixAt(i,dm.matrix);inst.setColorAt(i,col.setHSL(.26+Math.random()*.06,.42,.36+Math.random()*.12))});
+ inst.castShadow=true;inst.receiveShadow=true;scene.add(inst)}
 // ---------- trees ----------
-const keep=[[8,6,12.5,6],[25,3.6,8,8],[-35.8,4.1,12.5,4.5],[-48,1.4,6.5,6.5],[-23.5,4.6,3,4.6],[-49.2,-10,4,7],[-14,-7.2,11.5,5],[18.8,-12.5,7.5,6],[-12,5,7,5.5],[-7,18,8.5,7],[-14,-.85,33,2.6],[6,-8.5,7,4],[-36,-6.6,10,4.5],[-57.5,0,2.4,38],[-30,10.4,27,2.2],[-4.5,4.6,1.8,4.5],[0,11.6,24,1.8],[8,13,6.5,2.2],[20,14,2,2],[-18.5,12,2,2],[-46,17,27,5.5],[3,-22,7,5],[26,-24,8,5.5],[-66,-24,5,7],[-28,-11.4,2.5,3],[-54,-13.2,3,3],[17,20,2,2],[-25.6,-9.4,1.5,1.5]];
+const keep=[[8,6,12.5,6],[25,3.6,8,8],[-35.8,4.1,12.5,4.5],[-48,1.4,6.5,6.5],[-23.5,4.6,3,4.6],[-49.2,-10,4,7],[-14,-7.2,11.5,5],[18.8,-12.5,7.5,6],[-12,5,7,5.5],[-7,18,8.5,7],[-14,-.85,33,2.6],[6,-8.5,7,4],[-36,-6.6,10,4.5],[-57.5,0,3.4,38],[-30,10.4,27,2.2],[-4.5,4.6,1.8,4.5],[0,11.6,24,1.8],[8,13,6.5,2.2],[20,14,2,2],[-18.5,12,2,2],[-44,17,31,5.5],[3,-22,7,5],[26,-24,8,5.5],[-66,-24,5,7],[-28,-11.4,2.5,3],[-54,-13.2,3,3],[17,20,2,2],[-25.6,-9.4,1.5,1.5]];
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const coneG=new THREE.ConeGeometry(1,1.9,9),ballG=new THREE.IcosahedronGeometry(1,1),trunkG=new THREE.CylinderGeometry(.13,.24,2.4,7);
-for(let i=0,t=0;i<900&&t<170;i++){const x=rnd()*94-47,z=rnd()*69-35;if(keep.some(([kx,kz,hw,hd])=>Math.abs(x-kx)<hw&&Math.abs(z-kz)<hd))continue;t++;
+const coneG=new THREE.ConeGeometry(1,1.9,11),ballG=(()=>{const g=new THREE.IcosahedronGeometry(1,2),p=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=.82+.22*Math.sin(v.x*5.1+v.y*3.7)*Math.cos(v.z*4.3-v.y*2.1)+.08*Math.sin(v.x*13+v.z*11);v.multiplyScalar(n);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g})(),trunkG=new THREE.CylinderGeometry(.13,.24,2.4,7);
+for(let i=0,t=0;i<1600&&t<250;i++){const x=rnd()*128-70,z=rnd()*69-35;if(keep.some(([kx,kz,hw,hd])=>Math.abs(x-kx)<hw&&Math.abs(z-kz)<hd))continue;t++;
  const s=.75+rnd()*.85,pine=rnd()<.62,key=rnd()<.5?'0':'1';const tr=add(trunkG,mat.trunk,x,1.2*s,z,{k:'trunk'});tr.scale.setScalar(s);
  if(pine){for(let k=0;k<4;k++){const c=add(coneG,mat.pine,x+(rnd()-.5)*.2,(1.9+k*.95)*s,z+(rnd()-.5)*.2,{k:'c'+key});c.scale.set((1.55-k*.3)*s,(1.1-k*.08)*s,(1.55-k*.3)*s);c.rotation.y=rnd()*3}}
  else{for(let k=0;k<6;k++){const r=(.75+rnd()*.5)*s,a=rnd()*6.3,o=k?.85*s:0;const b=add(ballG,mat.pine2,x+Math.cos(a)*o,(2.6+rnd()*.9)*s+(k?0:.5*s),z+Math.sin(a)*o,{k:'b'+key});b.scale.set(r*1.15,r*.9,r*1.15);b.rotation.set(rnd()*3,rnd()*3,0)}}
@@ -1035,9 +1201,10 @@ for(let i=0,t=0;i<900&&t<170;i++){const x=rnd()*94-47,z=rnd()*69-35;if(keep.some
 
 // merge static repeated meshes into a few draw calls
 world.updateMatrixWorld(true);
-{const bags={},rm=[];world.traverse(o=>{if(o.isMesh&&o.userData.m){(bags[o.userData.m]??=[]).push(o.geometry.clone().applyMatrix4(o.matrixWorld));rm.push(o)}});
+{MM.c0=mat.pine.clone();MM.c1=mat.pine2.clone();MM.b0=mat.pine2.clone();MM.b1=mat.leaf.clone();for(const k of['c0','c1','b0','b1'])MM[k].vertexColors=true;MM.c1.color.set(0xb9d0a4);MM.b1.color.set(0xb8d49c);
+ const bags={},rm=[];world.traverse(o=>{if(o.isMesh&&o.userData.m){const g=o.geometry.clone().applyMatrix4(o.matrixWorld);if(/^[cb][01]$/.test(o.userData.m)){const n=g.attributes.position.count,c=new Float32Array(n*3),f=.72+Math.random()*.4,w=(Math.random()-.5)*.12;for(let i=0;i<n;i++){c[i*3]=f*(1+w);c[i*3+1]=f;c[i*3+2]=f*(1-w*1.5)}g.setAttribute('color',new THREE.BufferAttribute(c,3))}(bags[o.userData.m]??=[]).push(g);rm.push(o)}});
  rm.forEach(o=>o.parent.remove(o));
- for(const k in bags){const g=mergeGeometries(bags[k]);if(!g)continue;const m=new THREE.Mesh(g,MM[k]);m.castShadow=!['win','ao','dash','sill'].includes(k);m.receiveShadow=k!=='ao';if(k==='ao')m.renderOrder=1;world.add(m)}}
+ for(const k in bags){const g=mergeGeometries(bags[k]);if(!g)continue;const m=new THREE.Mesh(g,MM[k]);m.castShadow=!['win','ao','dash','sill','mull'].includes(k);m.receiveShadow=k!=='ao';if(k==='ao')m.renderOrder=1;world.add(m)}}
 
 // stars
 const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<700;i++){const a=Math.random()*Math.PI*2,b=Math.random()*1.3+.15;sp.push(Math.cos(a)*Math.cos(b)*260,Math.sin(b)*260,Math.sin(a)*Math.cos(b)*260)}
@@ -1055,9 +1222,11 @@ const shirts=[0x173a28,0xc4472f,0x2f4a6b,0xe9dcc4,0x3f8a4f,0xf2b14a],skins=[0xf1
 const people=[];
 function person(path,speed,off,shirt){const g=new THREE.Group();const b=new THREE.Mesh(capG,M(shirt??shirts[people.length%shirts.length]));b.position.y=.46;b.castShadow=true;g.add(b);const h=new THREE.Mesh(headG,M(skins[people.length%skins.length]));h.position.y=1.06;h.castShadow=true;g.add(h);scene.add(g);
  let L=0;for(let i=1;i<path.length;i++)L+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);people.push({g,path,speed,d:off*L,L});return g}
-const routes=[[[-19,12.3],[1,12.3]],[[-4.5,1],[-4.5,11.6]],[[-44,.6],[14,.6]],[[-55.6,-30],[-55.6,8.4]],[[-19,12.1],[-52,12.1]],[[0,-6],[12,-6]],[[3,14.6],[13,14.6]],[[-56,-13.2],[-50,-13.2],[-44,-2.8]]];
+const routes=[[[-16.5,14.95],[1,14.95]],[[-4.5,1],[-4.5,11.1]],[[-42.3,.2],[14,.2]],[[-54.8,-30],[-54.8,8.4]],[[-21,11.6],[-52,11.6]],[[0,-7],[12,-7]],[[3,14.6],[13,14.6]],[[-56,-12.4],[-49.2,-12.4],[-45.2,-12.9],[-41,-12.9]]];
 for(let i=0;i<16;i++){const r=routes[i%routes.length];person(r,1+Math.random()*.7,Math.random())}
 const players=[];for(let i=0;i<6;i++){const g=person([[-7,19.5],[-7,19.5]],0,0,i<3?0xc4472f:0x2f4a6b);g.position.set(-7,0,19.5);players.push({g,tx:-7,tz:19.5,sp:2.5+Math.random()*1.5})}people.splice(people.length-6,6);
+for(const p of people)p.gate=p.path[0][0]===-56;
+const visitor=person([[0,0],[0,0]],0,0,0x2f4a6b);people.pop();visitor.visible=false;let visT=0;
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.18,12,8),M(0xe07a2a));ball.castShadow=true;scene.add(ball);let ballOwner=0;
 const shuttle=new THREE.Group();scene.add(shuttle);
 {const b=new THREE.Mesh(new THREE.BoxGeometry(4.2,1.5,1.7),M(0xf6f3ec,{roughness:.4}));b.position.y=1;b.castShadow=true;shuttle.add(b);
@@ -1106,8 +1275,8 @@ function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;re
 const ro=new ResizeObserver(size);ro.observe(host);size();
 
 function setFull(on){host.classList.toggle('full',on);document.body.classList.toggle('lock',on);setTimeout(size,30)}
-function setMode(m){if(m===mode)return;const prev=mode;mode=m;host.dataset.mode=m;
- ['orbit','walk','tour'].forEach(k=>$('m-'+k).setAttribute('aria-pressed',k===m));
+function setMode(m){if(m===mode)return;const prev=mode;mode=m;host.dataset.mode=m;$('layers').hidden=true;$('layB').setAttribute('aria-expanded',false);
+ ['orbit','walk','tour','drone'].forEach(k=>$('m-'+k).setAttribute('aria-pressed',k===m));
  setFull(m!=='orbit'||expanded);
  controls.enabled=m==='orbit';if(m!=='walk'){$('prompt').style.display='none';near=null;joyEl.style.display='none';joy.x=joy.y=0}$('pad').style.display=m==='walk'?'block':'none';
  markers.forEach(mk=>mk.material.depthTest=m==='walk');
@@ -1124,7 +1293,7 @@ function select(id,move=true){active=id;const s=S.find(x=>x.id===id);$('info').s
  $('i-tag').textContent=s?`${s.n} · ${s.tag}`:'Campus overview';
  $('i-title').textContent=s?s.name:'A school designed for tomorrow';
  $('i-desc').textContent=s?s.text:'Six things to try on this campus. Tap a numbered marker, or switch to Walk and explore on foot.';
- $('i-list').innerHTML=(s?s.list:['Drag the sun slider to see the campus at night','Switch to 2025 to see the school today','Use AR to put the school on your table']).map(v=>`<li>${v}</li>`).join('');
+ $('i-list').innerHTML=(s?s.list:['Drag the sun slider to see the campus at night','Switch to 2025 to see the school today','Fly over the school in Drone mode','Open the layers button for live weather, energy flow, sound and a fire drill']).map(v=>`<li>${v}</li>`).join('');
  $('i-act').textContent=s?(id==='track'?(SIM.trackOn?'Turn tracking off':'Turn tracking on'):s.act):'Start the tour';
  $('i-walk').textContent=s?'Walk here':'Walk in';
  if(move&&s)flyTo(V(HOT[id].fly[0]),V(HOT[id].fly[1]))}
@@ -1135,7 +1304,7 @@ $('infoX').onclick=()=>$('info').style.display='none';
 // ---------- actions ----------
 function act(id){
  if(SIM.era!==2050&&id!=='class'){toast('This system doesn\'t exist yet in 2025 — switch to 2050');return}
- if(id==='nfc'){gateT=6;SIM.entry('Visitor card (you)');toast('Card accepted — gate open, entry logged')}
+ if(id==='nfc'){gateT=6;if(mode!=='walk')visT=6;SIM.entry('Visitor (you) · Face ID');toast('Face recognised in 0.4 s — gate open, entry logged')}
  else if(id==='energy'){SIM.gust=.7;toast('Whoosh! Wind output rising')}
  else if(id==='bin'){const it=ITEMS[Math.floor(Math.random()*ITEMS.length)];SIM.sorted(it.c);binQ.push(it);const conf=88+Math.floor(Math.random()*11);toast(`AI camera: ${it.n} → ${it.c==='o'?'organic':'non-organic'} (${conf}% sure)`)}
  else if(id==='water'){SIM.pump=5;toast('Pump on — watering all three beds')}
@@ -1145,7 +1314,7 @@ addEventListener('binsort',e=>{if(SIM.era===2050)binQ.push(e.detail)});
 addEventListener('gateopen',()=>{gateT=6});
 
 // ---------- era ----------
-function setEra(y){SIM.era=y;future.visible=y===2050;$('e25').setAttribute('aria-pressed',y===2025);$('e50').setAttribute('aria-pressed',y===2050);
+function setEra(y){SIM.era=y;if(y===2025&&typeof flowOn!=='undefined'&&flowOn)setFlow(false);future.visible=y===2050;$('e25').setAttribute('aria-pressed',y===2025);$('e50').setAttribute('aria-pressed',y===2050);
  markers.forEach(m=>m.visible=y===2050||m.userData.id==='class');glbURL=null;drawBoard();
  toast(y===2025?'2025: the campus as it is today':'2050: smart systems online')}
 $('e25').onclick=()=>setEra(2025);$('e50').onclick=()=>setEra(2050);
@@ -1153,7 +1322,7 @@ $('e25').onclick=()=>setEra(2025);$('e50').onclick=()=>setEra(2050);
 // ---------- tour ----------
 const TOUR=[
  {p:[60,44,62],t:[0,2,0],h:9,ti:'Welcome to School of 2050',tx:'This is our campus in Kfarchima, reimagined. Five smart systems and one concept classroom are hidden around it — let\'s visit each one.'},
- {p:[-64,4,-5],t:[-54,1.6,-13.2],h:7.6,a:'nfc',ti:'1 · The NFC entrance',tx:'Morning. A student taps their card, the barrier lifts, and the entry appears instantly on the live website.'},
+ {p:[-64,4,-5],t:[-54,1.6,-13.2],h:7.6,a:'nfc',ti:'1 · The Face ID entrance',tx:'Morning. A student looks at the gate camera, Face ID recognises them in under a second, the barrier lifts and the entry appears on the live website.'},
  {p:[36,11,30],t:[23,5,8],h:12.5,a:'energy',ti:'2 · Sun and wind power',tx:'Solar panels on the roof and a small wind turbine charge a battery bank that keeps the campus lit after dark.'},
  {p:[42,16,14],t:[29.5,8.8,1],h:15,ti:'5 · The solar tracker',tx:'Two light sensors find the brighter side and a servo turns the panel toward the sun — about 30% more energy than a fixed panel.'},
  {p:[15,5,23],t:[8,1,12.8],h:10.5,a:'water',ti:'4 · The smart garden',tx:'Soil sensors notice when the beds get dry, and the pump waters them automatically.'},
@@ -1161,7 +1330,7 @@ const TOUR=[
  {p:[-12,2.3,8.2],t:[-12,2.1,1.5],h:11,ti:'6 · The future classroom',tx:'Inside, the smart board shows the campus data live, a holographic globe turns on the table, and a plant wall cleans the air.'},
  {p:[46,28,-44],t:[0,2,0],h:20.3,ti:'Night falls',tx:'The battery charged by the sun and wind now lights the whole campus. Try walking it yourself, or put it on your table in AR.'}];
 let ti=0,tT=0;
-function startTour(){if(SIM.era!==2050)setEra(2050);setMode('tour');ti=0;goStop()}
+function startTour(){if(SIM.live)window.setLive(false);if(SIM.era!==2050)setEra(2050);setMode('tour');ti=0;goStop()}
 function goStop(){const s=TOUR[ti];flyTo(V(s.p),V(s.t),2.4);tourHour=s.h;SIM.play=false;tT=0;
  $('t-title').textContent=s.ti;$('t-text').textContent=s.tx;$('tcount').textContent=`${ti+1} / ${TOUR.length}`;$('tnext').textContent=ti===TOUR.length-1?'Finish':'Next';$('tprev').disabled=ti===0;
  if(s.a)setTimeout(()=>{if(mode==='tour'&&TOUR[ti]===s)act(s.a)},2300)}
@@ -1172,17 +1341,17 @@ $('texit').onclick=()=>setMode('orbit');
 // ---------- UI wiring ----------
 $('m-orbit').onclick=()=>setMode('orbit');$('m-walk').onclick=()=>enterWalk(null);$('m-tour').onclick=startTour;$('m-ar').onclick=openAR;
 $('wexit').onclick=()=>setMode('orbit');
-$('rain').onclick=e=>{SIM.rain=!SIM.rain;e.currentTarget.setAttribute('aria-pressed',SIM.rain);toast(SIM.rain?'Rain: solar drops, wind picks up, the garden waters itself':'The sky clears')};
+$('rain').onclick=e=>{if(SIM.live)window.setLive(false);SIM.rain=!SIM.rain;e.currentTarget.setAttribute('aria-pressed',SIM.rain);toast(SIM.rain?'Rain: solar drops, wind picks up, the garden waters itself':'The sky clears')};
 $('snapB').onclick=()=>{draw();$('snapImg').src=cv.toDataURL('image/jpeg',.92);$('snap').hidden=false;document.body.classList.add('lock')};
 $('snapX').onclick=()=>{$('snap').hidden=true;if(!host.classList.contains('full')&&$('gate').hidden)document.body.classList.remove('lock')};
 $('gateGo').onclick=()=>openAR(true);
 $('expand').onclick=()=>{expanded=!expanded;setFull(expanded)};
 const hr=$('hour');let dragging=false;
-hr.addEventListener('input',()=>{SIM.hour=+hr.value;SIM.play=false;tourHour=null;playIco()});
+hr.addEventListener('input',()=>{SIM.hour=+hr.value;SIM.play=false;tourHour=null;if(SIM.live)window.setLive(false);playIco()});
 hr.addEventListener('pointerdown',()=>dragging=true);addEventListener('pointerup',()=>dragging=false);
 function playIco(){$('playIco').innerHTML=SIM.play?'<path d="M4 3h4v12H4zM10 3h4v12h-4z"/>':'<path d="M5 3l10 6-10 6z"/>'}
-$('play').onclick=()=>{SIM.play=!SIM.play;tourHour=null;playIco()};
-addEventListener('go',e=>{const {how,id}=e.detail;if(how==='tour')startTour();else if(how==='walk')enterWalk(id||null);else if(how==='fly'&&id){if(mode!=='orbit')setMode('orbit');setTimeout(()=>select(id),mode==='orbit'?0:50)}});
+$('play').onclick=()=>{if(SIM.live)window.setLive(false);SIM.play=!SIM.play;tourHour=null;playIco()};
+addEventListener('go',e=>{const {how,id}=e.detail;if(how==='ar')openAR();else if(how==='drone')enterDrone();else if(how==='drill')startDrill();else if(how==='flow'){if(mode!=='orbit')setMode('orbit');setFlow(true)}else if(how==='tour')startTour();else if(how==='walk')enterWalk(id||null);else if(how==='fly'&&id){if(mode!=='orbit')setMode('orbit');setTimeout(()=>select(id),mode==='orbit'?0:50)}});
 
 // orbit taps
 const ray=new THREE.Raycaster(),ptv=new THREE.Vector2();let down=null;
@@ -1206,7 +1375,7 @@ const upP=e=>{if(e.pointerId===joyId){joyId=null;joy.x=joy.y=0;joyEl.style.displ
 pad.addEventListener('pointerup',upP);pad.addEventListener('pointercancel',upP);
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const k=e.key.toLowerCase();
  if(mode==='walk'){if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='escape')setMode('orbit');if(k==='e'&&near)act(near)}
- else if(mode==='tour'&&k==='escape')setMode('orbit');
+ else if((mode==='tour'||mode==='drone')&&k==='escape')setMode('orbit');
  keys[k]=true;if(e.shiftKey)keys.shift=true});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(!e.shiftKey)keys.shift=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
@@ -1261,8 +1430,100 @@ function arReady(mv){const st=$('ar-status');
   else st.textContent='AR isn\'t available on this screen. Scan the code with your phone to place the school in your room — you can still spin and zoom the model here.'}}
 $('arX').onclick=()=>{$('ar').hidden=true;if(mode==='orbit'&&!expanded&&$('gate').hidden)document.body.classList.remove('lock')};
 
+// ---------- energy-flow view (2050) ----------
+const battery=new THREE.Group();battery.position.set(33.5,0,11.5);future.add(battery);box(3,1.6,1.5,0,0,0,mat.white,{to:battery});box(3.02,.18,1.52,0,1.1,0,M(0x14c38e,{emissive:0x14c38e,emissiveIntensity:.6}),{to:battery,cast:false});solid(33.5,11.5,1.6,.9,0,true);
+const flowTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=8;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,128,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.42,'rgba(255,255,255,1)');gr.addColorStop(.58,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,8);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+const flowG=new THREE.Group();flowG.visible=false;scene.add(flowG);const flows=[];
+function flow(pts,col,sp){const cu=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3(...q))),L=cu.getLength(),tx=flowTex.clone();tx.repeat.set(L/3,1);tx.needsUpdate=true;
+ flowG.add(new THREE.Mesh(new THREE.TubeGeometry(cu,Math.max(24,L*2|0),.16,8,false),new THREE.MeshBasicMaterial({color:col,map:tx,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false})));
+ flowG.add(new THREE.Mesh(new THREE.TubeGeometry(cu,Math.max(24,L*2|0),.05,6,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.35,depthWrite:false,toneMapped:false})));flows.push({tx,sp})}
+const BAT=[33.5,1.9,11.5];
+flow([[15,9.6,7.4],[24,11.5,10],[30,6,11.5],BAT],0xffc94a,1.4);flow([[23.7,8.8,-.9],[30,10,2],[34,5,8],BAT],0xffc94a,1.4);flow([[20,8,14.3],[25,7,15],[31,3.6,13.4],BAT],0x6fb6ff,1.6);
+flow([BAT,[28,3.4,12.6],[18,4.6,11.2],[10,5,9.6]],0x5fffb0,1.2);flow([BAT,[20,4.5,12.4],[2,5.5,11.6],[-12,5.4,9.2]],0x5fffb0,1.2);flow([BAT,[12,7,12.6],[-18,8,10.6],[-35.8,8,7.4]],0x5fffb0,1.2);flow([BAT,[16,13,6],[0,11,-2],[-20.4,10,-3.6]],0x5fffb0,1.2);
+function tagSprite(){const c=document.createElement('canvas');c.width=320;c.height=96;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,fog:false,toneMapped:false}));sp.scale.set(6.2,1.86,1);sp.renderOrder=12;sp.userData={c,t};flowG.add(sp);return sp}
+function drawTag(sp,label,val,col){const {c,t}=sp.userData,g=c.getContext('2d');g.clearRect(0,0,320,96);g.fillStyle='rgba(12,26,19,.86)';g.beginPath();g.roundRect(4,4,312,88,22);g.fill();g.fillStyle=col;g.beginPath();g.arc(42,48,14,0,7);g.fill();
+ g.fillStyle='#cfe0d4';g.font='600 22px Manrope,sans-serif';g.fillText(label,70,38);g.fillStyle='#fff';g.font='700 34px JetBrains Mono,monospace';g.fillText(val,70,74);t.needsUpdate=true}
+const tags={solar:tagSprite(),wind:tagSprite(),bat:tagSprite(),use:tagSprite()};tags.solar.position.set(16,13,7.6);tags.wind.position.set(20,12.6,14.3);tags.bat.position.set(33.5,5,11.5);tags.use.position.set(-12,9.5,5);
+let flowOn=false,tagT=0;
+function setFlow(on){if(on&&SIM.era!==2050){toast('There is no smart grid in 2025 — switch to 2050');on=false}flowOn=on;flowG.visible=on;$('flowB').setAttribute('aria-pressed',on);if(on)toast('Energy flow: yellow from the sun, blue from the wind, green to the buildings')}
+$('flowB').onclick=()=>setFlow(!flowOn);
+// ---------- drone flight ----------
+const droneCurve=new THREE.CatmullRomCurve3([[62,30,52],[0,24,64],[-62,34,42],[-84,42,-8],[-44,30,-46],[18,38,-52],[72,30,-14]].map(q=>new THREE.Vector3(...q)),true,'catmullrom',.5);let droneT=0;const dTmp=new THREE.Vector3();
+let droneB=1,hudT=0;const dLen=droneCurve.getLength(),DSPD=6,dP=new THREE.Vector3();
+function enterDrone(){let bt=0,bd=1e9;for(let i=0;i<240;i++){const d=droneCurve.getPointAt(i/240).distanceToSquared(camera.position);if(d<bd){bd=d;bt=i/240}}droneT=bt;droneB=0;fly=null;setMode('drone');toast('Drone flight over CND Kfarchima')}
+$('m-drone').onclick=enterDrone;$('dexit').onclick=()=>setMode('orbit');
+// ---------- fire drill: everyone walks to the assembly point, Face ID counts them ----------
+const BEACONS=[[-35.8,9.5,4.1],[8,10.1,6],[-8.8,7.9,-7.5]],SIGN=[-15.6,0,18.6],SIGN_RY=1.1;
+const ASM=[-7,19.5];let drillOn=false,drillT0=0,drillAll=0,drillUi=0;
+const beaconM=M(0x8a1b12,{emissive:0xff2a1a,emissiveIntensity:0});for(const [x,y,z] of BEACONS)add(new THREE.SphereGeometry(.24,14,10),beaconM,x,y,z,{cast:false});
+{const c=document.createElement('canvas');c.width=512;c.height=330;const g=c.getContext('2d');g.fillStyle='#0a7a3f';g.fillRect(0,0,512,330);g.strokeStyle='#fff';g.lineWidth=9;g.strokeRect(16,16,480,298);g.fillStyle='#fff';
+ const fig=(x,y)=>{g.beginPath();g.arc(x,y-38,12,0,7);g.fill();g.beginPath();g.roundRect(x-11,y-23,22,40,6);g.fill();g.fillRect(x-10,y+12,8,30);g.fillRect(x+2,y+12,8,30)};fig(220,150);fig(256,142);fig(292,150);
+ g.lineWidth=10;g.lineCap='round';for(const [x0,y0,x1,y1] of[[58,50,140,104],[454,50,372,104],[58,214,140,160],[454,214,372,160]]){g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();const a=Math.atan2(y1-y0,x1-x0);g.beginPath();g.moveTo(x1+Math.cos(a)*14,y1+Math.sin(a)*14);g.lineTo(x1+Math.cos(a+2.4)*22,y1+Math.sin(a+2.4)*22);g.lineTo(x1+Math.cos(a-2.4)*22,y1+Math.sin(a-2.4)*22);g.fill()}
+ g.font='800 44px Archivo, Manrope, sans-serif';g.textAlign='center';g.fillText('ASSEMBLY POINT',256,288);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;
+ const sg=new THREE.Group();sg.position.set(...SIGN);sg.rotation.y=SIGN_RY;scene.add(sg);for(const x of[-.55,.55])add(new THREE.CylinderGeometry(.04,.04,2.3,8),MM.mull,x,1.15,0,{to:sg});box(1.46,.96,.04,0,1.36,-.03,mat.dark,{to:sg});add(new THREE.PlaneGeometry(1.4,.9),M(0xffffff,{map:tx,roughness:.55}),0,1.84,.0,{to:sg,cast:false})}
+const SLOTS=[];for(let r=0;r<4;r++)for(let c=0;c<6;c++)SLOTS.push([ASM[0]-4+c*1.6,ASM[1]-2.4+r*1.6]);
+let NAV=null;
+function navBuild(){const B=[],C=[],N=[],m=.55,off=1.15,on=SIM.era===2050;
+ for(const c of COL){if(c.f&&!on)continue;if(c.r!==undefined){if(c.r>1.4)C.push(c)}else if(c.hw>.7||c.hd>.7)B.push(c)}
+ const inside=(x,z)=>x<-68||x>56||z<-34||z>33||B.some(b=>{const dx=x-b.x,dz=z-b.z;return Math.abs(dx*b.c-dz*b.s)<b.hw+m&&Math.abs(dx*b.s+dz*b.c)<b.hd+m})||C.some(c=>Math.hypot(x-c.x,z-c.z)<c.r+m);
+ for(const b of B)for(const sx of[-1,1])for(const sz of[-1,1]){const lx=sx*(b.hw+off),lz=sz*(b.hd+off),x=b.x+lx*b.c+lz*b.s,z=b.z-lx*b.s+lz*b.c;if(!inside(x,z))N.push([x,z])}
+ for(const c of C)for(let i=0;i<8;i++){const a=i/8*Math.PI*2,R=(c.r+off)/Math.cos(Math.PI/8),x=c.x+Math.cos(a)*R,z=c.z+Math.sin(a)*R;if(!inside(x,z))N.push([x,z])}
+ const clear=(ax,az,bx,bz,skip)=>{for(const b of B){let dx=ax-b.x,dz=az-b.z;const x0=dx*b.c-dz*b.s,z0=dx*b.s+dz*b.c;let ex=b.hw+m,ez=b.hd+m;if(skip&&Math.abs(x0)<ex&&Math.abs(z0)<ez){ex=b.hw+.04;ez=b.hd+.04;if(Math.abs(x0)<ex&&Math.abs(z0)<ez)continue}dx=bx-b.x;dz=bz-b.z;const ux=dx*b.c-dz*b.s-x0,uz=dx*b.s+dz*b.c-z0;let t0=0,t1=1,ok=true;
+   for(const [pp,q] of[[-ux,x0+ex],[ux,ex-x0],[-uz,z0+ez],[uz,ez-z0]]){if(pp===0){if(q<0){ok=false;break}}else{const r=q/pp;if(pp<0){if(r>t1){ok=false;break}if(r>t0)t0=r}else{if(r<t0){ok=false;break}if(r<t1)t1=r}}}
+   if(ok&&t0<t1)return false}
+  for(const c of C){const d0=Math.hypot(ax-c.x,az-c.z);let rr=c.r+m-.05;if(skip&&d0<c.r+m){if(d0<c.r)continue;rr=c.r}const ux=bx-ax,uz=bz-az,L2=ux*ux+uz*uz;let q=L2?((c.x-ax)*ux+(c.z-az)*uz)/L2:0;q=Math.max(0,Math.min(1,q));if(Math.hypot(ax+ux*q-c.x,az+uz*q-c.z)<rr)return false}
+  return true};
+ const n=N.length,V=Array.from({length:n},()=>[]);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(clear(N[i][0],N[i][1],N[j][0],N[j][1])){const d=Math.hypot(N[i][0]-N[j][0],N[i][1]-N[j][1]);V[i].push([j,d]);V[j].push([i,d])}
+ NAV={N,V,clear,era:SIM.era}}
+function navRoute(sx,sz,gx,gz){if(!NAV||NAV.era!==SIM.era)navBuild();const {N,V,clear}=NAV,n=N.length;if(clear(sx,sz,gx,gz,true))return[[gx,gz]];
+ const dist=new Float64Array(n+1).fill(1e9),prev=new Int32Array(n+1).fill(-1),done=new Uint8Array(n+1);
+ for(let i=0;i<n;i++)if(clear(sx,sz,N[i][0],N[i][1],true))dist[i]=Math.hypot(sx-N[i][0],sz-N[i][1]);
+ for(;;){let u=-1,b=1e9;for(let i=0;i<=n;i++)if(!done[i]&&dist[i]<b){b=dist[i];u=i}if(u<0||u===n)break;done[u]=1;
+  for(const [v,d] of V[u])if(dist[u]+d<dist[v]){dist[v]=dist[u]+d;prev[v]=u}
+  if(clear(gx,gz,N[u][0],N[u][1],true)){const d=dist[u]+Math.hypot(N[u][0]-gx,N[u][1]-gz);if(d<dist[n]){dist[n]=d;prev[n]=u}}}
+ const out=[[gx,gz]];for(let u=prev[n];u>=0;u=prev[u])out.unshift(N[u]);return out}
+function pathPoint(p){let d=p.d<p.L?p.d:2*p.L-p.d;for(let i=1;i<p.path.length;i++){const a=p.path[i-1],b=p.path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l||i===p.path.length-1){const q=Math.min(1,d/l);return[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q]}d-=l}return p.path[0]}
+function stepRoute(o,g,dt,sp,t){while(o.ri<o.route.length){const [tx,tz]=o.route[o.ri],dx=tx-g.position.x,dz=tz-g.position.z,dd=Math.hypot(dx,dz);if(dd<.18){o.ri++;continue}const st=Math.min(dd,sp*dt);g.position.x+=dx/dd*st;g.position.z+=dz/dd*st;g.rotation.y=Math.atan2(dx,dz);g.position.y=Math.abs(Math.sin(t*11+sp*3))*.06;return false}
+ g.position.y=0;const da=((Math.PI-g.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;g.rotation.y+=da*Math.min(1,dt*4);return true}
+const mmss=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0');
+function drillTick(n){const tot=people.length+players.length,el=clock.elapsedTime-drillT0,who=SIM.era===2050?'Face ID':'the teachers';window.__drillStat={n,tot,el};
+ if(drillUi++%8===0){$('drillT').textContent=mmss(drillAll?drillAll-drillT0:el);$('drillN').textContent=n<tot?`${n} of ${tot} at the court · counted by ${who}`:`All ${tot} safe · counted by ${who}`}
+ if(n>=tot&&!drillAll){drillAll=clock.elapsedTime;toast(`All ${tot} people safe at the assembly point in ${mmss(el)}`)}
+ if(drillAll&&clock.elapsedTime-drillAll>4)window.drill(false,{n:tot,tot,dur:drillAll-drillT0})}
+const DRILLCAM={p:[16,30,52],t:[-14,0,8]};
+function startDrill(){$('layers').hidden=true;$('layB').setAttribute('aria-expanded',false);if(mode!=='orbit')setMode('orbit');window.drill(true);setTimeout(()=>flyTo(V(DRILLCAM.p),V(DRILLCAM.t),2.2),mode==='orbit'?0:60)}
+$('drillB').onclick=()=>drillOn?window.drill(false):startDrill();$('drillX').onclick=()=>window.drill(false);
+addEventListener('drill',e=>{const on=e.detail.on;if(on===drillOn)return;drillOn=on;$('drillBar').hidden=!on;host.classList.toggle('drilling',on);$('drillB').setAttribute('aria-pressed',on);
+ if(on){drillT0=clock.elapsedTime;drillAll=0;drillUi=0;$('drillT').textContent='00:00';$('drillN').textContent='Alarm — walk, don\'t run, to the court';toast('Fire drill — everyone walks to the basketball court');
+  try{if(!AU)audioInit();AU.C.resume()}catch(err){}
+  [...people,...players].forEach((o,i)=>{const g=o.g,sl=SLOTS[i%SLOTS.length];o.route=navRoute(g.position.x,g.position.z,sl[0],sl[1]);o.ri=0;o.back=false})}
+ else{for(const p of people)if(p.route){p.route=navRoute(p.g.position.x,p.g.position.z,...pathPoint(p));p.ri=0;p.back=true}for(const pl of players)pl.route=null}});
+// ---------- ambient sound (synthesised: wind, rain, birds by day, crickets at night, drill siren) ----------
+let AU=null;
+function audioInit(){const C=new (window.AudioContext||window.webkitAudioContext)(),master=C.createGain();master.gain.value=.55;master.connect(C.destination);
+ const noise=br=>{const b=C.createBuffer(1,C.sampleRate*2,C.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;if(br){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}const s=C.createBufferSource();s.buffer=b;s.loop=true;s.start();return s};
+ const wf=C.createBiquadFilter();wf.type='lowpass';wf.frequency.value=420;const wg=C.createGain();wg.gain.value=0;noise(true).connect(wf).connect(wg).connect(master);
+ const rf=C.createBiquadFilter();rf.type='bandpass';rf.frequency.value=2600;rf.Q.value=.5;const rg=C.createGain();rg.gain.value=0;noise(false).connect(rf).connect(rg).connect(master);
+ AU={C,master,wg,rg,next:0,amb:false,muted:false}}
+function chirp(t0,f0,f1,dur,g,type='sine'){const C=AU.C,o=C.createOscillator(),gg=C.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+dur);gg.gain.setValueAtTime(.0001,t0);gg.gain.exponentialRampToValueAtTime(g,t0+.012);gg.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(gg).connect(AU.master);o.start(t0);o.stop(t0+dur+.03)}
+function audioTick(e){if(!AU)return;const C=AU.C,now=C.currentTime,amb=AU.amb?1:0,day=clamp(e*3),night=clamp((.05-e)/.2);
+ AU.wg.gain.setTargetAtTime(amb*(.1+.22*SIM.windK),now,.6);AU.rg.gain.setTargetAtTime(amb*.3*rainK,now,.6);
+ if(now<AU.next)return;
+ if(drillOn&&!AU.muted){for(let i=0;i<3;i++)chirp(now+i*.5,880,860,.42,.04,'square');AU.next=now+2.1}
+ else if(amb&&day>.3&&rainK<.5){const n=2+Math.random()*4|0,f=2300+Math.random()*1900;for(let i=0;i<n;i++)chirp(now+i*.12,f*(1+Math.random()*.25),f*(.65+Math.random()*.5),.09,.045*day);AU.next=now+1.2+Math.random()*3.5}
+ else if(amb&&night>.4){for(let i=0;i<7;i++)chirp(now+i*.05,4700,4550,.032,.02*night);AU.next=now+.5+Math.random()*1.1}
+ else AU.next=now+.5}
+document.addEventListener('visibilitychange',()=>{if(AU)document.hidden?AU.C.suspend():AU.C.resume()});
+$('soundB').onclick=()=>{try{if(!AU)audioInit();AU.amb=!AU.amb;AU.muted=!AU.amb;AU.C.resume();$('soundB').setAttribute('aria-pressed',AU.amb);toast(AU.amb?'Sound on: wind, birds, rain and crickets follow the 3D campus':'Sound off')}catch(err){toast('Sound isn\'t available in this browser')}};
+// ---------- live Kfarchima weather & time ----------
+$('liveB').onclick=()=>{const on=!SIM.live;window.setLive&&window.setLive(on);toast(on?'Live: real Kfarchima time and weather':'Live mode off')};
+addEventListener('live',e=>{$('liveB').setAttribute('aria-pressed',e.detail.on);if(e.detail.on){tourHour=null;playIco()}});
+const layB=$('layB'),layP=$('layers');layB.onclick=e=>{const o=layP.hidden;layP.hidden=!o;layB.setAttribute('aria-expanded',o)};
+document.addEventListener('pointerdown',e=>{if(!layP.hidden&&!layP.contains(e.target)&&!layB.contains(e.target)){layP.hidden=true;layB.setAttribute('aria-expanded',false)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!layP.hidden){layP.hidden=true;layB.setAttribute('aria-expanded',false);layB.focus()}});
+window.toast3d=toast;
 // ---------- loop ----------
-const clock=new THREE.Clock(),sunDir=new THREE.Vector3(),skyCol=new THREE.Color(),tmpC=new THREE.Color();
+const tTmp=new THREE.Vector3(),clock=new THREE.Clock(),sunDir=new THREE.Vector3(),skyCol=new THREE.Color(),tmpC=new THREE.Color();
 let boardT=0,firstFrame=true,rainK=0;const hourOut=$('hourOut');
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,m=reduce?0:1;
  // time of day
@@ -1283,7 +1544,8 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  const L=SIM.light;if(cityLights)cityLights.material.opacity=L*(1-rainK*.5);mat.glass.emissiveIntensity=1.5*L;mat.stain.emissiveIntensity=.2+1.4*L;mat.lamp.emissiveIntensity=2.6*L;roomLight.intensity=12+26*L;
  // systems
  hub.rotation.z-=dt*(1+SIM.windK*5)*m;
- gateT=Math.max(0,gateT-dt);gateK+=((gateT>0?1:0)-gateK)*Math.min(1,dt*4);arm.rotation.z=gateK*1.35;readerM.emissiveIntensity=gateT>5?1.5+Math.sin(t*20):.5;
+ gateT=Math.max(0,gateT-dt);gateK+=((gateT>0&&gateT<4.7?1:0)-gateK)*Math.min(1,dt*4);arm.rotation.z=gateK*1.35;readerM.emissiveIntensity=gateT>4.6?2+Math.sin(t*20):gateT>0?1.8:.6;scanM.opacity=gateT>4.6?.9:0;scanF.material.opacity=gateT>4.6?.07:0;scanE.material.opacity=gateT>4.6?.85:0;scanL.position.y=1.55+Math.sin(t*6)*.5;
+ visT=Math.max(0,visT-dt);visitor.visible=visT>0&&SIM.era===2050&&mode!=='walk';if(visitor.visible){const w=Math.max(0,4.6-visT)*1.45;visitor.position.set(GX-1.7+w,w>0?Math.abs(Math.sin(t*9))*.06:0,GZ+.8);visitor.rotation.y=Math.PI/2}
  // tracker follows sun
  const tgtYaw=SIM.trackOn&&e>0?Math.atan2(-sunDir.x,-sunDir.z):Math.PI,tgtTilt=SIM.trackOn&&e>0?-(Math.PI/2-Math.asin(sunDir.y))*.8:-.55;
  tHead.rotation.y+=(tgtYaw-tHead.rotation.y)*Math.min(1,dt*2);tTilt.rotation.x+=(tgtTilt-tTilt.rotation.x)*Math.min(1,dt*2);
@@ -1300,15 +1562,24 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  holoBoost=Math.max(0,holoBoost-dt);holo.rotation.y+=dt*(.6+holoBoost*1.5)*(m||.2);holo.position.y=2+Math.sin(t*1.4)*.08*m;
  markers.forEach((mk,i)=>{const on=active===mk.userData.id;mk.scale.setScalar((mode==='walk'?1.3:on?3:2.3)+Math.sin(t*2+i)*.1*m)});
  boardT+=dt;if(boardT>1){boardT=0;drawBoard()}
+ if(flowOn){for(const f of flows)f.tx.offset.x-=dt*f.sp*m;tagT+=dt;if(tagT>.4){tagT=0;drawTag(tags.solar,'Solar',Math.round(SIM.solar)+' W','#ffc94a');drawTag(tags.wind,'Wind',Math.round(SIM.wind)+' W','#6fb6ff');drawTag(tags.bat,'Battery bank',Math.round(SIM.battery)+'%','#14c38e');drawTag(tags.use,'Campus use',Math.round(SIM.use)+' W','#5fffb0')}}
+ beaconM.emissiveIntensity=drillOn?(Math.sin(t*12)>0?7:.3):0;audioTick(e);
  // clouds, rain
  for(const c of clouds){c.position.x+=dt*(1.5+SIM.windK*3)*m;if(c.position.x>230)c.position.x=-230}
  rain.visible=rainK>.05;if(rain.visible){rain.material.opacity=.75*rainK;const a=rain.geometry.attributes.position,ar=a.array;for(let i=1;i<ar.length;i+=3){ar[i]-=dt*38;if(ar[i]<0)ar[i]+=50}a.needsUpdate=true}
  // people
- for(const p of people){p.d=(p.d+dt*p.speed*m)%(2*p.L);let d=p.d<p.L?p.d:2*p.L-p.d;const fwd=p.d<p.L;
-  for(let i=1;i<p.path.length;i++){const a=p.path[i-1],b=p.path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l||i===p.path.length-1){const q=Math.min(1,d/l);p.g.position.set(a[0]+(b[0]-a[0])*q,Math.abs(Math.sin(p.d*4))*.06,a[1]+(b[1]-a[1])*q);const dx=(b[0]-a[0])*(fwd?1:-1),dz=(b[1]-a[1])*(fwd?1:-1);p.g.rotation.y=Math.atan2(dx,dz);break}d-=l}}
- for(const [i,pl] of players.entries()){const g=pl.g;const dx=pl.tx-g.position.x,dz=pl.tz-g.position.z,dd=Math.hypot(dx,dz);
+ let dIn=0;
+ for(const p of people){
+  if(drillOn&&p.route){if(stepRoute(p,p.g,dt,2.3,t))dIn++;continue}
+  const was=p.d;if(!p.back)p.d=(p.d+dt*p.speed*m)%(2*p.L);let d=p.d<p.L?p.d:2*p.L-p.d;const fwd=p.d<p.L;
+  for(let i=1;i<p.path.length;i++){const a=p.path[i-1],b=p.path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l||i===p.path.length-1){const q=Math.min(1,d/l),X=a[0]+(b[0]-a[0])*q,Z=a[1]+(b[1]-a[1])*q;
+   if(p.back){if(p.route&&p.ri<p.route.length){stepRoute(p,p.g,dt,1.9,t);break}const ex=X-p.g.position.x,ez=Z-p.g.position.z,ed=Math.hypot(ex,ez);if(ed>.3){const st=Math.min(ed,1.9*dt);p.g.position.x+=ex/ed*st;p.g.position.z+=ez/ed*st;p.g.rotation.y=Math.atan2(ex,ez);p.g.position.y=Math.abs(Math.sin(t*10))*.06;break}p.back=false;p.route=null}
+   if(p.gate&&SIM.era===2050&&gateK<.92&&Math.abs(Z-GZ)<1.5&&(fwd?X>GX-1.9&&X<GX-.3:X<GX+1.9&&X>GX+.3)){p.d=was;if(gateT<=0)gateT=6;p.g.position.y=0;break}
+   p.g.position.set(X,Math.abs(Math.sin(p.d*4))*.06,Z);const dx=(b[0]-a[0])*(fwd?1:-1),dz=(b[1]-a[1])*(fwd?1:-1);p.g.rotation.y=Math.atan2(dx,dz);break}d-=l}}
+ for(const [i,pl] of players.entries()){const g=pl.g;if(drillOn&&pl.route){if(stepRoute(pl,g,dt,2.3,t))dIn++;continue}const dx=pl.tx-g.position.x,dz=pl.tz-g.position.z,dd=Math.hypot(dx,dz);
   if(dd<.3){pl.tx=-7+(Math.random()*2-1)*6;pl.tz=19.5+(Math.random()*2-1)*3.8}else{const s=Math.min(dd,pl.sp*dt*m);g.position.x+=dx/dd*s;g.position.z+=dz/dd*s;g.rotation.y=Math.atan2(dx,dz)}
   g.position.y=Math.abs(Math.sin(t*8+i))*.08}
+ if(drillOn)drillTick(dIn);
  if(Math.random()<dt*.6)ballOwner=Math.floor(Math.random()*6);
  const bo=players[ballOwner].g.position;ball.position.x+=(bo.x+.4-ball.position.x)*Math.min(1,dt*4);ball.position.z+=(bo.z+.3-ball.position.z)*Math.min(1,dt*4);ball.position.y=.18+Math.abs(Math.sin(t*6))*.9;
  // shuttle
@@ -1328,8 +1599,10 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   drawMap()}
  else{
   if(fly){fly.k=Math.min(1,fly.k+dt/fly.dur);const q=fly.k<.5?4*fly.k**3:1-(-2*fly.k+2)**3/2;camera.position.lerpVectors(fly.p0,fly.p,q);curTarget.lerpVectors(fly.t0,fly.t,q);controls.target.copy(curTarget);if(fly.k>=1)fly=null}
-  if(mode==='orbit'){controls.update();curTarget.copy(controls.target)}else camera.lookAt(curTarget);
+  if(mode==='drone'){droneT=(droneT+dt*DSPD/dLen)%1;dP.copy(droneCurve.getPointAt(droneT));droneB=Math.min(1,droneB+dt*.5);if(droneB<1)camera.position.lerp(dP,Math.min(1,dt*(1+droneB*6)));else camera.position.copy(dP);hudT+=dt;if(hudT>.3){hudT=0;$('dAlt').textContent='ALT '+Math.round(camera.position.y)+' m';$('dSpd').textContent=Math.round(DSPD*3.6)+' km/h'}dTmp.copy(droneCurve.getPointAt((droneT+.05)%1)).lerp(tTmp.set(-8,0,2),.62);dTmp.y=1.5;curTarget.lerp(dTmp,Math.min(1,dt*2));camera.lookAt(curTarget)}
+  else if(mode==='orbit'){controls.update();curTarget.copy(controls.target)}else camera.lookAt(curTarget);
   if(mode==='tour'&&!fly){tT+=dt;$('tprog').style.width=Math.min(100,tT/8*100)+'%';if(tT>8){if(ti<TOUR.length-1){ti++;goStop()}}}}
+ if(aoPass&&aoN<150){aoN++;aoAcc+=dt;if(aoN===150&&aoAcc/150>.03)aoPass.enabled=false}
  draw();
  if(firstFrame){firstFrame=false;window.__3d=true;const l=$('load');l&&l.remove();const gb=$('gateGo');gb.disabled=false;gb.textContent='Launch AR'}});
 
