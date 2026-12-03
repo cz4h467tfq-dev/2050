@@ -589,7 +589,7 @@ body:has(.stage.full) .ai{bottom:156px}
 <div id="ar" hidden role="dialog" aria-modal="true" aria-labelledby="arT"><header><h3 id="arT">The campus on your table</h3><button class="wbtn" id="arX" style="background:#f3ecdf;color:#173a28">Close</button></header>
 <div id="ar-view"></div><p id="ar-status">Preparing…</p><div id="qr"><div id="qrc"></div><p id="qrt">Scan this with your phone camera to open the School of 2050 and place it in your room.</p></div><div style="height:12px"></div></div>
 <div id="snap" hidden><img id="snapImg" alt="Snapshot of the 3D campus"><p style="margin:0">Long-press (phone) or right-click (computer) the picture to save it.</p><button class="wbtn" id="snapX" style="background:#f3ecdf;color:#173a28">Back to the campus</button></div>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gin">
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gin">
 <svg class="gpic" viewBox="0 0 260 170" aria-hidden="true"><rect x="70" y="8" width="120" height="154" rx="18" fill="#0f2a1c" stroke="#f3ecdf" stroke-width="4"/><rect x="80" y="22" width="100" height="126" rx="8" fill="#bfdcea"/><path d="M90 128h80l-12-18H102z" fill="#6f8f55"/><rect x="104" y="92" width="40" height="18" fill="#e9dcc4"/><path d="M100 94l24-14 24 14z" fill="#c4472f"/><circle cx="150" cy="98" r="9" fill="#e9dcc4"/><path d="M141 96l9-7 9 7z" fill="#c4472f"/><path d="M20 150h220" stroke="#e9dcc480" stroke-width="3" stroke-dasharray="6 6"/><circle cx="196" cy="42" r="14" fill="#c4472f"/><text x="196" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" font-weight="700" fill="#fff">AR</text></svg>
 <p class="kick" style="color:#f6a88f;margin:0">Before you enter</p>
 <h2 id="gateT">Put our school on your table.</h2>
@@ -902,7 +902,6 @@ setInterval(()=>{if(S.hour>7.4&&S.hour<15.2&&Math.random()<.6){others[Math.floor
 reset();
 }
 
-document.body.classList.add('lock');
 window.unlockGate=()=>{const g=$('gate');if(g&&!g.hidden){g.hidden=true;if(!$('stage').classList.contains('full')&&$('ar').hidden)document.body.classList.remove('lock')}};
 setTimeout(()=>{if(!window.__3d){const l=$('load');if(l)l.textContent='The 3D campus could not load. Check your internet connection and reload the page.';$('gateNote').textContent='AR couldn\'t load on this connection, so the site is open.';setTimeout(unlockGate,2500)}},20000);
 }

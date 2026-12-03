@@ -5,7 +5,7 @@ Interactive 3D website for the **School of 2050** project — Collège Notre-Dam
 **Live site:** https://cz4h467tfq-dev.github.io/2050/
 
 ## The 3D campus
-- AR first: place the campus on your table (Safari on iPhone, Chrome on Android)
+- Optional AR: place the campus on your table (Safari on iPhone, Chrome on Android)
 - Orbit, first-person Walk, guided Tour and a cinematic **Drone** flight
 - Day/night cycle, rain, 2025 vs 2050 switch
 - **Live Kfarchima mode**: the campus runs on the real local time (Asia/Beirut) and the real weather from Open-Meteo
