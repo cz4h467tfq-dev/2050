@@ -953,7 +953,10 @@ camera.position.copy(HOME.p);controls.target.copy(HOME.t);
 // post-processing: soft bloom on desktop only
 let composer=null,bloom=null;
 if(matchMedia('(pointer:fine)').matches&&!reduce){composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1024,1024,{type:THREE.HalfFloatType,samples:4}));composer.addPass(new RenderPass(scene,camera));bloom=new UnrealBloomPass(new THREE.Vector2(512,512),.2,.55,.9);composer.addPass(bloom);composer.addPass(new OutputPass())}
-let aoPass=null,aoN=0,aoAcc=0;
+let aoPass=null,aoN=0,aoAcc=0,ql=0,stageOn=true;
+new IntersectionObserver(e=>{stageOn=e[0].isIntersecting},{rootMargin:'100px'}).observe(host);
+// auto quality: if the frame rate stays under 45 fps, drop the most expensive effects one step at a time
+function applyQ(){if(ql===1&&aoPass)aoPass.enabled=false;if(ql===2)composer=null;if(ql===3){renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));size()}if(ql===4){renderer.setPixelRatio(1);size();sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
 if(composer){composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null},amt:{value:.22}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'uniform sampler2D tDiffuse;uniform float amt;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 d=vUv-.5;c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),.14);c.rgb*=1.-amt*dot(d,d)*2.;gl_FragColor=c;}'}));
  import('three/addons/postprocessing/GTAOPass.js').then(({GTAOPass})=>{try{const ao=new GTAOPass(scene,camera,host.clientWidth||1024,host.clientHeight||640);ao.updateGtaoMaterial&&ao.updateGtaoMaterial({radius:1.1,distanceExponent:1.5,thickness:1.4,scale:1,samples:16,distanceFallOff:1});ao.blendIntensity=.75;if(ao.overrideVisibility&&ao.restoreVisibility){const hid=[],ov=ao.overrideVisibility.bind(ao),rv=ao.restoreVisibility.bind(ao);ao.overrideVisibility=()=>{ov();hid.length=0;scene.traverse(o=>{if(o.visible&&(o.isSprite||(o.material&&o.material.transparent&&o.material.depthWrite===false))){o.visible=false;hid.push(o)}})};ao.restoreVisibility=()=>{rv();for(const o of hid)o.visible=true;hid.length=0}}composer.insertPass(ao,1);aoPass=ao;size()}catch(e){}}).catch(()=>{})}
@@ -1715,8 +1718,8 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   if(mode==='drone'){droneT=(droneT+dt*DSPD/dLen)%1;dP.copy(droneCurve.getPointAt(droneT));droneB=Math.min(1,droneB+dt*.5);if(droneB<1)camera.position.lerp(dP,Math.min(1,dt*(1+droneB*6)));else camera.position.copy(dP);hudT+=dt;if(hudT>.3){hudT=0;$('dAlt').textContent='ALT '+Math.round(camera.position.y)+' m';$('dSpd').textContent=Math.round(DSPD*3.6)+' km/h'}dTmp.copy(droneCurve.getPointAt((droneT+.05)%1)).lerp(tTmp.set(-8,0,2),.62);dTmp.y=1.5;curTarget.lerp(dTmp,Math.min(1,dt*2));camera.lookAt(curTarget)}
   else if(mode==='orbit'){controls.update();curTarget.copy(controls.target)}else camera.lookAt(curTarget);
   if(mode==='tour'&&!fly){tT+=dt;$('tprog').style.width=Math.min(100,tT/8*100)+'%';if(tT>8){if(ti<TOUR.length-1){ti++;goStop()}}}}
- if(aoPass&&aoN<150){aoN++;aoAcc+=dt;if(aoN===150&&aoAcc/150>.03)aoPass.enabled=false}
- draw();
+ if(t>4&&stageOn&&!document.hidden){aoN++;aoAcc+=dt;if(aoAcc>2){const fps=aoN/aoAcc;aoN=0;aoAcc=0;if(fps<45&&ql<4){ql++;applyQ()}}}
+ if(stageOn||host.classList.contains('full'))draw();
  if(firstFrame){firstFrame=false;window.__3d=true;const l=$('load');l&&l.remove();const gb=$('gateGo');gb.disabled=false;gb.textContent='Launch AR'}});
 
 let lastEra=SIM.era;setInterval(()=>{if(SIM.era!==lastEra){lastEra=SIM.era;drawMapBase()}},500);
