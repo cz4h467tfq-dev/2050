@@ -12,6 +12,8 @@ Interactive 3D website for the **School of 2050** project — Collège Notre-Dam
 - **Energy flow view**: animated power lines from the solar roof, tracker and wind turbine to the battery bank and the buildings, with live readings
 - **Fire drill**: alarm and rooftop beacons; every person walks around the buildings to the assembly point on the court and is counted
 - Ambient sound (wind, rain, birds by day, crickets at night), all synthesised in the browser
+- **Présentation mode**: steps through the whole site part by part (arrow keys or Suivant) for presenting in class
+- **Screensaver**: drone flight, live data and a QR code for a screen at a stand (`?kiosk`)
 - **2050 Assistant**: type or say a plain command ("make it night and fly the drone", "start a fire drill", "what's the battery?") and it runs the whole site
 - Realism: PBR sandstone, clay tiles, asphalt and lawn with normal maps, window heads and mullions, stone plinths, curbs, shrubs, varied tree canopies, ambient occlusion and bloom on desktop
 
