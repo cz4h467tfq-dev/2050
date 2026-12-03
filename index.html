@@ -436,12 +436,46 @@ body:has(.stage.full) .ai{bottom:156px}
 .ai-f button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--night);color:#efe7d6;display:grid;place-items:center;cursor:pointer}
 .ai-f button.mic[aria-pressed=true]{background:var(--accent);animation:ping 1s infinite}
 @media(max-width:620px){.ai{right:12px;left:12px;width:auto;bottom:84px}.ai-fab{right:14px;bottom:14px}}
+
+/* screensaver */
+#saver{position:fixed;inset:0;z-index:400;color:#f3ecdf;cursor:none;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,#1f4a35 0%,#0b1d13 60%,#050c08 100%)}
+#saver.on3d{background:linear-gradient(180deg,#050c0899 0%,transparent 28%,transparent 52%,#050c08e6 100%),linear-gradient(90deg,#050c08b3 0%,transparent 55%)}
+#saver[hidden]{display:none}
+#saver .sv-top{position:absolute;top:clamp(20px,4vh,44px);left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.sv-brand{display:flex;align-items:center;gap:14px}
+.sv-brand span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#efe7d6}
+.sv-brand b{display:block;font:800 clamp(1.1rem,2vw,1.6rem)/1 var(--f-display);font-stretch:112%;text-transform:uppercase;letter-spacing:.02em}
+.sv-brand small{display:block;margin-top:6px;color:#a9c0b0;font-size:clamp(.8rem,1.2vw,1rem)}
+.sv-clock{text-align:right}
+.sv-clock b{display:block;font:500 clamp(2.6rem,7vw,6rem)/.9 var(--f-mono);letter-spacing:-.05em}
+.sv-clock small{display:block;margin-top:8px;color:#cfe0d6;font-size:clamp(.8rem,1.3vw,1.05rem)}
+.sv-bot{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(20px,5vh,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.sv-kick{font:700 clamp(.72rem,1vw,.9rem) var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#14c38e;display:flex;align-items:center;gap:10px}
+.sv-kick::before{content:"";width:10px;height:10px;border-radius:50%;background:#14c38e;animation:ping 1.6s infinite}
+.sv-fact{margin:14px 0 22px;max-width:16ch;font:800 clamp(2.4rem,6.4vw,6.2rem)/.95 var(--f-display);font-stretch:108%;letter-spacing:-.035em;text-wrap:balance;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.sv-fact.out{opacity:0;transform:translateY(18px)}
+.sv-stats{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
+.sv-stats div{display:grid;gap:4px}
+.sv-stats b{font:500 clamp(1.4rem,2.6vw,2.4rem)/1 var(--f-mono);letter-spacing:-.04em}
+.sv-stats span{font-size:clamp(.7rem,1vw,.85rem);color:#a9c0b0;text-transform:uppercase;letter-spacing:.08em}
+.sv-qr{flex:none;background:#f6f1e7;color:#15291f;border-radius:28px;padding:clamp(14px,1.6vw,22px);display:grid;gap:12px;justify-items:center;box-shadow:0 30px 60px #0008;transform-origin:bottom right;animation:svfloat 6s ease-in-out infinite}
+@keyframes svfloat{50%{transform:translateY(-8px)}}
+.sv-qr #svQr{width:clamp(130px,15vw,210px);aspect-ratio:1;display:grid;place-items:center}
+.sv-qr #svQr img,.sv-qr #svQr canvas{width:100%!important;height:auto!important;image-rendering:pixelated}
+.sv-qr b{font:800 clamp(.95rem,1.4vw,1.2rem) var(--f-display)}
+.sv-qr small{font:500 clamp(.65rem,.9vw,.8rem) var(--f-mono);color:#5d6b61}
+.sv-exit{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:#0008;font-size:.85rem;opacity:0;transition:opacity .4s}
+#saver.hint .sv-exit{opacity:1}
+.sv-bar{position:absolute;left:0;bottom:0;height:3px;background:#14c38e;width:0}
+.sv-bar.run{animation:svbar 7s linear}
+@keyframes svbar{to{width:100%}}
+@media(max-width:720px){.sv-bot{flex-direction:column;align-items:flex-start}.sv-qr{align-self:flex-end}.sv-fact{max-width:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 
 <nav class="nav"><div class="container"><a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#15291f"/><path d="M6 17 16 8l10 9" fill="none" stroke="#c4472f" stroke-width="3"/><rect x="10" y="17" width="12" height="8" fill="#efe7d6"/></svg>School of 2050</a>
-<div class="links"><a href="#campus">3D model</a><a href="#live">Live data</a><a href="#student">Student day</a><a href="#systems">Systems</a><a href="#game">AI bin game</a><a href="parent.html" class="adm">Parents</a><a href="admin.html" class="adm">Admin</a><a href="#campus" class="go">Enter campus</a></div></div></nav>
+<div class="links"><a href="#campus">3D model</a><a href="#live">Live data</a><a href="#student">Student day</a><a href="#systems">Systems</a><a href="#game">AI bin game</a><a href="#" class="adm" id="svNav">Screensaver</a><a href="parent.html" class="adm">Parents</a><a href="admin.html" class="adm">Admin</a><a href="#campus" class="go">Enter campus</a></div></div></nav>
 
 <header class="hero" id="top">
 <div class="container hero-top"><p class="label">Collège Notre-Dame des Sœurs Antonines · Kfarchima</p><p class="label">Robotics maquette · <b>Plate 01</b></p></div>
@@ -498,6 +532,7 @@ body:has(.stage.full) .ai{bottom:156px}
 <button id="liveB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span><b>Live Kfarchima</b><small>Real time and real weather</small></span><i class="sw"></i></button>
 <button id="flowB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Energy flow</b><small>Watch power move, live</small></span><i class="sw"></i></button>
 <button id="soundB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Ambient sound</b><small>Birds, wind, rain, crickets</small></span><i class="sw"></i></button>
+<button id="svB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M14 8h3v3"/></svg><span><b>Screensaver</b><small>Big-screen mode with a QR code</small></span><i class="sw"></i></button>
 <button id="drillB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14v-3H5zM12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/></svg><span><b>Fire drill</b><small>Everyone to the court</small></span><i class="sw"></i></button>
 </div>
 <div class="ui glass dhud d-only"><span class="rec" aria-hidden="true"></span><b>Drone</b><span class="mono" id="dAlt">ALT 30 m</span><span class="mono" id="dSpd">22 km/h</span><button id="dexit">Exit</button></div>
@@ -720,6 +755,7 @@ const OFF=/\b(off|stop|end|disable|cancel|hide|no more|quit|exit|close)\b|turn i
 const SYSW=[[/gate|face ?id|entrance|scan/,'nfc','the Face ID gate'],[/bin|trash|waste|rubbish|recycl/,'bin','the AI trash bin'],[/garden|water|plant|irrigat/,'water','the smart garden'],[/tracker/,'track','the solar tracker'],[/turbine|wind|solar|panel/,'energy','solar + wind'],[/class(room)?|hologram|board/,'class','the future classroom']];
 const RULES=[
  [/^(help|commands?|what can you do|\?)/,()=>({t:'Here\'s what I can do:<ul><li>Time: <b>night, morning, sunset, 3 pm, play the day</b></li><li>Weather: <b>rain / stop the rain, go live</b></li><li>Views: <b>drone, walk, tour, orbit, AR, full screen, take a photo</b></li><li>Systems: <b>show the gate / bin / garden / tracker / classroom, open the gate</b></li><li>Layers: <b>energy flow, sound, fire drill</b></li><li>Years: <b>2025 / 2050</b></li><li>Pages: <b>dashboard, student app, game, parents, admin</b></li><li>Questions: <b>battery? solar? weather? time? who came in?</b></li></ul>You can chain them: "make it night and fly the drone".'})],
+ [/screen ?saver|kiosk|display mode|big screen|stand mode|qr/,()=>({f:()=>dispatchEvent(new Event('saver')),t:'Screensaver on — tap or press any key to exit.'})],
  [/battery/,()=>({t:`The battery bank is at <b>${Math.round(SIM.battery)}%</b>.`})],
  [/how much|solar now|power now|energy now|producing/,()=>({t:`Right now: solar <b>${Math.round(SIM.solar)} W</b>, wind <b>${Math.round(SIM.wind)} W</b>, campus use <b>${Math.round(SIM.use)} W</b>.`})],
  [/\bweather\b|temperature|degrees|\bhot\b|\bcold\b/,()=>{const w=WX.data;if(!w){getWx(true);return{t:'Checking the Kfarchima weather — ask me again in a second.'}}return{t:`Kfarchima: <b>${Math.round(w.temperature_2m)}°</b>, ${(WMO[w.weather_code]||'').toLowerCase()}, wind ${Math.round(w.wind_speed_10m)} km/h.`}}],
@@ -1638,6 +1674,31 @@ const layB=$('layB'),layP=$('layers');layB.onclick=e=>{const o=layP.hidden;layP.
 document.addEventListener('pointerdown',e=>{if(!layP.hidden&&!layP.contains(e.target)&&!layB.contains(e.target)){layP.hidden=true;layB.setAttribute('aria-expanded',false)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!layP.hidden){layP.hidden=true;layB.setAttribute('aria-expanded',false);layB.focus()}});
 window.toast3d=toast;
+
+// ---------- screensaver: drone flight + live data + QR code, for a screen at the school stand ----------
+document.body.insertAdjacentHTML('beforeend',`<div id="saver" hidden role="dialog" aria-label="Screensaver — press any key to exit">
+<div class="sv-top"><div class="sv-brand"><span><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 17 16 8l10 9" fill="none" stroke="#c4472f" stroke-width="3"/><rect x="10" y="17" width="12" height="8" fill="#15291f"/></svg></span><div><b>School of 2050</b><small>Collège Notre-Dame des Sœurs Antonines · Kfarchima</small></div></div>
+<div class="sv-clock"><b id="svTime">--:--</b><small id="svDate"></small></div></div>
+<div class="sv-bot"><div><p class="sv-kick">Live from the campus</p><p class="sv-fact" id="svFact"></p>
+<div class="sv-stats"><div><b id="svSol">0 W</b><span>solar now</span></div><div><b id="svBat">0%</b><span>battery</span></div><div><b id="svIn">0</b><span>Face ID entries today</span></div><div><b id="svBin">0</b><span>items sorted</span></div></div></div>
+<div class="sv-qr"><div id="svQr"></div><b>Scan to explore</b><small>cz4h467tfq-dev.github.io/2050</small></div></div>
+<p class="sv-exit">Tap or press any key to exit</p><div class="sv-bar" id="svBar"></div></div>`);
+const FACTS=['The gate knows your face in 0.4 seconds.','The sun and the wind power the whole campus.','An AI bin sorts the waste. The garden eats the compost.','The garden waters itself — only when the soil is dry.','Solar panels that follow the sun make 30% more.','In a fire drill, Face ID counts everyone in seconds.','Walk the campus. Fly the drone. Put it on your table.'];
+let svOn=false,svT=0,svI=0,svFI=0,svPlay=false,svStart=0;
+function svTick(){const d=new Date();let h;try{h=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Beirut',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}catch(e){h=d.toTimeString().slice(0,5)}
+ $('svTime').textContent=h;let wx='';try{if(typeof WX!=='undefined'&&WX.data)wx=` · ${Math.round(WX.data.temperature_2m)}° in Kfarchima`}catch(e){}
+ $('svDate').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+wx;
+ $('svSol').textContent=Math.round(SIM.solar+SIM.wind)+' W';$('svBat').textContent=Math.round(SIM.battery)+'%';$('svIn').textContent=SIM.entries.length;$('svBin').textContent=SIM.org+SIM.non}
+function svFact(){const f=$('svFact');f.classList.add('out');setTimeout(()=>{f.textContent=FACTS[svFI++%FACTS.length];f.classList.remove('out')},600);const b=$('svBar');b.classList.remove('run');void b.offsetWidth;b.classList.add('run')}
+async function svQR(){const q=$('svQr');if(q.firstChild)return;try{if(!window.QRCode)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.append(sc)});new QRCode(q,{text:PAGES,width:420,height:420,colorDark:'#15291f',colorLight:'#f6f1e7',correctLevel:QRCode.CorrectLevel.M})}catch(e){q.innerHTML='<b style="font-size:.9rem;text-align:center">Open<br>cz4h467tfq-dev<br>.github.io/2050</b>'}}
+function startSaver(){if(svOn)return;svOn=true;$('layers').hidden=true;$('layB').setAttribute('aria-expanded',false);const sv=$('saver');sv.hidden=false;sv.classList.toggle('on3d',!!window.__3d);svStart=performance.now();
+ svPlay=SIM.play;if(window.__3d){if(SIM.live)window.setLive(false);SIM.play=true;playIco();enterDrone()}
+ document.documentElement.requestFullscreen?.().catch(()=>{});svQR();svTick();svFact();svT=setInterval(svTick,1000);svI=setInterval(svFact,7000)}
+function stopSaver(){if(!svOn||performance.now()-svStart<900)return;svOn=false;$('saver').hidden=true;clearInterval(svT);clearInterval(svI);SIM.play=svPlay;playIco();if(mode==='drone')setMode('orbit');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}
+$('svB').onclick=startSaver;$('svNav').onclick=e=>{e.preventDefault();startSaver()};
+for(const ev of['pointerdown','keydown'])addEventListener(ev,e=>{if(svOn){e.preventDefault();e.stopPropagation();stopSaver()}},true);
+addEventListener('pointermove',()=>{if(svOn){const sv=$('saver');sv.classList.add('hint');clearTimeout(sv.h);sv.h=setTimeout(()=>sv.classList.remove('hint'),1500)}});
+addEventListener('saver',startSaver);if(/[?&](kiosk|saver)\b/.test(location.search))setTimeout(startSaver,1500);
 // ---------- loop ----------
 const tTmp=new THREE.Vector3(),clock=new THREE.Clock(),sunDir=new THREE.Vector3(),skyCol=new THREE.Color(),tmpC=new THREE.Color();
 let boardT=0,firstFrame=true,rainK=0;const hourOut=$('hourOut');
