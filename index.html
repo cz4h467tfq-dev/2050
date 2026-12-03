@@ -471,6 +471,12 @@ body:has(.stage.full) .ai{bottom:156px}
 @keyframes svbar{to{width:100%}}
 @media(max-width:720px){.sv-bot{flex-direction:column;align-items:flex-start}.sv-qr{align-self:flex-end}.sv-fact{max-width:none}}
 
+/* AR QR in the options panel */
+.lay-qr{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;margin:2px 4px 6px;padding:10px;border-radius:16px;background:#f6f1e7;color:#15291f}
+.lay-qr #layQr{width:76px;height:76px;display:grid;place-items:center}
+.lay-qr #layQr img,.lay-qr #layQr canvas{width:100%!important;height:auto!important;image-rendering:pixelated}
+.lay-qr b{display:block;font:700 .9rem var(--f-body)}.lay-qr small{display:block;color:#4e5a52;font-size:.78rem;line-height:1.3}
+@media(max-width:720px){.layers{max-height:calc(100% - 150px);overflow:auto}}
 /* presentation mode */
 .pres{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:330;width:min(760px,calc(100% - 24px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 12px 12px 18px;border-radius:24px;background:#0f1f17ee;color:#efe7d6;box-shadow:0 24px 60px #0007;backdrop-filter:blur(14px)}
 .pres[hidden]{display:none}
@@ -548,6 +554,7 @@ body.presenting .info,body.presenting .timebar{display:none!important}
 <button id="liveB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span><b>Live Kfarchima</b><small>Real time and real weather</small></span><i class="sw"></i></button>
 <button id="flowB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Energy flow</b><small>Watch power move, live</small></span><i class="sw"></i></button>
 <button id="soundB" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Ambient sound</b><small>Birds, wind, rain, crickets</small></span><i class="sw"></i></button>
+<div class="lay-qr"><div id="layQr" aria-hidden="true"></div><div><b>AR on your phone</b><small>Scan to put the school on your table</small></div></div>
 <button id="prB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M5 4v11h14V4M12 15v4M8 21l4-2 4 2"/></svg><span><b>Présentation</b><small>The whole site, step by step</small></span><i class="sw"></i></button>
 <button id="pr2B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M5 4v11h14V4M12 15v4M8 21l4-2 4 2M10 8h4M12 6v4"/></svg><span><b>Présentation 2</b><small>Everything else, with a script</small></span><i class="sw"></i></button>
 <button id="svB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M14 8h3v3"/></svg><span><b>Screensaver</b><small>Big-screen mode with a QR code</small></span><i class="sw"></i></button>
@@ -1625,7 +1632,7 @@ const PAGES='https://cz4h467tfq-dev.github.io/2050/';let forced=false,unlocked=f
 function unlock(){if(unlocked)return;unlocked=true;window.unlockGate();const x=$('arX');x.hidden=false;x.textContent='Enter the campus →'}
 async function showQR(){const q=$('qr');q.classList.add('on');if($('qrc').firstChild)return;
  try{if(!window.QRCode)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.append(sc)});
-  new QRCode($('qrc'),{text:PAGES,width:150,height:150,colorDark:'#173a28',colorLight:'#ffffff'})}catch(e){$('qrt').textContent='Open '+PAGES+' on your phone to place the school in your room.'}}
+  new QRCode($('qrc'),{text:PAGES+'?ar',width:150,height:150,colorDark:'#173a28',colorLight:'#ffffff'})}catch(e){$('qrt').textContent='Open '+PAGES+' on your phone to place the school in your room.'}}
 async function openAR(force=false){forced=force&&!unlocked;const box=$('ar-view'),st=$('ar-status');$('ar').hidden=false;document.body.classList.add('lock');$('arX').hidden=forced;
  try{if(!glbURL){st.textContent='Packing the campus into a 3D model…';box.innerHTML='';glbURL=await exportGLB()}
   if(!mvLoaded){st.textContent='Loading the AR viewer…';await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js');mvLoaded=true}
@@ -1744,7 +1751,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="saver" hidden role="dialo
 <div class="sv-clock"><b id="svTime">--:--</b><small id="svDate"></small></div></div>
 <div class="sv-bot"><div><p class="sv-kick">Live from the campus</p><p class="sv-fact" id="svFact"></p>
 <div class="sv-stats"><div><b id="svSol">0 W</b><span>solar now</span></div><div><b id="svBat">0%</b><span>battery</span></div><div><b id="svIn">0</b><span>Face ID entries today</span></div><div><b id="svBin">0</b><span>items sorted</span></div></div></div>
-<div class="sv-qr"><div id="svQr"></div><b>Scan to explore</b><small>cz4h467tfq-dev.github.io/2050</small></div></div>
+<div class="sv-qr"><div id="svQr"></div><b>Scan for AR</b><small>Put our school on your table</small></div></div>
 <p class="sv-exit">Tap or press any key to exit</p><div class="sv-bar" id="svBar"></div></div>`);
 const FACTS=['The gate knows your face in 0.4 seconds.','The sun and the wind power the whole campus.','An AI bin sorts the waste. The garden eats the compost.','The garden waters itself — only when the soil is dry.','Solar panels that follow the sun make 30% more.','In a fire drill, Face ID counts everyone in seconds.','Walk the campus. Fly the drone. Put it on your table.'];
 let svOn=false,svT=0,svI=0,svFI=0,svPlay=false,svStart=0;
@@ -1753,7 +1760,7 @@ function svTick(){const d=new Date();let h;try{h=new Intl.DateTimeFormat('en-GB'
  $('svDate').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+wx;
  $('svSol').textContent=Math.round(SIM.solar+SIM.wind)+' W';$('svBat').textContent=Math.round(SIM.battery)+'%';$('svIn').textContent=SIM.entries.length;$('svBin').textContent=SIM.org+SIM.non}
 function svFact(){const f=$('svFact');f.classList.add('out');setTimeout(()=>{f.textContent=FACTS[svFI++%FACTS.length];f.classList.remove('out')},600);const b=$('svBar');b.classList.remove('run');void b.offsetWidth;b.classList.add('run')}
-async function svQR(){const q=$('svQr');if(q.firstChild)return;try{if(!window.QRCode)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.append(sc)});new QRCode(q,{text:PAGES,width:420,height:420,colorDark:'#15291f',colorLight:'#f6f1e7',correctLevel:QRCode.CorrectLevel.M})}catch(e){q.innerHTML='<b style="font-size:.9rem;text-align:center">Open<br>cz4h467tfq-dev<br>.github.io/2050</b>'}}
+async function svQR(){const q=$('svQr');return qrInto(q,420);try{if(!window.QRCode)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.append(sc)});new QRCode(q,{text:PAGES,width:420,height:420,colorDark:'#15291f',colorLight:'#f6f1e7',correctLevel:QRCode.CorrectLevel.M})}catch(e){q.innerHTML='<b style="font-size:.9rem;text-align:center">Open<br>cz4h467tfq-dev<br>.github.io/2050</b>'}}
 function startSaver(){if(svOn)return;svOn=true;$('layers').hidden=true;$('layB').setAttribute('aria-expanded',false);const sv=$('saver');sv.hidden=false;sv.classList.toggle('on3d',!!window.__3d);svStart=performance.now();
  svPlay=SIM.play;if(window.__3d){if(SIM.live)window.setLive(false);SIM.play=true;playIco();enterDrone()}
  document.documentElement.requestFullscreen?.().catch(()=>{});svQR();svTick();svFact();svT=setInterval(svTick,1000);svI=setInterval(svFact,7000)}
@@ -1762,6 +1769,10 @@ $('svB').onclick=startSaver;$('prB').onclick=()=>window.presentation();$('pr2B')
 for(const ev of['pointerdown','keydown'])addEventListener(ev,e=>{if(svOn){e.preventDefault();e.stopPropagation();stopSaver()}},true);
 addEventListener('pointermove',()=>{if(svOn){const sv=$('saver');sv.classList.add('hint');clearTimeout(sv.h);sv.h=setTimeout(()=>sv.classList.remove('hint'),1500)}});
 addEventListener('saver',startSaver);if(/[?&](kiosk|saver)\b/.test(location.search))setTimeout(startSaver,1500);
+const AR_URL=PAGES+'?ar';
+async function qrInto(el,size){if(el.firstChild)return;try{if(!window.QRCode)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.append(sc)});new QRCode(el,{text:AR_URL,width:size,height:size,colorDark:'#15291f',colorLight:'#f6f1e7',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.innerHTML='<b style="font-size:.8rem;text-align:center;color:#15291f">Open the site<br>and tap AR</b>'}}
+if(/[?&]ar\b/.test(location.search)){const t0=setInterval(()=>{if(window.__3d){clearInterval(t0);document.getElementById('campus').scrollIntoView();openAR()}},300)}
+$('layB').addEventListener('click',()=>qrInto($('layQr'),240));
 // ---------- loop ----------
 const tTmp=new THREE.Vector3(),clock=new THREE.Clock(),sunDir=new THREE.Vector3(),skyCol=new THREE.Color(),tmpC=new THREE.Color();
 let boardT=0,firstFrame=true,rainK=0;const hourOut=$('hourOut');
