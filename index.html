@@ -829,23 +829,25 @@ function run(text,spoken){text=text.trim();if(!text)return;say(text.replace(/[<>
 window.assistant=run;
 // ---------- presentation mode: one click per part, the site does the showing ----------
 const ST=[
- ['Introduction','Le projet School of 2050 : notre école en 2050.',()=>{full(false);scrollTo({top:0,behavior:'smooth'})}],
- ['Le campus en 3D','Le vrai campus de CND Kfarchima, refait en 3D.',()=>{full(true);btn('m-orbit').click();tog('e50',true);setHour(10)}],
- ['Hier : 2025','L\'école telle qu\'elle est aujourd\'hui.',()=>{full(true);tog('e25',true)}],
- ['Demain : 2050','La même école, avec ses systèmes intelligents.',()=>{full(true);tog('e50',true)}],
- ['Entrée Face ID','La caméra reconnaît l\'élève en 0,4 seconde.',()=>{full(true);goEv('fly','nfc');setTimeout(()=>dispatchEvent(new CustomEvent('gateopen')),1500)}],
- ['Énergie solaire et éolienne','Le soleil et le vent alimentent tout le campus.',()=>{full(true);goEv('flow')}],
- ['Poubelle intelligente','Une IA trie les déchets ; le compost nourrit le jardin.',()=>{full(true);goEv('fly','bin')}],
- ['Jardin intelligent','Il s\'arrose seul, seulement quand la terre est sèche.',()=>{full(true);goEv('fly','water')}],
- ['Panneaux qui suivent le soleil','30 % d\'énergie en plus.',()=>{full(true);goEv('fly','track')}],
- ['La classe du futur','Tableau intelligent et cours interactifs.',()=>{full(true);goEv('fly','class')}],
- ['Vue drone','Un survol complet du campus.',()=>{full(true);goEv('drone')}],
- ['Exercice incendie','Tout le monde va au terrain ; Face ID compte les élèves.',()=>{full(true);goEv('drill')}],
- ['Données en direct','Énergie, batterie, entrées et météo en temps réel.',()=>{full(false);$('live').scrollIntoView({behavior:'smooth'})}],
- ['Appli élève','La journée d\'un élève, sur son téléphone.',()=>{full(false);$('student').scrollIntoView({behavior:'smooth'})}],
- ['Parents et administration','Un portail pour les parents, un panneau pour l\'école.',()=>{full(false);document.querySelector('.admin-cta').scrollIntoView({behavior:'smooth',block:'center'})}],
- ['L\'assistant 2050','On lui parle, il contrôle tout le site.',()=>{full(true);open(true);setTimeout(()=>{inp.blur();run('make it night and fly the drone')},700)}],
- ['Conclusion','L\'école de 2050 : plus intelligente, plus verte, plus sûre.',()=>{full(false);open(false);scrollTo({top:0,behavior:'smooth'})}]];
+ ['School of 2050 : Notre école du futur','Bonjour à toutes et à tous. Je m\'appelle Divina.',()=>{full(false);scrollTo({top:0,behavior:'smooth'})}],
+ ['Notre question','À quoi pourrait ressembler notre école en 2050 ?',()=>{full(true);btn('m-orbit').click();tog('e50',true);setHour(10)}],
+ ['Notre établissement','Le Collège Notre-Dame des Sœurs Antonines de Kfarchima : plus moderne, plus intelligent, plus respectueux de l\'environnement.',()=>{full(true);goEv('drone')}],
+ ['Une maquette qui prend vie','Une maquette en carton recyclé, animée par la robotique et les nouvelles technologies.',()=>{full(true);btn('m-orbit').click()}],
+ ['1. L\'entrée automatisée','Elle contrôle et enregistre les entrées des élèves.',()=>{full(true);goEv('fly','nfc');setTimeout(()=>dispatchEvent(new CustomEvent('gateopen')),1500)}],
+ ['2. L\'énergie renouvelable','Panneaux solaires et éolienne : production et stockage d\'énergie.',()=>{full(true);goEv('flow')}],
+ ['3. La poubelle intelligente','Grâce à l\'intelligence artificielle, elle trie les déchets.',()=>{full(true);goEv('fly','bin')}],
+ ['4. L\'arrosage automatique','Il assure l\'entretien du jardin.',()=>{full(true);goEv('fly','water')}],
+ ['5. Le panneau solaire intelligent','Il s\'oriente vers le soleil pour capter davantage d\'énergie.',()=>{full(true);goEv('fly','track')}],
+ ['Le site web','Des données en temps réel et une présentation interactive en 3D de notre école.',()=>{full(false);$('live').scrollIntoView({behavior:'smooth'})}],
+ ['Notre message','Le progrès technologique et le respect de la nature peuvent aller de pair.',()=>{full(true);btn('m-orbit').click();tog('e50',true);setHour(17.8)}],
+ ['Construire le monde de demain','Car imaginer l\'école de demain, c\'est déjà commencer à construire le monde de demain. Merci de votre attention.',()=>{full(true);goEv('drone')}],
+ ['En plus : hier et demain','Notre école en 2025, puis en 2050.',()=>{full(true);btn('m-orbit').click();tog('e25',true);setTimeout(()=>tog('e50',true),3500)}],
+ ['En plus : la reconnaissance faciale','Les cartes NFC de la maquette deviennent Face ID : moins d\'une seconde, aucune photo gardée.',()=>{full(true);goEv('fly','nfc');setTimeout(()=>dispatchEvent(new CustomEvent('gateopen')),1500)}],
+ ['En plus : la météo en direct','Le campus suit l\'heure et la météo réelles de Kfarchima.',()=>{full(true);window.setLive&&window.setLive(true)}],
+ ['En plus : l\'exercice d\'incendie','Tout le monde rejoint le point de rassemblement ; les caméras comptent les élèves.',()=>{window.setLive&&window.setLive(false);full(true);goEv('drill')}],
+ ['En plus : élèves, parents, administration','Une application pour les élèves, un portail pour les parents, un espace pour l\'administration.',()=>{full(false);$('student').scrollIntoView({behavior:'smooth'})}],
+ ['En plus : l\'assistant intelligent','Il contrôle tout le site par une simple commande.',()=>{full(true);open(true);setTimeout(()=>{inp.blur();run('make it night and fly the drone')},700)}],
+ ['Merci !','Scannez le QR code pour visiter le site.',()=>{full(false);open(false);scrollTo({top:0,behavior:'smooth'})}]];
 document.body.insertAdjacentHTML('beforeend',`<div class="pres" id="pres" hidden role="region" aria-label="Présentation"><div class="pg"><i id="prG"></i></div><span class="pn" id="prN"></span><div><b id="prT"></b><p id="prS"></p></div><div class="pb"><button id="prP" aria-label="Précédent">←</button><button class="nx" id="prX2" aria-label="Suivant">Suivant →</button><button id="prQ" aria-label="Quitter la présentation">×</button></div></div>`);
 let prI=-1;
 const full=on=>{const st=$('stage');if(!st)return;if(on&&!window.__3d)return;const f=st.classList.contains('full');if(on!==f){if(!on&&btn('m-orbit').getAttribute('aria-pressed')!=='true')btn('m-orbit').click();if(st.classList.contains('full')!==on)btn('expand').click()}};
